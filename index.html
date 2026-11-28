@@ -3,13 +3,13 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>HikâyeLand - SON IŞIK</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#0b0b15;color:white;font-family:Arial,sans-serif}
+html,body{margin:0;min-height:100%;background:#0c0b16;color:#fff;font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}
-header{height:68px;background:#171529;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+header{height:66px;background:#171529;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #36304d}
 .logo{font-size:24px;color:#b49aff;font-weight:900}
 nav a{color:#ddd;text-decoration:none;margin-left:20px}
 .hero{padding:65px 8%;background:radial-gradient(ellipse at 75% 20%,#493579,#17152b 55%,#0b0b16)}
@@ -27,50 +27,102 @@ nav a{color:#ddd;text-decoration:none;margin-left:20px}
 .info button{width:100%}
 footer{text-align:center;color:#777;padding:30px}
 
-/* OYUN */
+/* OYUN EKRANI */
 #game{
-display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
-z-index:1000;background:#10101c;flex-direction:column;overflow:hidden;
+ display:none;position:fixed;inset:0;width:100%;
+ height:100vh;height:100dvh;z-index:1000;
+ background:#10101c;flex-direction:column;overflow:hidden;
 }
 .topbar{
-height:43px;flex-shrink:0;background:#11111d;
-border-bottom:1px solid #39334c;display:grid;
-grid-template-columns:80px 1fr auto;align-items:center;padding:0 8px;gap:5px;
+ height:46px;flex-shrink:0;background:#11111d;
+ border-bottom:1px solid #39334c;
+ display:grid;grid-template-columns:46px 1fr 46px;
+ align-items:center;padding:0 8px;position:relative;
 }
-.exit{font-size:11px;background:#302b3c;color:#ddd;border:1px solid #554b68;padding:7px 10px;border-radius:6px}
-.chapter{font-size:11px;text-align:center;color:#b9a6ff;font-weight:bold;letter-spacing:1px}
-.tools{display:flex;gap:5px}
-.tool{font-size:10px;background:#29263b;color:#ded7f6;border:1px solid #47405e;border-radius:6px;padding:7px 8px}
-.tool.active{border-color:#9e85ff;color:#c5afff}
+.menu-button,.fullscreen-button{
+ border:1px solid #48415f;background:#29263a;color:#eee;
+ border-radius:8px;width:36px;height:34px;
+}
+.menu-button{font-size:22px;line-height:1}
+.fullscreen-button{font-size:16px}
+.chapter{text-align:center;color:#b9a6ff;font-weight:bold;font-size:11px;letter-spacing:1.3px}
 
-/* Sahne */
-.stage{flex:1;min-height:0;position:relative;overflow:hidden;background:#a4b9c2}
+/* Üç çizgili menü */
+.menu-popup{
+ display:none;position:absolute;left:8px;top:42px;width:200px;
+ background:#201e32;border:1px solid #5c507e;border-radius:12px;
+ padding:8px;z-index:100;box-shadow:0 12px 35px #0009;
+}
+.menu-popup.show{display:block;animation:menuIn .15s ease}
+@keyframes menuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.menu-popup button{
+ display:block;width:100%;background:transparent;color:#eee;
+ border:0;text-align:left;padding:13px;border-radius:7px;font-size:13px;
+}
+.menu-popup button:hover{background:#38304e}
+.menu-popup .menu-exit{color:#ff9999}
+
+/* AYARLAR PENCERESİ */
+.modal-layer{
+ display:none;position:absolute;inset:0;z-index:200;
+ background:#05050cbb;align-items:center;justify-content:center;padding:14px;
+}
+.modal-layer.show{display:flex}
+.settings{
+ width:min(470px,100%);max-height:92%;overflow-y:auto;
+ background:#1a192a;border:1px solid #66558d;border-radius:16px;padding:20px;
+ box-shadow:0 20px 60px #0009;
+}
+.settings-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.settings-head h2{margin:0;color:#c0aaff;font-size:21px}
+.close-settings{background:#322d43;color:white;border:0;border-radius:7px;padding:8px 12px}
+.setting-section{border-top:1px solid #39334c;padding:15px 0}
+.setting-title{font-size:14px;font-weight:bold;margin-bottom:12px;color:#e5ddff}
+.setting-description{font-size:11px;color:#aaa;line-height:1.5;margin-top:7px}
+.quality-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.quality-button{
+ background:#2b2840;color:#ddd;border:1px solid #49425e;
+ border-radius:8px;padding:11px 4px;font-size:12px;
+}
+.quality-button.selected{background:#604c98;border-color:#b49aff;color:white}
+.range-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:8px}
+.range-value{color:#c0aaff;font-weight:bold}
+input[type=range]{width:100%;accent-color:#9d80ff}
+.check-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:12px 0}
+.check-row input{width:18px;height:18px;accent-color:#987aff}
+.settings-note{font-size:11px;color:#999;line-height:1.6}
+.settings-footer{width:100%;padding:12px;background:#7958ef;color:white;border:0;border-radius:8px;margin-top:10px}
+
+/* SAHNE */
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#a8bbc4}
 .world{
-position:absolute;inset:0;overflow:hidden;transform-origin:50% 55%;
-transform:scale(1);transition:transform 1.3s ease;
-background:linear-gradient(#a8c0ce 0%,#c9c8b8 65%,#82796c 65%,#514b49 100%);
+ position:absolute;inset:0;overflow:hidden;transform-origin:50% 55%;
+ transform:scale(1);
+ transition:transform 1.2s ease;
+ background:linear-gradient(#a9c3d2 0%,#c9c9b9 65%,#81796c 65%,#514b49 100%);
 }
 .world.cam-wide{transform:scale(1)}
 .world.cam-left{transform:scale(1.10) translateX(4%)}
 .world.cam-right{transform:scale(1.10) translateX(-4%)}
-.world.cam-close{transform:scale(1.17)}
+.world.cam-close{transform:scale(1.18)}
 .world.cam-follow{transform:scale(1.08) translateX(-3%)}
-.world.cam-pickup{transform:scale(1.35) translate(-7%,-3%);transform-origin:60% 76%}
-.world.cam-tension{transform:scale(1.13) translateX(3%)}
+.world.cam-pickup{transform:scale(1.36) translate(-7%,-3%);transform-origin:60% 76%}
+.world.cam-tension{transform:scale(1.14) translateX(3%)}
 .world.cam-low{transform:scale(1.10) translateY(3%)}
+
 .world:after{
-content:"";position:absolute;bottom:0;width:100%;height:20%;
-border-top:7px solid #d0bfa4;
-background:repeating-linear-gradient(90deg,#665c53 0 3px,#a28b75 3px 95px);
+ content:"";position:absolute;bottom:0;width:100%;height:20%;
+ border-top:7px solid #d0bfa4;
+ background:repeating-linear-gradient(90deg,#665c53 0 3px,#a28b75 3px 95px);
 }
-.wall-ceiling{position:absolute;top:0;width:100%;height:13%;background:#6a6970}
+.wall-ceiling{position:absolute;top:0;width:100%;height:13%;background:#696970}
 .wall-ceiling:after{content:"";position:absolute;bottom:0;height:5px;background:#d5c9ad;width:100%}
-.lamp{position:absolute;top:8%;left:22%;height:8px;width:12%;background:#fff2c4}
+.lamp{position:absolute;top:8%;left:22%;height:8px;width:12%;background:#fff2c4;box-shadow:0 0 18px #fff2c4aa}
 .lamp.second{left:68%}
 .window{
-position:absolute;top:17%;left:8%;width:20%;height:36%;
-background:linear-gradient(135deg,#81b6cd,#d5e5df);
-border:9px solid #e5d8c1;
+ position:absolute;top:17%;left:8%;width:20%;height:36%;
+ background:linear-gradient(135deg,#81b6cd,#d5e5df);
+ border:9px solid #e5d8c1;
 }
 .window:before{content:"";position:absolute;left:48%;height:100%;width:5px;background:#eee0c8}
 .window:after{content:"";position:absolute;top:48%;height:5px;width:100%;background:#eee0c8}
@@ -83,13 +135,14 @@ border:9px solid #e5d8c1;
 .table{display:none;position:absolute;bottom:20%;left:42%;width:28%;height:9%;background:#8c6448;border:5px solid #684932}
 .table:after{content:"";position:absolute;left:10%;top:90%;width:8px;height:65px;background:#684932;box-shadow:145px 0 #684932}
 .shelf{display:none;position:absolute;left:4%;top:9%;width:23%;height:68%;background:#79543c;border:8px solid #523a2e}
-.shelf:after{content:"";position:absolute;left:12%;top:8%;width:16px;height:49px;background:#cf805c;box-shadow:30px 0 #d4b66d,60px 0 #6c91a5,90px 0 #9a7aba,15px 90px #719b87,55px 90px #c57d59,85px 90px #d5ae62}
+.shelf:before{content:"";position:absolute;top:30%;left:0;width:100%;height:8px;background:#4b362b;box-shadow:0 85px #4b362b}
+.shelf:after{content:"";position:absolute;left:12%;top:8%;width:16px;height:49px;background:#cf805c;box-shadow:30px 0 #d4b66d,60px 0 #6c91a5,90px 0 #9a7aba,15px 90px #719b87,55px 90px #c57d59}
 .monitor{display:none;position:absolute;right:7%;top:17%;width:48%;height:36%;background:#252c3d;border:11px solid #565365}
 .monitor:after{content:"CANLI KAMERA   CAM 01";color:#b7cdc8;font-size:10px;position:absolute;bottom:5%;left:5%}
-#stage[data-scene="library"]{background:#9b806b}
+
+/* MEKÂNLAR */
 #stage[data-scene="library"] .world{background:linear-gradient(#9b806b 0 65%,#907258 65%,#51453c)}
-#stage[data-scene="library"] .shelf{display:block}
-#stage[data-scene="library"] .table{display:block}
+#stage[data-scene="library"] .shelf,#stage[data-scene="library"] .table{display:block}
 #stage[data-scene="library"] .board,#stage[data-scene="library"] .lockers{display:none}
 #stage[data-scene="security"] .world{background:linear-gradient(#434451 0 65%,#62534b 65%,#393439)}
 #stage[data-scene="security"] .monitor{display:block}
@@ -106,26 +159,24 @@ border:9px solid #e5d8c1;
 #stage[data-scene="storage"] .window,#stage[data-scene="storage"] .board,#stage[data-scene="storage"] .lockers{display:none}
 #stage[data-scene="storage"] .shelf{display:block}
 
-/* Nesneler */
+/* ANAHTAR */
 .key-item{display:none;position:absolute;left:59%;bottom:29%;width:64px;height:45px;z-index:5}
 #stage[data-scene="archive"] .key-item{display:block}
 .key-item svg{width:100%;height:100%}
 .key-item.taken{animation:keyTaken .8s ease-in forwards}
-@keyframes keyTaken{
-0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}
-100%{transform:translate(75px,-110px) rotate(170deg) scale(.2);opacity:0}
-}
-.location{position:absolute;left:12px;top:12px;background:#151522c9;padding:8px 11px;border-radius:6px;font-size:10px;letter-spacing:1px;z-index:5}
+@keyframes keyTaken{to{transform:translate(75px,-110px) rotate(170deg) scale(.2);opacity:0}}
+.location{position:absolute;left:12px;top:12px;background:#151522df;padding:8px 11px;border-radius:6px;font-size:10px;letter-spacing:1px;z-index:6}
 .inventory{display:none;position:absolute;right:12px;top:12px;background:#171526e8;border:1px solid #9e85ff;border-radius:7px;padding:8px;font-size:11px;z-index:6}
 .inventory.show{display:block}
 
-/* Karakterler */
+/* KARAKTERLER */
 .character{
-position:absolute;bottom:1%;width:clamp(112px,19vw,205px);
-aspect-ratio:180/340;max-height:87%;z-index:4;
+ position:absolute;bottom:1%;height:88%;max-height:390px;
+ width:auto;aspect-ratio:180 / 340;z-index:4;
 }
-#arda{left:34%}#ece{left:64%;display:none}
-#zombie{left:77%;width:clamp(100px,16vw,165px);display:none;z-index:3}
+#arda{left:34%}
+#ece{left:64%;display:none}
+#zombie{left:77%;height:80%;max-height:340px;display:none;z-index:3}
 #stage.show-ece #ece{display:block}
 #stage.show-zombie #zombie{display:block}
 .character svg{width:100%;height:100%;overflow:visible}
@@ -133,7 +184,7 @@ aspect-ratio:180/340;max-height:87%;z-index:4;
 @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 .character[data-motion="walk"]{animation:walkMove 1.5s ease-in-out forwards}
 .character[data-motion="run"]{animation:runMove .85s ease-in forwards}
-@keyframes walkMove{0%{transform:translateX(0)}100%{transform:translateX(60px)}}
+@keyframes walkMove{to{transform:translateX(60px)}}
 @keyframes runMove{to{transform:translateX(115px)}}
 .character[data-motion="reach"] .sprite{animation:lean .8s ease forwards}
 @keyframes lean{50%{transform:rotate(8deg) translateY(4px)}100%{transform:rotate(0)}}
@@ -141,58 +192,53 @@ aspect-ratio:180/340;max-height:87%;z-index:4;
 @keyframes reachArm{0%{transform:rotate(0)}55%{transform:rotate(-65deg)}100%{transform:rotate(-12deg)}}
 .character[data-motion="hide"]{animation:hideMove .9s forwards}
 @keyframes hideMove{to{transform:translateY(30px) scale(.88)}}
-.character .arm-right,.character .arm-left,.character .leg-right,.character .leg-left{
-transform-box:fill-box;transition:transform .2s;
-}
+.character .arm-right,.character .arm-left,.character .leg-right,.character .leg-left{transform-box:fill-box}
 .character .arm-right{transform-origin:90% 15%}
 .character .arm-left{transform-origin:10% 15%}
-.character .leg-right{transform-origin:50% 4%}
-.character .leg-left{transform-origin:50% 4%}
+.character .leg-right,.character .leg-left{transform-origin:50% 4%}
 .character[data-motion="walk"] .leg-left,.character[data-motion="run"] .leg-left{animation:legSwing .3s infinite alternate}
 .character[data-motion="walk"] .leg-right,.character[data-motion="run"] .leg-right{animation:legSwing .3s infinite alternate-reverse}
 .character[data-motion="walk"] .arm-left,.character[data-motion="run"] .arm-left{animation:armSwing .3s infinite alternate}
 .character[data-motion="walk"] .arm-right,.character[data-motion="run"] .arm-right{animation:armSwing .3s infinite alternate-reverse}
 @keyframes legSwing{to{transform:rotate(17deg)}}
 @keyframes armSwing{to{transform:rotate(-15deg)}}
-
-/* Ağız aynı yerde açılır, aşağı kaymaz */
 .mouth-open{opacity:0;transform-box:fill-box;transform-origin:center}
 .character.talking .mouth-open{opacity:1;animation:mouth .2s infinite alternate}
 .character.talking .mouth-closed{opacity:0}
 @keyframes mouth{from{transform:scaleY(.3)}to{transform:scaleY(1.1)}}
 
-/* Telefon */
-.phone-pov{display:none;position:absolute;inset:0;z-index:20;background:#141b2a;align-items:center;justify-content:center;flex-direction:column}
-.phone-pov.show{display:flex;animation:fadeIn .25s ease}
+/* TELEFON */
+.phone-pov{
+ display:none;position:absolute;inset:0;z-index:20;
+ background:#141b2a;align-items:center;justify-content:center;flex-direction:column;
+}
+.phone-pov.show{display:flex;animation:fadeIn .25s}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .phone-device{
-height:min(76%,480px);aspect-ratio:9/18.5;max-width:78%;
-border:7px solid #626777;border-radius:32px;background:#090a10;padding:8px;
-transform:translateY(40px) rotate(-3deg);animation:phoneRaise .45s ease forwards;
+ height:min(76%,480px);aspect-ratio:9/18.5;max-width:78%;
+ border:7px solid #626777;border-radius:32px;background:#090a10;padding:8px;
+ transform:translateY(40px) rotate(-3deg);animation:phoneRaise .45s ease forwards;
 }
 @keyframes phoneRaise{to{transform:translateY(0) rotate(0)}}
 .phone-screen{height:100%;border-radius:23px;background:linear-gradient(#3f5876,#1c293b);padding:15px;overflow:hidden}
 .phone-status{font-size:10px;display:flex;justify-content:space-between}
 .phone-clock{text-align:center;margin-top:15%;font-size:48px;font-weight:300}
 .phone-date{text-align:center;font-size:11px;color:#d4dce5}
-.notification{background:#edf0f4;color:#202b38;border-radius:12px;margin-top:24%;padding:13px;animation:notification .4s .25s both}
-@keyframes notification{from{transform:translateY(-15px);opacity:0}to{transform:translateY(0);opacity:1}}
+.notification{background:#edf0f4;color:#202b38;border-radius:12px;margin-top:24%;padding:13px}
 .notification small{font-size:10px;color:#627083}
 .notification h3{font-size:13px;margin:9px 0 5px}
 .notification p{font-size:11px;line-height:1.45;margin:0}
 .phone-title{position:absolute;top:16px;font-size:10px;letter-spacing:2px;color:#ddd}
 .phone-hint{position:absolute;bottom:12px;font-size:10px;color:#ddd}
-
-/* Bildirim ve envanter */
 .pickup-pop{display:none;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#171a2b;border:1px solid #9d85ff;padding:10px 15px;border-radius:8px;font-size:12px;z-index:11;white-space:nowrap}
-.pickup-pop.show{display:block;animation:fadeIn .2s}
+.pickup-pop.show{display:block}
 
-/* Diyalog */
+/* ALT DİYALOG */
 .dialogue{
-flex-shrink:0;min-height:145px;max-height:34%;
-overflow-y:auto;background:linear-gradient(135deg,#171526,#222037);
-border-top:2px solid #62518a;padding:12px 5% 13px;
-display:flex;flex-direction:column;justify-content:center;
+ flex-shrink:0;min-height:145px;max-height:36%;overflow-y:auto;
+ background:linear-gradient(135deg,#171526,#222037);
+ border-top:2px solid #62518a;padding:12px 5% 13px;
+ display:flex;flex-direction:column;justify-content:center;
 }
 .speaker{color:#b5a0ff;font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:7px}
 #text{font-size:14px;line-height:1.6;color:#f2eff9;min-height:34px}
@@ -203,41 +249,45 @@ display:flex;flex-direction:column;justify-content:center;
 .waitbar{height:3px;background:#ffffff17;margin-top:8px;overflow:hidden}
 .waitbar span{display:block;height:100%;width:0;background:#9c82ff;transition:width .3s linear}
 
-/* Düşük grafik */
-.low-graphics .world{transition-duration:.3s}
-.low-graphics .sprite{animation:none}
-.low-graphics .lamp{display:none}
-.low-graphics .world:after{background:#887967}
-.low-graphics .character{will-change:transform}
-.low-graphics .stage *{box-shadow:none!important}
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
+/* GRAFİK AYARLARI */
+#game[data-quality="low"] .lamp{display:none}
+#game[data-quality="low"] .world{transition-duration:.35s}
+#game[data-quality="low"] .sprite{animation:none}
+#game[data-quality="low"] .card{box-shadow:none}
+#game[data-quality="medium"] .world{transition-duration:.8s}
+#game[data-quality="high"] .world{transition-duration:1.35s}
+#game[data-quality="high"] .character svg{filter:drop-shadow(0 3px 2px #1116)}
+#game[data-quality="high"] .lamp{box-shadow:0 0 22px #fff2c4aa}
+#game[data-quality="high"] .door{box-shadow:0 5px 12px #16131e55}
 
-/* Telefon ve küçük ekranlar */
+/* MOBİL */
 @media(max-width:700px){
-header{height:58px;padding:10px 16px}
-.logo{font-size:20px}nav a{font-size:12px;margin-left:9px}
-.hero{padding:42px 7%}.hero h1{font-size:34px}
-.topbar{height:44px;grid-template-columns:66px 1fr auto;padding:0 5px;gap:3px}
-.exit{font-size:10px;padding:7px 6px}
-.chapter{font-size:10px;letter-spacing:0}
-.tools{gap:3px}
-.tool{font-size:9px;padding:6px 5px}
-.character{width:clamp(112px,38vw,165px);bottom:1%}
-#arda{left:20%}#ece{left:59%}
-#zombie{width:clamp(95px,30vw,135px);left:70%}
-.dialogue{min-height:155px;max-height:35%;padding:10px 12px}
-#text{font-size:12px;line-height:1.5}
-.choices{grid-template-columns:1fr;gap:6px;margin-top:7px}
-.choice{padding:9px;font-size:12px}
-.phone-device{height:min(70%,450px);max-width:78%}
+ header{height:56px;padding:10px 16px}
+ .logo{font-size:20px}
+ nav a{font-size:12px;margin-left:9px}
+ .hero{padding:42px 7%}
+ .hero h1{font-size:34px}
+ .topbar{height:43px;grid-template-columns:42px 1fr 42px;padding:0 5px}
+ .menu-button,.fullscreen-button{width:34px;height:32px}
+ .chapter{font-size:10px;letter-spacing:0}
+ .character{height:80%;max-height:330px}
+ #arda{left:19%}
+ #ece{left:60%}
+ #zombie{height:70%;left:73%}
+ .dialogue{min-height:145px;max-height:37%;padding:10px 12px}
+ #text{font-size:12px;line-height:1.5}
+ .choices{grid-template-columns:1fr;gap:6px;margin-top:7px}
+ .choice{padding:9px;font-size:12px}
+ .phone-device{height:min(70%,450px);max-width:78%}
 }
 @media(max-height:500px) and (orientation:landscape){
-.dialogue{min-height:100px;max-height:30%;padding:6px 14px}
-.stage{min-height:0}
-.character{width:clamp(90px,15vw,145px)}
-.phone-device{height:78%}
+ .dialogue{min-height:90px;max-height:32%;padding:6px 14px}
+ .stage{min-height:0}
+ .character{height:80%;max-height:230px}
+ .phone-device{height:75%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
@@ -269,14 +319,72 @@ header{height:58px;padding:10px 16px}
 </main>
 <footer>© 2026 HikâyeLand</footer>
 
-<div id="game">
+<div id="game" data-quality="medium">
  <div class="topbar">
-  <button class="exit" onclick="exitGame()">← ÇIKIŞ</button>
+  <button class="menu-button" onclick="toggleMenu()" aria-label="Oyun menüsü">☰</button>
   <div class="chapter" id="chapter">SON IŞIK</div>
-  <div class="tools">
-   <button class="tool active" id="sfxBtn" onclick="toggleSfx()">♫ Ses açık</button>
-   <button class="tool active" id="voiceBtn" onclick="toggleVoice()">Konuşma açık</button>
-   <button class="tool" id="lowBtn" onclick="toggleLow()">Düşük grafik</button>
+  <button class="fullscreen-button" onclick="toggleFullscreen()" title="Tam ekran">⛶</button>
+
+  <div class="menu-popup" id="menuPopup">
+   <button onclick="openSettings()">⚙ Ayarlar</button>
+   <button onclick="closeMenu()">▶ Oyuna dön</button>
+   <button class="menu-exit" onclick="exitGame()">↩ Oyundan çık</button>
+  </div>
+ </div>
+
+ <!-- AYARLAR -->
+ <div class="modal-layer" id="settingsModal">
+  <div class="settings">
+   <div class="settings-head">
+    <h2>⚙ Oyun ayarları</h2>
+    <button class="close-settings" onclick="closeSettings()">✕</button>
+   </div>
+
+   <div class="setting-section">
+    <div class="setting-title">🎨 Grafik kalitesi</div>
+    <div class="quality-options">
+     <button class="quality-button" data-quality-button="low" onclick="setQuality('low')">Düşük</button>
+     <button class="quality-button selected" data-quality-button="medium" onclick="setQuality('medium')">Orta</button>
+     <button class="quality-button" data-quality-button="high" onclick="setQuality('high')">Yüksek</button>
+    </div>
+    <div class="setting-description">Düşük: Daha hafif. Orta: Dengeli. Yüksek: Ek gölgeler ve daha yumuşak kamera geçişleri.</div>
+   </div>
+
+   <div class="setting-section">
+    <div class="setting-title">🔊 Ses efektleri</div>
+    <label class="range-row" for="sfxVolume">
+     Ses seviyesi <span class="range-value" id="sfxValue">%55</span>
+    </label>
+    <input id="sfxVolume" type="range" min="0" max="100" value="55">
+    <label class="check-row">
+     Ses efektlerini etkinleştir
+     <input id="sfxEnabled" type="checkbox" checked>
+    </label>
+   </div>
+
+   <div class="setting-section">
+    <div class="setting-title">🗣 Karakter konuşmaları</div>
+    <label class="range-row" for="voiceVolume">
+     Konuşma seviyesi <span class="range-value" id="voiceValue">%80</span>
+    </label>
+    <input id="voiceVolume" type="range" min="0" max="100" value="80">
+    <label class="check-row">
+     Sesli konuşmayı etkinleştir
+     <input id="voiceEnabled" type="checkbox" checked>
+    </label>
+    <div class="setting-description" id="voiceStatus">Türkçe ses, cihazında bulunan konuşma seslerine bağlıdır.</div>
+   </div>
+
+   <div class="setting-section">
+    <div class="setting-title">🎞 Animasyonlar</div>
+    <label class="check-row">
+     Karakter animasyonları
+     <input id="animationEnabled" type="checkbox" checked>
+    </label>
+    <div class="setting-description">Animasyonları kapatırsan karakterlerin hareketleri azaltılır. Oyun çalışmaya devam eder.</div>
+   </div>
+
+   <button class="settings-footer" onclick="closeSettings()">UYGULA VE OYUNA DÖN</button>
   </div>
  </div>
 
@@ -441,10 +549,161 @@ header{height:58px;padding:10px 16px}
 const $=id=>document.getElementById(id);
 const game=$("game"),stage=$("stage"),world=$("world");
 const choicesBox=$("choices"),phonePOV=$("phonePOV");
-let timers=[],inventory=[],running=false;
-let sfxOn=true,voiceOn=true,lowOn=false;
-let audioCtx=null;
 
+let timers=[],inventory=[],running=false;
+let sfxOn=true,voiceOn=true,animationsOn=true;
+let sfxVolume=.55,voiceVolume=.8;
+let quality="medium",audioCtx=null,masterGain=null;
+let voiceList=[];
+
+/* SESLER */
+function loadVoices(){
+ if(window.speechSynthesis)voiceList=speechSynthesis.getVoices();
+}
+if(window.speechSynthesis){
+ loadVoices();
+ speechSynthesis.addEventListener("voiceschanged",loadVoices);
+}
+
+function audioReady(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return Promise.resolve(false);
+ if(!audioCtx){
+  audioCtx=new AC();
+  masterGain=audioCtx.createGain();
+  masterGain.gain.value=sfxVolume;
+  masterGain.connect(audioCtx.destination);
+ }
+ if(audioCtx.state==="suspended")return audioCtx.resume().then(()=>true);
+ return Promise.resolve(true);
+}
+
+function beep(freq,duration,type="sine",volume=.1,delay=0,endFreq){
+ if(!audioCtx||!masterGain||!sfxOn||audioCtx.state!=="running")return;
+ const start=audioCtx.currentTime+delay;
+ const oscillator=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ oscillator.type=type;
+ oscillator.frequency.setValueAtTime(freq,start);
+ if(endFreq)oscillator.frequency.exponentialRampToValueAtTime(endFreq,start+duration);
+ gain.gain.setValueAtTime(.0001,start);
+ gain.gain.exponentialRampToValueAtTime(volume,start+.015);
+ gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+ oscillator.connect(gain);
+ gain.connect(masterGain);
+ oscillator.start(start);
+ oscillator.stop(start+duration+.03);
+}
+
+function sound(name){
+ if(!sfxOn)return;
+ audioReady().then(()=>{
+  if(!sfxOn)return;
+  const sounds={
+   click:[[520,.06,"sine",.1,0]],
+   notification:[[650,.13,"sine",.16,0],[900,.18,"sine",.14,.16]],
+   step:[[95,.09,"triangle",.19,0],[65,.07,"sine",.12,.02]],
+   pickup:[[430,.12,"sine",.15,0],[630,.13,"sine",.15,.13],[850,.18,"sine",.12,.25]],
+   door:[[115,.25,"triangle",.16,0,75],[75,.2,"sine",.1,.16]],
+   zombie:[[100,.35,"triangle",.13,0,65],[80,.3,"sine",.12,.2,55]]
+  };
+  (sounds[name]||[]).forEach(a=>beep(...a));
+ }).catch(()=>{});
+}
+
+function toggleSfx(){
+ sfxOn=!sfxOn;
+ $("sfxEnabled").checked=sfxOn;
+ sound("click");
+}
+function toggleVoice(){
+ voiceOn=!voiceOn;
+ $("voiceEnabled").checked=voiceOn;
+ if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();
+ else voiceLine("Konuşma sesi açık.","ANLATICI");
+}
+function toggleLow(){
+ setQuality(quality==="low"?"medium":"low");
+}
+
+function voiceLine(text,name){
+ if(!voiceOn||!window.speechSynthesis||voiceVolume<=0)return;
+ const synth=speechSynthesis;
+ synth.cancel();
+ loadVoices();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="tr-TR";
+ u.rate=.94;
+ u.pitch=name==="ECE"?1.1:name==="ARDA"?.96:1;
+ u.volume=voiceVolume;
+ const tr=voiceList.find(v=>v.lang.toLowerCase().startsWith("tr"));
+ if(tr)u.voice=tr;
+ synth.speak(u);
+}
+
+/* AYARLAR */
+function toggleMenu(){
+ $("menuPopup").classList.toggle("show");
+}
+function closeMenu(){
+ $("menuPopup").classList.remove("show");
+}
+function openSettings(){
+ closeMenu();
+ $("settingsModal").classList.add("show");
+}
+function closeSettings(){
+ $("settingsModal").classList.remove("show");
+}
+function setQuality(value){
+ quality=value;
+ game.dataset.quality=value;
+ document.querySelectorAll("[data-quality-button]").forEach(b=>{
+  b.classList.toggle("selected",b.dataset.qualityButton===value);
+ });
+}
+function toggleFullscreen(){
+ if(!document.fullscreenElement){
+  if(game.requestFullscreen)game.requestFullscreen().catch(()=>{});
+ }else{
+  document.exitFullscreen().catch(()=>{});
+ }
+}
+
+$("sfxEnabled").addEventListener("change",e=>{
+ sfxOn=e.target.checked;
+ if(sfxOn)sound("click");
+});
+$("voiceEnabled").addEventListener("change",e=>{
+ voiceOn=e.target.checked;
+ if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();
+});
+$("animationEnabled").addEventListener("change",e=>{
+ animationsOn=e.target.checked;
+ game.classList.toggle("animations-off",!animationsOn);
+});
+$("sfxVolume").addEventListener("input",e=>{
+ sfxVolume=Number(e.target.value)/100;
+ $("sfxValue").textContent=e.target.value+"%";
+ if(masterGain)masterGain.gain.value=sfxVolume;
+});
+$("voiceVolume").addEventListener("input",e=>{
+ voiceVolume=Number(e.target.value)/100;
+ $("voiceValue").textContent=e.target.value+"%";
+});
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".topbar")&&!e.target.closest(".menu-popup"))closeMenu();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  if($("settingsModal").classList.contains("show"))closeSettings();
+  else if($("menuPopup").classList.contains("show"))closeMenu();
+  else if(running&&!document.fullscreenElement)exitGame();
+ }
+});
+
+/* ZAMANLAYICILAR */
 function later(fn,ms){
  const id=setTimeout(fn,ms);
  timers.push(id);
@@ -454,127 +713,53 @@ function clearTimeline(){
  timers=[];
 }
 
-/* Hafif ses motoru - harici dosya gerektirmez */
-function audioReady(){
- const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC)return;
- if(!audioCtx)audioCtx=new AC();
- if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
-}
-function tone(freq,duration,type="sine",volume=.035,delay=0,endFreq=null){
- if(!sfxOn||!audioCtx)return;
- const now=audioCtx.currentTime+delay;
- const osc=audioCtx.createOscillator();
- const gain=audioCtx.createGain();
- osc.type=type;
- osc.frequency.setValueAtTime(freq,now);
- if(endFreq)osc.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),now+duration);
- gain.gain.setValueAtTime(.0001,now);
- gain.gain.exponentialRampToValueAtTime(volume,now+.015);
- gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
- osc.connect(gain);
- gain.connect(audioCtx.destination);
- osc.start(now);
- osc.stop(now+duration+.02);
-}
-function sound(name){
- if(!sfxOn)return;
- audioReady();
- if(!audioCtx)return;
- if(name==="notification"){
-  tone(720,.12,"sine",.035);
-  tone(950,.16,"sine",.03,.15);
- }else if(name==="step"){
-  tone(105,.055,"triangle",.018);
- }else if(name==="pickup"){
-  tone(480,.12,"sine",.035);
-  tone(760,.2,"sine",.035,.13);
- }else if(name==="door"){
-  tone(125,.24,"triangle",.04);
-  tone(85,.22,"sine",.025,.18);
- }else if(name==="zombie"){
-  tone(115,.35,"sawtooth",.018);
-  tone(92,.3,"triangle",.02,.25,65);
- }else if(name==="click"){
-  tone(430,.045,"sine",.018);
- }
-}
-function toggleSfx(){
- sfxOn=!sfxOn;
- $("sfxBtn").textContent=sfxOn?"♫ Ses açık":"♫ Ses kapalı";
- $("sfxBtn").classList.toggle("active",sfxOn);
- if(sfxOn){audioReady();sound("click")}
-}
-function toggleVoice(){
- voiceOn=!voiceOn;
- $("voiceBtn").textContent=voiceOn?"Konuşma açık":"Konuşma kapalı";
- $("voiceBtn").classList.toggle("active",voiceOn);
- if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();
-}
-function toggleLow(){
- lowOn=!lowOn;
- game.classList.toggle("low-graphics",lowOn);
- $("lowBtn").classList.toggle("active",lowOn);
- $("lowBtn").textContent=lowOn?"Düşük grafik açık":"Düşük grafik";
-}
-
-/* Cihazın Türkçe sesini kullan */
-function voiceLine(text,name){
- if(!voiceOn||!window.speechSynthesis)return;
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="tr-TR";
- utterance.rate=1;
- utterance.pitch=name==="ECE"?1.08:name==="ARDA"?.96:1;
- utterance.volume=.8;
- const voices=speechSynthesis.getVoices();
- const trVoice=voices.find(v=>v.lang.toLowerCase().startsWith("tr"));
- if(trVoice)utterance.voice=trVoice;
- speechSynthesis.speak(utterance);
-}
-
-/* Ekran ve kamera */
+/* KAMERA VE KARAKTER */
 function camera(type="wide"){
  world.className="world cam-"+type;
 }
 function motion(id,type="idle"){
  const el=$(id);
+ if(!el)return;
  el.dataset.motion="idle";
- void el.offsetWidth;
- el.dataset.motion=type;
+ if(animationsOn){
+  void el.offsetWidth;
+  el.dataset.motion=type;
+ }
 }
-function speak(name,text){
+function clearTalking(){
+ $("arda").classList.remove("talking");
+ $("ece").classList.remove("talking");
+}
+function speak(name,text,character){
  $("speaker").textContent=name;
  $("text").textContent=text;
  voiceLine(text,name);
-}
-function clearTalking(){
- ["arda","ece"].forEach(id=>$(id).classList.remove("talking"));
-}
-function sayWithMouth(name,text,id){
- speak(name,text);
  clearTalking();
- if(id)$(id).classList.add("talking");
+ if(character&&animationsOn)$(character).classList.add("talking");
+}
+function walkSounds(){
+ sound("step");
+ later(()=>sound("step"),400);
+ later(()=>sound("step"),800);
 }
 
-/* Envanter */
+/* EŞYA VE ETKİLEŞİMLER */
 function inventoryUpdate(){
  $("items").textContent=inventory.length?inventory.join(" • "):"Boş";
+ $("inventory").classList.toggle("show",inventory.length>0);
 }
 function popup(text){
  $("pickupPop").textContent=text;
  $("pickupPop").classList.add("show");
- later(()=>$("pickupPop").classList.remove("show"),2100);
+ later(()=>$("pickupPop").classList.remove("show"),2000);
 }
-
-/* Telefon ve eşya hareketleri */
 function phoneOpen(){
  camera("wide");
- phonePOV.classList.add("show");
+ $("phonePOV").classList.add("show");
  sound("notification");
 }
 function phoneClose(){
- phonePOV.classList.remove("show");
+ $("phonePOV").classList.remove("show");
  camera("close");
  motion("arda","look");
 }
@@ -597,53 +782,12 @@ function keyEnd(){
  motion("arda","idle");
 }
 
-/* Hareket sesleri */
-function walkSound(){
- sound("step");
- later(()=>sound("step"),420);
- later(()=>sound("step"),850);
-}
-
-/* Başlatma ve çıkış */
-function startGame(){
- audioReady();
- game.style.display="flex";
- document.body.style.overflow="hidden";
- running=true;
- inventory=[];
- inventoryUpdate();
- if(game.requestFullscreen){
-  try{
-   const result=game.requestFullscreen();
-   if(result&&result.catch)result.catch(()=>{});
-  }catch(e){}
- }
- play("intro");
-}
-function exitGame(){
- clearTimeline();
- running=false;
- game.style.display="none";
- phonePOV.classList.remove("show");
- document.body.style.overflow="";
- if(window.speechSynthesis)speechSynthesis.cancel();
- if(document.fullscreenElement&&document.exitFullscreen){
-  document.exitFullscreen().catch(()=>{});
- }
-}
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&running)exitGame();
-});
-
-/* Sahne hareketleri */
 function action(name){
  switch(name){
   case "phoneOpen":phoneOpen();break;
   case "phoneClose":phoneClose();break;
-  case "walk":
-   motion("arda","walk");walkSound();camera("follow");break;
-  case "run":
-   motion("arda","run");sound("step");camera("follow");break;
+  case "walk":motion("arda","walk");walkSounds();camera("follow");break;
+  case "run":motion("arda","run");sound("step");camera("follow");break;
   case "zombie":
    stage.classList.add("show-zombie");
    motion("zombie","walk");
@@ -656,169 +800,196 @@ function action(name){
   case "eceEnter":
    stage.classList.add("show-ece");
    motion("ece","walk");
-   sound("step");later(()=>sound("step"),430);
+   sound("step");
+   later(()=>sound("step"),430);
    break;
   case "hide":
    motion("arda","hide");motion("ece","hide");camera("low");break;
-  case "door":
-   sound("door");camera("right");break;
+  case "door":sound("door");camera("right");break;
  }
 }
 
-/* Hikâye */
-const scenes={
-intro:{
- title:"SON IŞIK • 01",place:"OKUL KORİDORU",bg:"hall",ece:false,
- beats:[
-  {at:0,s:"ANLATICI",t:"Saat 18.42. Son ders bitmişti. Arda, çantasını omzuna takıp koridorda ilerliyordu.",cam:"wide"},
-  {at:4300,s:"ARDA",t:"Ece yine ortadan kayboldu. Bir dakika bekleyeyim.",cam:"follow",action:"walk",talk:"arda"},
-  {at:8500,s:"TELEFON",t:"Arda'nın cebindeki telefon titredi. Ekranında acil durum bildirimi belirdi.",action:"phoneOpen"},
-  {at:12000,s:"ARDA",t:"Ne oluyor ya? Şehirde ne olmuş?",action:"phoneClose",talk:"arda"},
-  {at:14800,s:"ANLATICI",t:"Koridorun sonundan garip bir ses geldi. Arda başını çevirdi. Bir gölge hareket ediyordu.",cam:"right"},
-  {at:17200,s:"ANLATICI",t:"Gölge biraz daha yaklaştı. Bunun sıradan bir insan olmadığını fark etti.",action:"zombie",cam:"tension"}
- ],
- options:[
-  {label:"📚 Ece'yi bulmak için kütüphaneye git",next:"library"},
-  {label:"📹 Güvenlik odasındaki kameralara bak",next:"security"},
-  {label:"🚪 Ana çıkışa git",next:"exit"}
- ],choiceAt:20700
-},
-library:{
- title:"SON IŞIK • KÜTÜPHANE",place:"OKUL KÜTÜPHANESİ",bg:"library",
- beats:[
-  {at:0,s:"ANLATICI",t:"Arda kütüphaneye doğru ilerledi. Kapı tam kapanmamıştı.",action:"walk",cam:"follow"},
-  {at:4400,s:"ARDA",t:"Ece? Burada mısın? Sesimi duyabiliyor musun?",cam:"left",talk:"arda"},
-  {at:8700,s:"ECE",t:"Arda! Buradayım. Ama sessiz ol. Koridorda biri dolaşıyor.",action:"eceEnter",cam:"right",talk:"ece"},
-  {at:13100,s:"ANLATICI",t:"Ece kitaplıkların arasından çıktı. Yüzünde endişeli bir ifade vardı.",cam:"close"}
- ],
- options:[
-  {label:"Ece'ye ne gördüğünü sor",next:"meet"},
-  {label:"Masadaki eski anahtarı incele",next:"archive"},
-  {label:"Güvenlik odasına birlikte git",next:"security"}
- ],choiceAt:17600
-},
-meet:{
- title:"SON IŞIK • ECE",place:"KÜTÜPHANE",bg:"library",ece:true,
- beats:[
-  {at:0,s:"ECE",t:"Koridorda birini gördüm. Bana doğru yürüyordu ama yürüyüşü çok tuhaftı.",cam:"close",talk:"ece"},
-  {at:4400,s:"ARDA",t:"Telefonuma da acil durum bildirimi geldi. Burada kalmamız güvenli değil.",cam:"right",talk:"arda"},
-  {at:8700,s:"ECE",t:"Şu masadaki anahtarı görüyor musun? Biraz önce yerde buldum.",cam:"wide",talk:"ece"},
-  {at:13000,s:"ANLATICI",t:"Ece anahtarı masanın üzerinde bıraktı. Koridordan yeniden ses geldi.",cam:"tension"}
- ],
- options:[
-  {label:"Anahtarı al",next:"archive"},
-  {label:"Okulun arka çıkışını araştır",next:"exit"},
-  {label:"Kütüphanede saklan",next:"hide"}
- ],choiceAt:17400
-},
-security:{
- title:"SON IŞIK • GÜVENLİK",place:"GÜVENLİK ODASI",bg:"security",
- beats:[
-  {at:0,s:"ANLATICI",t:"Güvenlik odasına girdin. Monitörler okulun farklı bölümlerini gösteriyordu.",action:"walk",cam:"left"},
-  {at:4400,s:"ARDA",t:"Şu kamera çalışıyor. Önce koridoru kontrol etmeliyim.",cam:"close",talk:"arda"},
-  {at:8800,s:"ANLATICI",t:"Ekranda koridordaki gölge göründü. Görüntü bozuldu ve tekrar açıldığında gölge kameraya yaklaşmıştı.",cam:"tension",action:"zombie"},
-  {at:13200,s:"ARDA",t:"Ece'yi bulmalıyım. Burada vakit kaybedemem.",cam:"right",talk:"arda"}
- ],
- options:[
-  {label:"Kütüphaneye git",next:"library"},
-  {label:"Arşiv odasını araştır",next:"archive"},
-  {label:"Ana çıkışa yönel",next:"exit"}
- ],choiceAt:17700
-},
-archive:{
- title:"SON IŞIK • ANAHTAR",place:"OKUL ARŞİVİ",bg:"archive",
- beats:[
-  {at:0,s:"ANLATICI",t:"Arşiv odasında eski dosyalar ve bir masa vardı. Masanın üzerinde metal bir anahtar duruyordu.",cam:"wide"},
-  {at:4300,s:"ARDA",t:"Bu anahtar bir kapıyı açabilir. Belki de çıkışın anahtarıdır.",cam:"close",talk:"arda"},
-  {at:8500,s:"ANLATICI",t:"Arda masaya yaklaştı. Yavaşça eğildi ve elini anahtara doğru uzattı.",cam:"pickup",action:"keyStart"},
-  {at:10800,s:"ANLATICI",t:"Anahtarı parmaklarının arasına aldı ve dikkatlice kaldırdı.",action:"keyFinish",cam:"pickup"},
-  {at:13900,s:"ARDA",t:"Aldım. Şimdi hangi kapıyı açtığını bulmalıyız.",action:"keyEnd",talk:"arda",cam:"wide"},
-  {at:16200,s:"ANLATICI",t:"Arda anahtarı çantasına koydu. Koridordan tekrar ses geldi.",cam:"right"}
- ],
- options:[
-  {label:"Anahtarı denemek için bodruma git",next:"basement"},
-  {label:"Ece'yi bulmaya geri dön",next:"library"},
-  {label:"Ana çıkış kapısını dene",next:"exit"}
- ],choiceAt:19900
-},
-basement:{
- title:"SON IŞIK • BODRUM",place:"OKUL BODRUMU",bg:"basement",
- beats:[
-  {at:0,s:"ANLATICI",t:"Bodrumun kapısı ağır ağır açıldı. İçeride eski dolaplar ve tozlu bir masa vardı.",action:"door",cam:"wide"},
-  {at:4400,s:"ARDA",t:"Buraya yıllardır kimse gelmemiş gibi. Şu duvardaki dosyalar da ne?",cam:"left",talk:"arda"},
-  {at:8800,s:"ANLATICI",t:"Eski dosyalardan birinde 'Karantina Projesi' yazıyordu. Yanında okulun gizli bölümlerinin planı vardı.",cam:"close"},
-  {at:13200,s:"ANLATICI",t:"Kapının dışından ağır adımlar duyuldu. Birisi bodruma yaklaşıyordu.",action:"zombie",cam:"tension"}
- ],
- options:[
-  {label:"Dosyayı al ve odadan çık",next:"archive"},
-  {label:"Rafların arkasına saklan",next:"hide"},
-  {label:"Gizli kapıyı araştır",next:"secret"}
- ],choiceAt:17400
-},
-hide:{
- title:"SON IŞIK • SAKLANMA",place:"OKUL BODRUMU",bg:"basement",ece:true,
- beats:[
-  {at:0,s:"ANLATICI",t:"Arda ve Ece büyük rafların arkasına saklandı. İkisi de ses çıkarmamaya çalışıyordu.",action:"hide",cam:"low"},
-  {at:4700,s:"ECE",t:"Kapının önünde biri var. Bizi duymuş olabilir.",cam:"close",talk:"ece"},
-  {at:9300,s:"ANLATICI",t:"Adımlar uzaklaştı ama koridor hâlâ güvenli değildi.",cam:"right"}
- ],
- options:[
-  {label:"Sessizce arşive dön",next:"archive"},
-  {label:"Güvenlik odasına git",next:"security"},
-  {label:"Gizli kapıyı bul",next:"secret"}
- ],choiceAt:14000
-},
-exit:{
- title:"SON IŞIK • ANA ÇIKIŞ",place:"OKUL GİRİŞİ",bg:"exit",
- beats:[
-  {at:0,s:"ANLATICI",t:"Arda ana girişe doğru ilerledi. Dışarıdaki sokak alışılmışın aksine bomboştu.",action:"walk",cam:"follow"},
-  {at:4500,s:"ARDA",t:"Bu kadar sessiz olması hiç normal değil.",cam:"close",talk:"arda"},
-  {at:9000,s:"ANLATICI",t:"Camın diğer tarafında birkaç zombi yavaşça ilerliyordu. Ana kapı kilitliydi.",cam:"tension",action:"zombie"},
-  {at:13200,s:"ANLATICI",t:"Arda geri çekildi. Okulun arka tarafında başka bir kapı olduğunu hatırladı.",cam:"right"}
- ],
- options:[
-  {label:"Arşive dön ve anahtarı ara",next:"archive"},
-  {label:"Güvenlik odasına dön",next:"security"},
-  {label:"Bodruma in",next:"basement"}
- ],choiceAt:17600
-},
-secret:{
- title:"SON IŞIK • GİZLİ ODA",place:"GİZLİ ARŞİV",bg:"archive",ece:true,
- beats:[
-  {at:0,s:"ANLATICI",t:"Duvarın arkasındaki küçük bir kapı açıldı. İçeride eski bilgisayarlar ve dosyalar vardı.",cam:"wide"},
-  {at:4500,s:"ARDA",t:"Bu okulun altında böyle bir yer olduğunu bilmiyordum.",cam:"close",talk:"arda"},
-  {at:9000,s:"ANLATICI",t:"Masadaki dosyada 'Karantina Projesi' yazıyordu. Olayların geçmişi burada saklanmıştı.",cam:"pickup"},
-  {at:13500,s:"ECE",t:"Bunu öğrenmek için buraya gelmemiz gerekmemeliydi. Hemen bir çıkış bulalım.",cam:"right",talk:"ece"}
- ],
- options:[
-  {label:"Dosyaları alıp çıkış ara",next:"ending"},
-  {label:"Güvenlik odasına dön",next:"security"}
- ],choiceAt:18000
-},
-ending:{
- title:"SON IŞIK • BÖLÜM 1 SONU",place:"GİZLİ ARŞİV",bg:"archive",ece:true,
- beats:[
-  {at:0,s:"ANLATICI",t:"Dosyaların içinde okulun yıllar önce başlattığı gizli bir araştırmaya ait belgeler bulundu.",cam:"wide"},
-  {at:4800,s:"ECE",t:"Bu olaylar bugün başlamamış. Okulda uzun zamandır bir şeyler saklanmış!",cam:"close",talk:"ece"},
-  {at:9500,s:"ARDA",t:"Bunun cevabını bulacağız. Ama önce buradan güvenli bir yere çıkmalıyız.",cam:"right",talk:"arda"}
- ],
- options:[{label:"Bölüm 1'i yeniden oyna",next:"intro"}],
- choiceAt:14500
+/* OYUNU BAŞLAT / ÇIK */
+function startGame(){
+ audioReady();
+ game.style.display="flex";
+ document.body.style.overflow="hidden";
+ running=true;
+ inventory=[];
+ inventoryUpdate();
+ if(game.requestFullscreen)game.requestFullscreen().catch(()=>{});
+ play("intro");
 }
+function exitGame(){
+ clearTimeline();
+ running=false;
+ game.style.display="none";
+ phonePOV.classList.remove("show");
+ $("settingsModal").classList.remove("show");
+ $("menuPopup").classList.remove("show");
+ document.body.style.overflow="";
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+document.addEventListener("fullscreenchange",()=>{
+ if(running&&!document.fullscreenElement){
+  game.style.display="flex";
+ }
+});
+
+/* HİKÂYE */
+const scenes={
+ intro:{
+  title:"SON IŞIK • 01",place:"OKUL KORİDORU",bg:"hall",ece:false,
+  beats:[
+   {at:0,s:"ANLATICI",t:"Saat 18.42. Son ders bitmişti. Arda, çantasını omzuna takıp koridorda ilerliyordu.",cam:"wide"},
+   {at:4200,s:"ARDA",t:"Ece yine ortadan kayboldu. Bir dakika bekleyeyim.",cam:"follow",action:"walk",talk:"arda"},
+   {at:8500,s:"TELEFON",t:"Arda'nın cebindeki telefon titredi. Ekranında acil durum bildirimi belirdi.",action:"phoneOpen"},
+   {at:12000,s:"ARDA",t:"Ne oluyor ya? Şehirde ne olmuş?",action:"phoneClose",talk:"arda"},
+   {at:14800,s:"ANLATICI",t:"Koridorun sonundan garip bir ses geldi. Arda başını çevirdi. Bir gölge hareket ediyordu.",cam:"right"},
+   {at:17200,s:"ANLATICI",t:"Gölge biraz daha yaklaştı. Bunun sıradan bir insan olmadığını fark etti.",action:"zombie",cam:"tension"}
+  ],
+  options:[
+   {label:"📚 Ece'yi bulmak için kütüphaneye git",next:"library"},
+   {label:"📹 Güvenlik odasındaki kameralara bak",next:"security"},
+   {label:"🚪 Ana çıkışa git",next:"exit"}
+  ],choiceAt:20700
+ },
+ library:{
+  title:"SON IŞIK • KÜTÜPHANE",place:"OKUL KÜTÜPHANESİ",bg:"library",
+  beats:[
+   {at:0,s:"ANLATICI",t:"Arda kütüphaneye doğru ilerledi. Kapı tam kapanmamıştı.",action:"walk",cam:"follow"},
+   {at:4400,s:"ARDA",t:"Ece? Burada mısın? Sesimi duyabiliyor musun?",cam:"left",talk:"arda"},
+   {at:8700,s:"ECE",t:"Arda! Buradayım. Ama sessiz ol. Koridorda biri dolaşıyor.",action:"eceEnter",cam:"right",talk:"ece"},
+   {at:13100,s:"ANLATICI",t:"Ece kitaplıkların arasından çıktı. Yüzünde endişeli bir ifade vardı.",cam:"close"}
+  ],
+  options:[
+   {label:"Ece'ye ne gördüğünü sor",next:"meet"},
+   {label:"Masadaki eski anahtarı incele",next:"archive"},
+   {label:"Güvenlik odasına birlikte git",next:"security"}
+  ],choiceAt:17600
+ },
+ meet:{
+  title:"SON IŞIK • ECE",place:"KÜTÜPHANE",bg:"library",ece:true,
+  beats:[
+   {at:0,s:"ECE",t:"Koridorda birini gördüm. Bana doğru yürüyordu ama yürüyüşü çok tuhaftı.",cam:"close",talk:"ece"},
+   {at:4400,s:"ARDA",t:"Telefonuma da acil durum bildirimi geldi. Burada kalmamız güvenli değil.",cam:"right",talk:"arda"},
+   {at:8700,s:"ECE",t:"Şu masadaki anahtarı görüyor musun? Biraz önce yerde buldum.",cam:"wide",talk:"ece"},
+   {at:13000,s:"ANLATICI",t:"Ece anahtarı masanın üzerinde bıraktı. Koridordan yeniden ses geldi.",cam:"tension"}
+  ],
+  options:[
+   {label:"Anahtarı al",next:"archive"},
+   {label:"Okulun arka çıkışını araştır",next:"exit"},
+   {label:"Kütüphanede saklan",next:"hide"}
+  ],choiceAt:17400
+ },
+ security:{
+  title:"SON IŞIK • GÜVENLİK",place:"GÜVENLİK ODASI",bg:"security",
+  beats:[
+   {at:0,s:"ANLATICI",t:"Güvenlik odasına girdin. Monitörler okulun farklı bölümlerini gösteriyordu.",action:"walk",cam:"left"},
+   {at:4400,s:"ARDA",t:"Şu kamera çalışıyor. Önce koridoru kontrol etmeliyim.",cam:"close",talk:"arda"},
+   {at:8800,s:"ANLATICI",t:"Ekranda koridordaki gölge göründü. Görüntü bozuldu ve tekrar açıldığında gölge kameraya yaklaşmıştı.",cam:"tension",action:"zombie"},
+   {at:13200,s:"ARDA",t:"Ece'yi bulmalıyım. Burada vakit kaybedemem.",cam:"right",talk:"arda"}
+  ],
+  options:[
+   {label:"Kütüphaneye git",next:"library"},
+   {label:"Arşiv odasını araştır",next:"archive"},
+   {label:"Ana çıkışa yönel",next:"exit"}
+  ],choiceAt:17700
+ },
+ archive:{
+  title:"SON IŞIK • ANAHTAR",place:"OKUL ARŞİVİ",bg:"archive",
+  beats:[
+   {at:0,s:"ANLATICI",t:"Arşiv odasında eski dosyalar ve bir masa vardı. Masanın üzerinde metal bir anahtar duruyordu.",cam:"wide"},
+   {at:4300,s:"ARDA",t:"Bu anahtar bir kapıyı açabilir. Belki de çıkışın anahtarıdır.",cam:"close",talk:"arda"},
+   {at:8500,s:"ANLATICI",t:"Arda masaya yaklaştı. Yavaşça eğildi ve elini anahtara doğru uzattı.",cam:"pickup",action:"keyStart"},
+   {at:10800,s:"ANLATICI",t:"Anahtarı parmaklarının arasına aldı ve dikkatlice kaldırdı.",action:"keyFinish",cam:"pickup"},
+   {at:13900,s:"ARDA",t:"Aldım. Şimdi hangi kapıyı açtığını bulmalıyız.",action:"keyEnd",talk:"arda",cam:"wide"},
+   {at:16200,s:"ANLATICI",t:"Arda anahtarı çantasına koydu. Koridordan tekrar ses geldi.",cam:"right"}
+  ],
+  options:[
+   {label:"Anahtarı denemek için bodruma git",next:"basement"},
+   {label:"Ece'yi bulmaya geri dön",next:"library"},
+   {label:"Ana çıkış kapısını dene",next:"exit"}
+  ],choiceAt:19900
+ },
+ basement:{
+  title:"SON IŞIK • BODRUM",place:"OKUL BODRUMU",bg:"basement",
+  beats:[
+   {at:0,s:"ANLATICI",t:"Bodrumun kapısı ağır ağır açıldı. İçeride eski dolaplar ve tozlu bir masa vardı.",action:"door",cam:"wide"},
+   {at:4400,s:"ARDA",t:"Buraya yıllardır kimse gelmemiş gibi. Şu duvardaki dosyalar da ne?",cam:"left",talk:"arda"},
+   {at:8800,s:"ANLATICI",t:"Eski dosyalardan birinde 'Karantina Projesi' yazıyordu. Yanında okulun gizli bölümlerinin planı vardı.",cam:"close"},
+   {at:13200,s:"ANLATICI",t:"Kapının dışından ağır adımlar duyuldu. Birisi bodruma yaklaşıyordu.",action:"zombie",cam:"tension"}
+  ],
+  options:[
+   {label:"Dosyayı al ve odadan çık",next:"archive"},
+   {label:"Rafların arkasına saklan",next:"hide"},
+   {label:"Gizli kapıyı araştır",next:"secret"}
+  ],choiceAt:17400
+ },
+ hide:{
+  title:"SON IŞIK • SAKLANMA",place:"OKUL BODRUMU",bg:"basement",ece:true,
+  beats:[
+   {at:0,s:"ANLATICI",t:"Arda ve Ece büyük rafların arkasına saklandı. İkisi de ses çıkarmamaya çalışıyordu.",action:"hide",cam:"low"},
+   {at:4700,s:"ECE",t:"Kapının önünde biri var. Bizi duymuş olabilir.",cam:"close",talk:"ece"},
+   {at:9300,s:"ANLATICI",t:"Adımlar uzaklaştı ama koridor hâlâ güvenli değildi.",cam:"right"}
+  ],
+  options:[
+   {label:"Sessizce arşive dön",next:"archive"},
+   {label:"Güvenlik odasına git",next:"security"},
+   {label:"Gizli kapıyı bul",next:"secret"}
+  ],choiceAt:14000
+ },
+ exit:{
+  title:"SON IŞIK • ANA ÇIKIŞ",place:"OKUL GİRİŞİ",bg:"exit",
+  beats:[
+   {at:0,s:"ANLATICI",t:"Arda ana girişe doğru ilerledi. Dışarıdaki sokak alışılmışın aksine bomboştu.",action:"walk",cam:"follow"},
+   {at:4500,s:"ARDA",t:"Bu kadar sessiz olması hiç normal değil.",cam:"close",talk:"arda"},
+   {at:9000,s:"ANLATICI",t:"Camın diğer tarafında birkaç zombi yavaşça ilerliyordu. Ana kapı kilitliydi.",cam:"tension",action:"zombie"},
+   {at:13200,s:"ANLATICI",t:"Arda geri çekildi. Okulun arka tarafında başka bir kapı olduğunu hatırladı.",cam:"right"}
+  ],
+  options:[
+   {label:"Arşive dön ve anahtarı ara",next:"archive"},
+   {label:"Güvenlik odasına dön",next:"security"},
+   {label:"Bodruma in",next:"basement"}
+  ],choiceAt:17600
+ },
+ secret:{
+  title:"SON IŞIK • GİZLİ ODA",place:"GİZLİ ARŞİV",bg:"archive",ece:true,
+  beats:[
+   {at:0,s:"ANLATICI",t:"Duvarın arkasındaki küçük bir kapı açıldı. İçeride eski bilgisayarlar ve dosyalar vardı.",cam:"wide"},
+   {at:4500,s:"ARDA",t:"Bu okulun altında böyle bir yer olduğunu bilmiyordum.",cam:"close",talk:"arda"},
+   {at:9000,s:"ANLATICI",t:"Masadaki dosyada 'Karantina Projesi' yazıyordu. Olayların geçmişi burada saklanmıştı.",cam:"pickup"},
+   {at:13500,s:"ECE",t:"Bunu öğrenmek için buraya gelmemiz gerekmiyordu. Hemen bir çıkış bulalım.",cam:"right",talk:"ece"}
+  ],
+  options:[
+   {label:"Dosyaları alıp çıkış ara",next:"ending"},
+   {label:"Güvenlik odasına dön",next:"security"}
+  ],choiceAt:18000
+ },
+ ending:{
+  title:"SON IŞIK • BÖLÜM 1 SONU",place:"GİZLİ ARŞİV",bg:"archive",ece:true,
+  beats:[
+   {at:0,s:"ANLATICI",t:"Dosyaların içinde okulun yıllar önce başlattığı gizli bir araştırmaya ait belgeler bulundu.",cam:"wide"},
+   {at:4800,s:"ECE",t:"Bu olaylar bugün başlamamış. Okulda uzun zamandır bir şeyler saklanmış!",cam:"close",talk:"ece"},
+   {at:9500,s:"ARDA",t:"Bunun cevabını bulacağız. Ama önce buradan güvenli bir yere çıkmalıyız.",cam:"right",talk:"arda"}
+  ],
+  options:[{label:"Bölüm 1'i yeniden oyna",next:"intro"}],choiceAt:14500
+ }
 };
 
 function runBeat(b){
  if(b.cam)camera(b.cam);
  if(b.action)action(b.action);
- if(b.s&&b.t)speak(b.s,b.t);
- clearTalking();
- if(b.talk)$(b.talk==="ece"?"ece":"arda").classList.add("talking");
+ if(b.s&&b.t)speak(b.s,b.t,b.talk);
  $("progress").style.width=Math.min(100,b.at/21000*100)+"%";
 }
 function play(key){
  clearTimeline();
+ if(window.speechSynthesis)speechSynthesis.cancel();
  const s=scenes[key];
  if(!s)return;
+
  choicesBox.classList.remove("show");
  choicesBox.innerHTML="";
  phonePOV.classList.remove("show");
@@ -829,17 +1000,14 @@ function play(key){
  stage.dataset.scene=s.bg;
  stage.classList.toggle("show-ece",!!s.ece);
  stage.classList.remove("show-zombie");
+
  camera("wide");
- clearTalking();
- ["arda","ece","zombie"].forEach(id=>motion(id,"idle"));
+ document.querySelectorAll(".character").forEach(el=>el.dataset.motion="idle");
  $("keyItem").classList.remove("taken");
- if(key==="archive"&&inventory.includes("Eski anahtar")){
-  $("keyItem").style.display="none";
- }else $("keyItem").style.display="";
 
  s.beats.forEach(b=>later(()=>runBeat(b),b.at));
  later(()=>{
-  clearTalking();
+  document.querySelectorAll(".character").forEach(el=>el.classList.remove("talking"));
   motion("arda","idle");
   $("progress").style.width="100%";
   speak("ANLATICI","Şimdi ne yapmak istersin?");
