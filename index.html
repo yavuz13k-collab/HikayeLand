@@ -3,20 +3,20 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>HikâyeLand - SON IŞIK</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0c0b16;color:#fff;font-family:Arial,sans-serif}
-button{font-family:inherit;cursor:pointer}
-header{height:70px;background:#171529;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+html,body{margin:0;min-height:100%;background:#0b0b15;color:white;font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+header{height:68px;background:#171529;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
 .logo{font-size:24px;color:#b49aff;font-weight:900}
 nav a{color:#ddd;text-decoration:none;margin-left:20px}
 .hero{padding:65px 8%;background:radial-gradient(ellipse at 75% 20%,#493579,#17152b 55%,#0b0b16)}
 .hero h1{font-size:45px;margin:0;max-width:650px}
 .hero h1 span{color:#b49aff}
 .hero p{color:#c7bfd8;line-height:1.7;max-width:500px}
-.btn{background:#7958ef;border:0;color:white;padding:14px 24px;border-radius:9px;font-weight:bold}
+.btn{background:#7958ef;color:white;border:0;padding:14px 24px;border-radius:9px;font-weight:bold}
 .btn:hover{background:#987aff}
 .container{max-width:1100px;margin:auto;padding:35px 22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
@@ -27,179 +27,222 @@ nav a{color:#ddd;text-decoration:none;margin-left:20px}
 .info button{width:100%}
 footer{text-align:center;color:#777;padding:30px}
 
-/* OYUN EKRANI */
-#game{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:1000;background:#10101c;flex-direction:column;overflow:hidden}
-#game:fullscreen{height:100%;width:100%}
-.topline{height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#11111d;border-bottom:1px solid #39334c;position:relative}
-.exit{position:absolute;left:9px;top:5px;background:#302b3c;color:#ddd;font-size:11px;padding:7px 12px;border-radius:6px;border:1px solid #554b68}
-.exit:hover{background:#684248}
-.chapter{font-size:12px;color:#b9a6ff;font-weight:bold;letter-spacing:2px}
+/* OYUN */
+#game{
+display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
+z-index:1000;background:#10101c;flex-direction:column;overflow:hidden;
+}
+.topbar{
+height:43px;flex-shrink:0;background:#11111d;
+border-bottom:1px solid #39334c;display:grid;
+grid-template-columns:80px 1fr auto;align-items:center;padding:0 8px;gap:5px;
+}
+.exit{font-size:11px;background:#302b3c;color:#ddd;border:1px solid #554b68;padding:7px 10px;border-radius:6px}
+.chapter{font-size:11px;text-align:center;color:#b9a6ff;font-weight:bold;letter-spacing:1px}
+.tools{display:flex;gap:5px}
+.tool{font-size:10px;background:#29263b;color:#ded7f6;border:1px solid #47405e;border-radius:6px;padding:7px 8px}
+.tool.active{border-color:#9e85ff;color:#c5afff}
 
-.stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#27303a}
-.world{position:absolute;inset:0;overflow:hidden;transform:scale(1);transform-origin:50% 55%;transition:transform 2.3s cubic-bezier(.2,.7,.2,1),filter 1.4s}
+/* Sahne */
+.stage{flex:1;min-height:0;position:relative;overflow:hidden;background:#a4b9c2}
+.world{
+position:absolute;inset:0;overflow:hidden;transform-origin:50% 55%;
+transform:scale(1);transition:transform 1.3s ease;
+background:linear-gradient(#a8c0ce 0%,#c9c8b8 65%,#82796c 65%,#514b49 100%);
+}
 .world.cam-wide{transform:scale(1)}
-.world.cam-left{transform:scale(1.12) translate(5%,0)}
-.world.cam-right{transform:scale(1.12) translate(-5%,0)}
-.world.cam-close{transform:scale(1.23) translate(-3%,1%)}
-.world.cam-follow{transform:scale(1.13) translate(-5%,0)}
-.world.cam-pickup{transform:scale(1.48) translate(-7%,-7%);transform-origin:58% 76%}
-.world.cam-tension{transform:scale(1.23) translate(3%,0)}
-.world.cam-phone{filter:blur(3px) brightness(.4);transform:scale(1.08)}
-.world.cam-low{transform:scale(1.17) translateY(5%)}
-
-.backdrop{position:absolute;inset:0;background:linear-gradient(#a6bfcb 0%,#c7c6b6 64%,#817969 65%,#4b4847 100%)}
-.backdrop:after{content:"";position:absolute;bottom:0;height:21%;width:100%;background:repeating-linear-gradient(90deg,#635b55 0 3px,#a18b76 3px 100px);border-top:8px solid #d2c1a5}
-.ceiling{position:absolute;top:0;width:100%;height:13%;background:#696970}
-.ceiling:after{content:"";position:absolute;bottom:0;width:100%;height:6px;background:#d6c9ab}
-.lamp{position:absolute;top:8%;left:20%;width:12%;height:9px;background:#fff5ce;box-shadow:0 0 22px 8px #fff5ce55;z-index:1}
-.lamp.two{left:67%}
-.lightbeam{position:absolute;left:20%;top:0;width:38%;height:85%;background:linear-gradient(180deg,#fff9d044,transparent);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
-.window{position:absolute;top:17%;left:7%;width:21%;height:37%;background:linear-gradient(135deg,#8ac1d4,#d5e3dc);border:10px solid #e5d8c1;box-shadow:inset 0 0 0 3px #87aab1}
-.window:before{content:"";position:absolute;left:48%;height:100%;width:5px;background:#e5d8c1}
-.window:after{content:"";position:absolute;top:48%;height:5px;width:100%;background:#e5d8c1}
-.board{position:absolute;top:17%;right:8%;width:26%;height:28%;background:#416c60;border:10px solid #a78a68;box-shadow:0 8px 12px #2225}
-.board:before{content:"";position:absolute;top:25%;left:12%;width:72%;height:3px;background:#eee4c9;box-shadow:0 30px #eee4c9,0 60px #eee4c9}
-.lockers{position:absolute;left:3%;bottom:20%;height:42%;width:14%;display:flex;gap:3px}
-.lockers span{height:100%;flex:1;background:#567d88;border:4px solid #d2d1c4;position:relative}
-.lockers span:after{content:"";position:absolute;right:3px;top:48%;width:3px;height:17px;background:#ddd}
-.door{position:absolute;right:6%;bottom:20%;height:65%;width:15%;background:#77553c;border:9px solid #d7bd94;border-radius:4px 4px 0 0}
-.door:after{content:"";position:absolute;right:12%;top:52%;width:9px;height:9px;border-radius:50%;background:#eed187}
-.desk{position:absolute;bottom:20%;left:34%;width:26%;height:9%;background:#8a6248;border:5px solid #65442f;border-radius:4px}
-.desk:after{content:"";position:absolute;left:10%;top:90%;width:8px;height:70px;background:#65442f;box-shadow:150px 0 #65442f}
-.bookshelf{display:none;position:absolute;left:4%;top:10%;width:24%;height:68%;background:#79533d;border:9px solid #513c32}
-.bookshelf:before{content:"";position:absolute;top:30%;left:0;width:100%;height:8px;background:#4b362b;box-shadow:0 85px #4b362b}
-.bookshelf:after{content:"";position:absolute;left:12%;top:5%;width:17px;height:50px;background:#d28b60;box-shadow:30px 0 #d8b66e,60px 0 #6688a5,90px 0 #9a7cba,15px 90px #719b87,50px 90px #c57c5a}
-.monitor{display:none;position:absolute;right:7%;top:17%;width:47%;height:35%;background:#20283a;border:12px solid #565363}
-.monitor:before{content:"CAM 01   CAM 02";position:absolute;left:7%;top:12%;width:42%;height:70%;color:#b7d7cf;background:linear-gradient(135deg,#405d6a,#152b38);border:3px solid #9093a0;padding:15px 5px;font-size:10px;box-shadow:130px 0 #252d40}
-.monitor:after{content:"CANLI KAMERA";position:absolute;bottom:4%;right:7%;color:#b8cecd;font-size:10px;letter-spacing:2px}
-
-/* Mekânlar */
-#stage[data-scene="library"] .backdrop{background:linear-gradient(#9b806b 0%,#c0a68a 64%,#927457 65%,#50453d 100%)}
-#stage[data-scene="library"] .bookshelf{display:block}
-#stage[data-scene="library"] .window{left:43%;width:20%}
+.world.cam-left{transform:scale(1.10) translateX(4%)}
+.world.cam-right{transform:scale(1.10) translateX(-4%)}
+.world.cam-close{transform:scale(1.17)}
+.world.cam-follow{transform:scale(1.08) translateX(-3%)}
+.world.cam-pickup{transform:scale(1.35) translate(-7%,-3%);transform-origin:60% 76%}
+.world.cam-tension{transform:scale(1.13) translateX(3%)}
+.world.cam-low{transform:scale(1.10) translateY(3%)}
+.world:after{
+content:"";position:absolute;bottom:0;width:100%;height:20%;
+border-top:7px solid #d0bfa4;
+background:repeating-linear-gradient(90deg,#665c53 0 3px,#a28b75 3px 95px);
+}
+.wall-ceiling{position:absolute;top:0;width:100%;height:13%;background:#6a6970}
+.wall-ceiling:after{content:"";position:absolute;bottom:0;height:5px;background:#d5c9ad;width:100%}
+.lamp{position:absolute;top:8%;left:22%;height:8px;width:12%;background:#fff2c4}
+.lamp.second{left:68%}
+.window{
+position:absolute;top:17%;left:8%;width:20%;height:36%;
+background:linear-gradient(135deg,#81b6cd,#d5e5df);
+border:9px solid #e5d8c1;
+}
+.window:before{content:"";position:absolute;left:48%;height:100%;width:5px;background:#eee0c8}
+.window:after{content:"";position:absolute;top:48%;height:5px;width:100%;background:#eee0c8}
+.board{position:absolute;top:17%;right:8%;width:25%;height:28%;background:#416b5d;border:9px solid #a68c69}
+.board:after{content:"";position:absolute;top:25%;left:12%;width:75%;height:3px;background:#eee4cb;box-shadow:0 30px #eee4cb,0 60px #eee4cb}
+.lockers{position:absolute;left:3%;bottom:20%;height:41%;width:14%;display:flex;gap:3px}
+.lockers span{flex:1;background:#587e89;border:4px solid #d5d0bf}
+.door{position:absolute;right:6%;bottom:20%;height:65%;width:15%;background:#79583f;border:9px solid #d6bd96}
+.door:after{content:"";position:absolute;right:12%;top:52%;width:9px;height:9px;border-radius:50%;background:#edcf7c}
+.table{display:none;position:absolute;bottom:20%;left:42%;width:28%;height:9%;background:#8c6448;border:5px solid #684932}
+.table:after{content:"";position:absolute;left:10%;top:90%;width:8px;height:65px;background:#684932;box-shadow:145px 0 #684932}
+.shelf{display:none;position:absolute;left:4%;top:9%;width:23%;height:68%;background:#79543c;border:8px solid #523a2e}
+.shelf:after{content:"";position:absolute;left:12%;top:8%;width:16px;height:49px;background:#cf805c;box-shadow:30px 0 #d4b66d,60px 0 #6c91a5,90px 0 #9a7aba,15px 90px #719b87,55px 90px #c57d59,85px 90px #d5ae62}
+.monitor{display:none;position:absolute;right:7%;top:17%;width:48%;height:36%;background:#252c3d;border:11px solid #565365}
+.monitor:after{content:"CANLI KAMERA   CAM 01";color:#b7cdc8;font-size:10px;position:absolute;bottom:5%;left:5%}
+#stage[data-scene="library"]{background:#9b806b}
+#stage[data-scene="library"] .world{background:linear-gradient(#9b806b 0 65%,#907258 65%,#51453c)}
+#stage[data-scene="library"] .shelf{display:block}
+#stage[data-scene="library"] .table{display:block}
 #stage[data-scene="library"] .board,#stage[data-scene="library"] .lockers{display:none}
-#stage[data-scene="security"] .backdrop{background:linear-gradient(#434451 0%,#646071 64%,#62534b 65%,#3a3438 100%)}
+#stage[data-scene="security"] .world{background:linear-gradient(#434451 0 65%,#62534b 65%,#393439)}
 #stage[data-scene="security"] .monitor{display:block}
 #stage[data-scene="security"] .window,#stage[data-scene="security"] .board,#stage[data-scene="security"] .lockers{display:none}
-#stage[data-scene="exit"] .backdrop{background:linear-gradient(#657a87 0%,#a5aaa7 64%,#756c60 65%,#34353a 100%)}
-#stage[data-scene="exit"] .window{width:40%;height:50%;left:30%;background:linear-gradient(135deg,#263b50,#1d2636)}
-#stage[data-scene="exit"] .board,#stage[data-scene="exit"] .lockers{display:none}
-#stage[data-scene="archive"] .backdrop{background:linear-gradient(#776b65 0%,#ad967e 64%,#78604d 65%,#393238 100%)}
+#stage[data-scene="archive"] .world{background:linear-gradient(#776b65 0 65%,#78604d 65%,#393238)}
+#stage[data-scene="archive"] .shelf,#stage[data-scene="archive"] .table{display:block}
 #stage[data-scene="archive"] .window,#stage[data-scene="archive"] .board,#stage[data-scene="archive"] .lockers{display:none}
-#stage[data-scene="archive"] .bookshelf{display:block;left:4%;width:19%}
-#stage[data-scene="basement"] .backdrop{background:linear-gradient(#343344 0%,#605568 64%,#51454a 65%,#29262d 100%)}
+#stage[data-scene="basement"] .world{background:linear-gradient(#393647 0 65%,#51454a 65%,#29262d)}
 #stage[data-scene="basement"] .window,#stage[data-scene="basement"] .board,#stage[data-scene="basement"] .lockers{display:none}
-#stage[data-scene="basement"] .door{background:#51483f}
+#stage[data-scene="exit"] .world{background:linear-gradient(#657d8b 0 65%,#756c60 65%,#34353a)}
+#stage[data-scene="exit"] .window{width:40%;height:48%;left:30%;background:#25374c}
+#stage[data-scene="exit"] .board,#stage[data-scene="exit"] .lockers{display:none}
+#stage[data-scene="storage"] .world{background:linear-gradient(#49464b 0 65%,#594b43 65%,#302d32)}
+#stage[data-scene="storage"] .window,#stage[data-scene="storage"] .board,#stage[data-scene="storage"] .lockers{display:none}
+#stage[data-scene="storage"] .shelf{display:block}
 
-/* Önemli nesneler */
-.prop-key{display:none;position:absolute;left:61%;bottom:29%;width:68px;height:48px;z-index:5;filter:drop-shadow(0 5px 5px #18121c)}
-#stage[data-scene="archive"] .prop-key{display:block}
-.prop-key svg{width:100%;height:100%}
-.prop-key.taken{animation:keyFly 1.25s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes keyFly{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}45%{transform:translate(45px,-100px) rotate(90deg) scale(1.1);opacity:1}100%{transform:translate(105px,-175px) rotate(250deg) scale(.3);opacity:0}}
-.inventory{display:none;position:absolute;right:15px;top:14px;padding:9px 12px;background:#171526d9;border:1px solid #b69cff;border-radius:8px;font-size:12px;z-index:8}
+/* Nesneler */
+.key-item{display:none;position:absolute;left:59%;bottom:29%;width:64px;height:45px;z-index:5}
+#stage[data-scene="archive"] .key-item{display:block}
+.key-item svg{width:100%;height:100%}
+.key-item.taken{animation:keyTaken .8s ease-in forwards}
+@keyframes keyTaken{
+0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}
+100%{transform:translate(75px,-110px) rotate(170deg) scale(.2);opacity:0}
+}
+.location{position:absolute;left:12px;top:12px;background:#151522c9;padding:8px 11px;border-radius:6px;font-size:10px;letter-spacing:1px;z-index:5}
+.inventory{display:none;position:absolute;right:12px;top:12px;background:#171526e8;border:1px solid #9e85ff;border-radius:7px;padding:8px;font-size:11px;z-index:6}
 .inventory.show{display:block}
-.pickup-pop{position:absolute;left:50%;bottom:12px;transform:translateX(-50%) translateY(15px);z-index:15;padding:11px 16px;background:#191a2cef;border:1px solid #a38aff;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.3s}
-.pickup-pop.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Karakterler */
-.character{position:absolute;bottom:5%;width:205px;height:90%;max-height:390px;transform-origin:bottom center;z-index:4;transition:filter .5s}
-#arda{left:34%}
-#ece{left:65%;display:none}
-#zombie{display:none;left:77%;width:165px;z-index:3}
+.character{
+position:absolute;bottom:1%;width:clamp(112px,19vw,205px);
+aspect-ratio:180/340;max-height:87%;z-index:4;
+}
+#arda{left:34%}#ece{left:64%;display:none}
+#zombie{left:77%;width:clamp(100px,16vw,165px);display:none;z-index:3}
 #stage.show-ece #ece{display:block}
 #stage.show-zombie #zombie{display:block}
 .character svg{width:100%;height:100%;overflow:visible}
-.character .body{transform-box:fill-box;transform-origin:50% 95%}
-.character .limb{transform-box:view-box}
-.character .arm-right{transform-origin:123px 148px}
-.character .arm-left{transform-origin:76px 148px}
-.character .leg-left{transform-origin:78px 246px}
-.character .leg-right{transform-origin:112px 246px}
-.character[data-motion="idle"]{animation:idleBody 3s ease-in-out infinite}
-@keyframes idleBody{0%,100%{translate:0 0}50%{translate:0 -3px}}
-.character[data-motion="walk"]{animation:walkMove 2.4s ease-in-out forwards}
-@keyframes walkMove{0%{translate:0 0}100%{translate:115px 0}}
-.character[data-motion="run"]{animation:runMove 1.35s ease-in forwards}
-@keyframes runMove{to{translate:210px 0}}
-.character[data-motion="reach"] .body{animation:bendBody 1.25s ease-in-out forwards}
-.character[data-motion="reach"] .arm-right{animation:reachArm 1.3s ease-in-out forwards}
-.character[data-motion="reach"] .arm-left{animation:reachOther 1.3s ease-in-out forwards}
-@keyframes bendBody{0%,100%{transform:rotate(0)}45%,70%{transform:rotate(7deg) translateY(5px)}}
-@keyframes reachArm{0%{transform:rotate(0)}40%,75%{transform:rotate(-65deg)}100%{transform:rotate(-8deg)}}
-@keyframes reachOther{0%,100%{transform:rotate(0)}50%{transform:rotate(-15deg)}}
-.character[data-motion="phone"] .arm-right{animation:phoneArm 1.1s ease-in-out forwards}
-@keyframes phoneArm{0%{transform:rotate(0)}55%,100%{transform:rotate(-38deg)}}
-.character[data-motion="look"] .body{animation:lookBody .8s ease-in-out}
-@keyframes lookBody{50%{transform:rotate(-7deg)}}
-.character[data-motion="hide"]{animation:hideMove 1.2s forwards}
-@keyframes hideMove{to{translate:0 60px;scale:.86}}
-.character .leg-left,.character .leg-right,.character .arm-right,.character .arm-left{transition:transform .3s}
-.character[data-motion="walk"] .leg-left,.character[data-motion="run"] .leg-left{animation:legSwing .32s infinite alternate}
-.character[data-motion="walk"] .leg-right,.character[data-motion="run"] .leg-right{animation:legSwing .32s infinite alternate-reverse}
-.character[data-motion="walk"] .arm-left,.character[data-motion="run"] .arm-left{animation:armSwing .32s infinite alternate}
-.character[data-motion="walk"] .arm-right,.character[data-motion="run"] .arm-right{animation:armSwing .32s infinite alternate-reverse}
-@keyframes legSwing{to{transform:rotate(19deg)}}
-@keyframes armSwing{to{transform:rotate(-17deg)}}
+.sprite{transform-origin:50% 90%;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.character[data-motion="walk"]{animation:walkMove 1.5s ease-in-out forwards}
+.character[data-motion="run"]{animation:runMove .85s ease-in forwards}
+@keyframes walkMove{0%{transform:translateX(0)}100%{transform:translateX(60px)}}
+@keyframes runMove{to{transform:translateX(115px)}}
+.character[data-motion="reach"] .sprite{animation:lean .8s ease forwards}
+@keyframes lean{50%{transform:rotate(8deg) translateY(4px)}100%{transform:rotate(0)}}
+.character[data-motion="reach"] .arm-right{animation:reachArm .85s ease-in-out forwards}
+@keyframes reachArm{0%{transform:rotate(0)}55%{transform:rotate(-65deg)}100%{transform:rotate(-12deg)}}
+.character[data-motion="hide"]{animation:hideMove .9s forwards}
+@keyframes hideMove{to{transform:translateY(30px) scale(.88)}}
+.character .arm-right,.character .arm-left,.character .leg-right,.character .leg-left{
+transform-box:fill-box;transition:transform .2s;
+}
+.character .arm-right{transform-origin:90% 15%}
+.character .arm-left{transform-origin:10% 15%}
+.character .leg-right{transform-origin:50% 4%}
+.character .leg-left{transform-origin:50% 4%}
+.character[data-motion="walk"] .leg-left,.character[data-motion="run"] .leg-left{animation:legSwing .3s infinite alternate}
+.character[data-motion="walk"] .leg-right,.character[data-motion="run"] .leg-right{animation:legSwing .3s infinite alternate-reverse}
+.character[data-motion="walk"] .arm-left,.character[data-motion="run"] .arm-left{animation:armSwing .3s infinite alternate}
+.character[data-motion="walk"] .arm-right,.character[data-motion="run"] .arm-right{animation:armSwing .3s infinite alternate-reverse}
+@keyframes legSwing{to{transform:rotate(17deg)}}
+@keyframes armSwing{to{transform:rotate(-15deg)}}
 
-/* Ağız: aynı noktada küçük açılıp kapanır */
+/* Ağız aynı yerde açılır, aşağı kaymaz */
 .mouth-open{opacity:0;transform-box:fill-box;transform-origin:center}
-.mouth-closed{opacity:1}
-.character.talking .mouth-open{opacity:1;animation:mouthTalk .22s ease-in-out infinite alternate}
+.character.talking .mouth-open{opacity:1;animation:mouth .2s infinite alternate}
 .character.talking .mouth-closed{opacity:0}
-@keyframes mouthTalk{from{transform:scaleY(.3)}to{transform:scaleY(1.15)}}
+@keyframes mouth{from{transform:scaleY(.3)}to{transform:scaleY(1.1)}}
 
-/* Telefonun birinci şahıs görünümü */
-.phone-pov{display:none;position:absolute;inset:0;z-index:20;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse,#41475a 0%,#121521 73%);overflow:hidden}
-.phone-pov.show{display:flex;animation:povFade .45s ease}
-@keyframes povFade{from{opacity:0}to{opacity:1}}
-.pov-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:3px;color:#d7d3e4;white-space:nowrap}
-.phone-hand{position:absolute;bottom:-18%;left:50%;width:180px;height:54%;transform:translateX(-50%) rotate(-5deg);background:linear-gradient(90deg,#b77c60,#e8b18b 30%,#e5ad87 75%,#a96e59);border-radius:75px 75px 25px 25px;box-shadow:0 0 40px #0008}
-.phone-sleeve{position:absolute;bottom:-8%;left:50%;transform:translateX(-50%);width:190px;height:24%;border-radius:55px 55px 0 0;background:linear-gradient(90deg,#44336e,#8665bd,#45326e);z-index:1}
-.phone-device{position:relative;height:min(78%,470px);aspect-ratio:9/18.5;width:auto;max-width:78%;background:#090a10;border:7px solid #555965;border-radius:35px;padding:9px;box-shadow:0 20px 65px #000b;transform:translateY(35px) rotate(-2deg);animation:phoneRaise .7s cubic-bezier(.15,.8,.3,1) forwards;z-index:2}
+/* Telefon */
+.phone-pov{display:none;position:absolute;inset:0;z-index:20;background:#141b2a;align-items:center;justify-content:center;flex-direction:column}
+.phone-pov.show{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.phone-device{
+height:min(76%,480px);aspect-ratio:9/18.5;max-width:78%;
+border:7px solid #626777;border-radius:32px;background:#090a10;padding:8px;
+transform:translateY(40px) rotate(-3deg);animation:phoneRaise .45s ease forwards;
+}
 @keyframes phoneRaise{to{transform:translateY(0) rotate(0)}}
-.phone-screen{height:100%;border-radius:25px;background:linear-gradient(#3c526c,#19283b);padding:18px 12px;position:relative;overflow:hidden}
-.phone-notch{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:36%;height:15px;border-radius:12px;background:#080a0e}
-.phone-status{display:flex;justify-content:space-between;font-size:10px;margin-top:5px;color:white}
-.phone-clock{text-align:center;margin-top:16%;font-size:52px;font-weight:300;text-shadow:0 2px 12px #0004}
-.phone-date{text-align:center;color:#e1e4e8;font-size:12px;margin-top:3px}
-.notification{margin-top:22%;background:#e9ecf0;color:#1e2936;border-radius:14px;padding:14px 12px;box-shadow:0 5px 20px #0005;animation:notificationIn .65s .6s both}
-@keyframes notificationIn{from{opacity:0;transform:translateY(-30px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.notif-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#566273}
-.notif-icon{width:24px;height:24px;background:#d94d47;border-radius:7px;display:grid;place-items:center;color:white;font-size:15px}
-.notification h3{font-size:13px;margin:10px 0 5px}
-.notification p{font-size:11px;line-height:1.5;margin:0;color:#354253}
-.phone-hint{position:absolute;bottom:16px;color:#d8d6e0;font-size:11px;letter-spacing:1px;z-index:3}
+.phone-screen{height:100%;border-radius:23px;background:linear-gradient(#3f5876,#1c293b);padding:15px;overflow:hidden}
+.phone-status{font-size:10px;display:flex;justify-content:space-between}
+.phone-clock{text-align:center;margin-top:15%;font-size:48px;font-weight:300}
+.phone-date{text-align:center;font-size:11px;color:#d4dce5}
+.notification{background:#edf0f4;color:#202b38;border-radius:12px;margin-top:24%;padding:13px;animation:notification .4s .25s both}
+@keyframes notification{from{transform:translateY(-15px);opacity:0}to{transform:translateY(0);opacity:1}}
+.notification small{font-size:10px;color:#627083}
+.notification h3{font-size:13px;margin:9px 0 5px}
+.notification p{font-size:11px;line-height:1.45;margin:0}
+.phone-title{position:absolute;top:16px;font-size:10px;letter-spacing:2px;color:#ddd}
+.phone-hint{position:absolute;bottom:12px;font-size:10px;color:#ddd}
 
-/* Diyaloglar */
-.dialogue{flex-shrink:0;min-height:145px;background:linear-gradient(135deg,#171526,#222037);border-top:2px solid #62518a;padding:12px 5% 14px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:10}
+/* Bildirim ve envanter */
+.pickup-pop{display:none;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#171a2b;border:1px solid #9d85ff;padding:10px 15px;border-radius:8px;font-size:12px;z-index:11;white-space:nowrap}
+.pickup-pop.show{display:block;animation:fadeIn .2s}
+
+/* Diyalog */
+.dialogue{
+flex-shrink:0;min-height:145px;max-height:34%;
+overflow-y:auto;background:linear-gradient(135deg,#171526,#222037);
+border-top:2px solid #62518a;padding:12px 5% 13px;
+display:flex;flex-direction:column;justify-content:center;
+}
 .speaker{color:#b5a0ff;font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:7px}
-#text{font-size:14px;line-height:1.65;color:#f2eff9;max-width:1100px;min-height:35px}
-.choices{display:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;margin-top:10px;max-width:1100px}
+#text{font-size:14px;line-height:1.6;color:#f2eff9;min-height:34px}
+.choices{display:none;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}
 .choices.show{display:grid}
-.choice{background:#302947;color:#eee;border:1px solid #63527e;border-radius:8px;text-align:left;padding:12px;font-size:13px;transition:.2s}
-.choice:hover{background:#57437e;border-color:#b49aff;transform:translateY(-2px)}
-.waitbar{height:3px;background:#ffffff17;margin-top:8px;overflow:hidden;border-radius:5px}
-.waitbar span{display:block;width:0;height:100%;background:#9c82ff;transition:width .3s linear}
+.choice{background:#302947;color:#eee;border:1px solid #63527e;border-radius:8px;text-align:left;padding:11px;font-size:13px}
+.choice:hover{background:#57437e;border-color:#b49aff}
+.waitbar{height:3px;background:#ffffff17;margin-top:8px;overflow:hidden}
+.waitbar span{display:block;height:100%;width:0;background:#9c82ff;transition:width .3s linear}
 
-@media(max-width:650px){
- header{padding:12px;height:auto}nav a{font-size:12px;margin-left:8px}
- .hero{padding:45px 7%}.hero h1{font-size:34px}
- .character{width:130px;height:72%;bottom:6%}
- #arda{left:25%}#ece{left:58%}#zombie{width:100px;left:73%}
- .dialogue{min-height:165px;padding:10px 13px}
- #text{font-size:12px}
- .choices{grid-template-columns:1fr;gap:6px}
- .choice{padding:9px;font-size:12px}
- .phone-device{height:75%;max-width:76%}
- .phone-clock{font-size:42px}
- .phone-hand{width:145px}
- .phone-sleeve{width:155px}
+/* Düşük grafik */
+.low-graphics .world{transition-duration:.3s}
+.low-graphics .sprite{animation:none}
+.low-graphics .lamp{display:none}
+.low-graphics .world:after{background:#887967}
+.low-graphics .character{will-change:transform}
+.low-graphics .stage *{box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* Telefon ve küçük ekranlar */
+@media(max-width:700px){
+header{height:58px;padding:10px 16px}
+.logo{font-size:20px}nav a{font-size:12px;margin-left:9px}
+.hero{padding:42px 7%}.hero h1{font-size:34px}
+.topbar{height:44px;grid-template-columns:66px 1fr auto;padding:0 5px;gap:3px}
+.exit{font-size:10px;padding:7px 6px}
+.chapter{font-size:10px;letter-spacing:0}
+.tools{gap:3px}
+.tool{font-size:9px;padding:6px 5px}
+.character{width:clamp(112px,38vw,165px);bottom:1%}
+#arda{left:20%}#ece{left:59%}
+#zombie{width:clamp(95px,30vw,135px);left:70%}
+.dialogue{min-height:155px;max-height:35%;padding:10px 12px}
+#text{font-size:12px;line-height:1.5}
+.choices{grid-template-columns:1fr;gap:6px;margin-top:7px}
+.choice{padding:9px;font-size:12px}
+.phone-device{height:min(70%,450px);max-width:78%}
+}
+@media(max-height:500px) and (orientation:landscape){
+.dialogue{min-height:100px;max-height:30%;padding:6px 14px}
+.stage{min-height:0}
+.character{width:clamp(90px,15vw,145px)}
+.phone-device{height:78%}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="logo">✦ HikâyeLand</div>
  <nav><a href="#">Ana Sayfa</a><a href="#games">Oyunlar</a></nav>
@@ -218,7 +261,7 @@ footer{text-align:center;color:#777;padding:30px}
    <div class="cover">🧟</div>
    <div class="info">
     <h3>SON IŞIK</h3>
-    <p>Okulda başlayan gizemli zombi salgınında arkadaşlarını bul ve doğru kararları ver.</p>
+    <p>Okulda başlayan gizemli olayların ardındaki sırrı keşfet.</p>
     <button class="btn" onclick="startGame()">OYNA →</button>
    </div>
   </div>
@@ -227,173 +270,162 @@ footer{text-align:center;color:#777;padding:30px}
 <footer>© 2026 HikâyeLand</footer>
 
 <div id="game">
- <div class="topline">
+ <div class="topbar">
   <button class="exit" onclick="exitGame()">← ÇIKIŞ</button>
-  <span class="chapter" id="chapter">SON IŞIK</span>
+  <div class="chapter" id="chapter">SON IŞIK</div>
+  <div class="tools">
+   <button class="tool active" id="sfxBtn" onclick="toggleSfx()">♫ Ses açık</button>
+   <button class="tool active" id="voiceBtn" onclick="toggleVoice()">Konuşma açık</button>
+   <button class="tool" id="lowBtn" onclick="toggleLow()">Düşük grafik</button>
+  </div>
  </div>
 
  <div class="stage" id="stage" data-scene="hall">
   <div class="world cam-wide" id="world">
-   <div class="backdrop"></div><div class="ceiling"></div>
-   <div class="lamp"></div><div class="lamp two"></div><div class="lightbeam"></div>
+   <div class="wall-ceiling"></div>
+   <div class="lamp"></div><div class="lamp second"></div>
    <div class="window"></div><div class="board"></div>
    <div class="lockers"><span></span><span></span><span></span><span></span></div>
-   <div class="door"></div><div class="desk"></div><div class="bookshelf"></div><div class="monitor"></div>
+   <div class="door"></div><div class="table"></div><div class="shelf"></div><div class="monitor"></div>
 
-   <div class="prop-key" id="propKey">
-    <svg viewBox="0 0 100 65" aria-label="Eski anahtar">
+   <div class="key-item" id="keyItem">
+    <svg viewBox="0 0 100 65">
      <circle cx="25" cy="27" r="19" fill="none" stroke="#f0cc70" stroke-width="9"/>
      <circle cx="25" cy="27" r="8" fill="none" stroke="#ac8342" stroke-width="3"/>
      <path d="M44 27 H91 V38 H80 V47 H68 V38 H44Z" fill="#e8bd5e" stroke="#8f6b35" stroke-width="3"/>
-     <path d="M47 23 H90" stroke="#fff0ad" stroke-width="2"/>
     </svg>
    </div>
 
+   <div class="location" id="location">OKUL KORİDORU</div>
+   <div class="inventory" id="inventory">🎒 Eşyalar: <span id="items">Boş</span></div>
+
+   <!-- ARDA -->
    <div class="character" id="arda" data-motion="idle">
-    <svg viewBox="0 0 180 340" aria-label="Arda">
-     <ellipse cx="90" cy="327" rx="43" ry="8" fill="#17152355"/>
-     <g class="body">
-      <g class="limb leg-left">
+    <svg viewBox="0 0 180 340">
+     <g class="sprite">
+      <ellipse cx="90" cy="327" rx="43" ry="8" fill="#17152344"/>
+      <g class="leg-left">
        <path d="M76 231 L68 290 L58 315" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/>
        <path d="M76 231 L68 290 L58 315" fill="none" stroke="#35435b" stroke-width="13" stroke-linecap="round"/>
        <path d="M47 314 Q64 305 72 320 L73 329 L44 329Z" fill="#ece9e4" stroke="#292631" stroke-width="4"/>
       </g>
-      <g class="limb leg-right">
+      <g class="leg-right">
        <path d="M106 231 L115 290 L125 315" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/>
        <path d="M106 231 L115 290 L125 315" fill="none" stroke="#35435b" stroke-width="13" stroke-linecap="round"/>
        <path d="M111 320 Q125 306 136 316 L141 329 L112 329Z" fill="#ece9e4" stroke="#292631" stroke-width="4"/>
       </g>
-      <g class="limb arm-left">
+      <g class="arm-left">
        <path d="M67 143 L47 190 L49 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/>
        <path d="M67 143 L47 190 L49 228" fill="none" stroke="#e9b18b" stroke-width="14" stroke-linecap="round"/>
       </g>
-      <g class="limb arm-right">
+      <g class="arm-right">
        <path d="M114 143 L133 190 L131 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/>
        <path d="M114 143 L133 190 L131 228" fill="none" stroke="#e9b18b" stroke-width="14" stroke-linecap="round"/>
       </g>
-      <path d="M75 127 Q90 143 105 127 L119 143 L134 172 L117 184 L112 175 L114 247 L66 247 L68 175 L62 184 L46 172 L62 143Z" fill="#7254b9" stroke="#292631" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M75 127 Q90 143 105 127 L119 143 L134 172 L117 184 L112 175 L114 247 L66 247 L68 175 L62 184 L46 172 L62 143Z" fill="#7254b9" stroke="#292631" stroke-width="4"/>
       <path d="M78 136 Q90 165 102 136 L108 144 Q90 177 72 144Z" fill="#49377e"/>
       <path d="M90 158 L90 236" stroke="#d8cbef" stroke-width="2" opacity=".5"/>
       <rect x="80" y="107" width="20" height="33" rx="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
       <circle cx="90" cy="77" r="43" fill="#e9b18b" stroke="#292631" stroke-width="4"/>
       <circle cx="47" cy="84" r="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
       <circle cx="133" cy="84" r="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
-      <path d="M47 75 Q39 35 70 22 Q85 14 103 21 L112 12 L120 29 Q143 42 132 79 L121 66 L112 45 Q95 69 65 62 L56 80Z" fill="#493024" stroke="#292631" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M47 75 Q39 35 70 22 Q85 14 103 21 L112 12 L120 29 Q143 42 132 79 L121 66 L112 45 Q95 69 65 62 L56 80Z" fill="#493024" stroke="#292631" stroke-width="4"/>
       <path d="M62 38 Q72 24 91 27" fill="none" stroke="#79533b" stroke-width="4" stroke-linecap="round"/>
-      <path d="M70 76 Q79 71 85 77 M98 77 Q107 71 114 77" fill="none" stroke="#493024" stroke-width="3" stroke-linecap="round"/>
+      <path d="M70 76 Q79 71 85 77 M98 77 Q107 71 114 77" fill="none" stroke="#493024" stroke-width="3"/>
       <ellipse cx="78" cy="88" rx="3.7" ry="5.3" fill="#27242d"/>
       <ellipse cx="105" cy="88" rx="3.7" ry="5.3" fill="#27242d"/>
       <path d="M90 92 L87 103 L93 105" fill="none" stroke="#c88a6c" stroke-width="2"/>
       <g class="mouth">
-       <path class="mouth-closed" d="M79 115 Q90 122 102 115" fill="none" stroke="#974e4a" stroke-width="3" stroke-linecap="round"/>
+       <path class="mouth-closed" d="M79 115 Q90 122 102 115" fill="none" stroke="#974e4a" stroke-width="3"/>
        <ellipse class="mouth-open" cx="90" cy="118" rx="5" ry="3.1" fill="#713d42"/>
       </g>
      </g>
     </svg>
    </div>
 
+   <!-- ECE -->
    <div class="character" id="ece" data-motion="idle">
-    <svg viewBox="0 0 180 340" aria-label="Ece">
-     <ellipse cx="90" cy="327" rx="43" ry="8" fill="#17152355"/>
-     <g class="body">
-      <g class="limb leg-left">
+    <svg viewBox="0 0 180 340">
+     <g class="sprite">
+      <ellipse cx="90" cy="327" rx="43" ry="8" fill="#17152344"/>
+      <g class="leg-left">
        <path d="M76 231 L67 290 L58 315" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/>
        <path d="M76 231 L67 290 L58 315" fill="none" stroke="#394b58" stroke-width="13" stroke-linecap="round"/>
        <path d="M47 314 Q64 305 72 320 L73 329 L44 329Z" fill="#e9e7e4" stroke="#292631" stroke-width="4"/>
       </g>
-      <g class="limb leg-right">
+      <g class="leg-right">
        <path d="M106 231 L115 290 L125 315" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/>
        <path d="M106 231 L115 290 L125 315" fill="none" stroke="#394b58" stroke-width="13" stroke-linecap="round"/>
        <path d="M111 320 Q125 306 136 316 L141 329 L112 329Z" fill="#e9e7e4" stroke="#292631" stroke-width="4"/>
       </g>
-      <g class="limb arm-left">
+      <g class="arm-left">
        <path d="M67 143 L47 190 L49 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/>
        <path d="M67 143 L47 190 L49 228" fill="none" stroke="#efb99a" stroke-width="14" stroke-linecap="round"/>
       </g>
-      <g class="limb arm-right">
+      <g class="arm-right">
        <path d="M114 143 L133 190 L131 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/>
        <path d="M114 143 L133 190 L131 228" fill="none" stroke="#efb99a" stroke-width="14" stroke-linecap="round"/>
       </g>
       <path d="M75 127 Q90 143 105 127 L119 143 L134 172 L117 184 L112 175 L114 247 L66 247 L68 175 L62 184 L46 172 L62 143Z" fill="#398e94" stroke="#292631" stroke-width="4"/>
-      <path d="M90 151 L90 238" stroke="#b4e3d9" stroke-width="3" opacity=".7"/>
+      <path d="M90 151 L90 238" stroke="#b4e3d9" stroke-width="3"/>
       <path d="M74 146 L90 162 L106 146" fill="none" stroke="#c3ede0" stroke-width="3"/>
       <rect x="80" y="107" width="20" height="33" rx="8" fill="#efb99a" stroke="#292631" stroke-width="3"/>
       <circle cx="90" cy="77" r="43" fill="#efb99a" stroke="#292631" stroke-width="4"/>
       <circle cx="47" cy="84" r="8" fill="#efb99a" stroke="#292631" stroke-width="3"/>
       <circle cx="133" cy="84" r="8" fill="#efb99a" stroke="#292631" stroke-width="3"/>
       <path d="M49 76 Q36 38 67 23 Q94 4 120 29 Q145 46 131 100 Q124 76 118 68 Q99 73 75 66 L60 88Z" fill="#58362c" stroke="#292631" stroke-width="4"/>
-      <path d="M124 45 Q154 49 149 84 Q146 111 125 109" fill="none" stroke="#58362c" stroke-width="13" stroke-linecap="round"/>
-      <path d="M70 76 Q79 71 85 77 M98 77 Q107 71 114 77" fill="none" stroke="#58362c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M124 45 Q154 49 149 84 Q146 111 125 109" fill="none" stroke="#58362c" stroke-width="13"/>
+      <path d="M70 76 Q79 71 85 77 M98 77 Q107 71 114 77" fill="none" stroke="#58362c" stroke-width="3"/>
       <ellipse cx="78" cy="88" rx="3.7" ry="5.3" fill="#27242d"/>
       <ellipse cx="105" cy="88" rx="3.7" ry="5.3" fill="#27242d"/>
       <path d="M90 92 L87 103 L93 105" fill="none" stroke="#c88a6c" stroke-width="2"/>
       <g class="mouth">
-       <path class="mouth-closed" d="M79 115 Q90 122 102 115" fill="none" stroke="#974e4a" stroke-width="3" stroke-linecap="round"/>
+       <path class="mouth-closed" d="M79 115 Q90 122 102 115" fill="none" stroke="#974e4a" stroke-width="3"/>
        <ellipse class="mouth-open" cx="90" cy="118" rx="5" ry="3.1" fill="#713d42"/>
       </g>
      </g>
     </svg>
    </div>
 
+   <!-- ZOMBİ -->
    <div class="character" id="zombie" data-motion="idle">
-    <svg viewBox="0 0 180 340" aria-label="Zombi">
-     <ellipse cx="90" cy="327" rx="45" ry="9" fill="#11182099"/>
-     <g class="body">
-      <g class="limb leg-left">
-       <path d="M75 231 L64 293 L55 316" fill="none" stroke="#303239" stroke-width="20" stroke-linecap="round"/>
-       <path d="M75 231 L64 293 L55 316" fill="none" stroke="#667358" stroke-width="14" stroke-linecap="round"/>
-      </g>
-      <g class="limb leg-right">
-       <path d="M109 231 L119 293 L127 316" fill="none" stroke="#303239" stroke-width="20" stroke-linecap="round"/>
-       <path d="M109 231 L119 293 L127 316" fill="none" stroke="#667358" stroke-width="14" stroke-linecap="round"/>
-      </g>
-      <g class="limb arm-left">
-       <path d="M66 143 L43 192 L37 220" fill="none" stroke="#41413c" stroke-width="21" stroke-linecap="round"/>
-       <path d="M66 143 L43 192 L37 220" fill="none" stroke="#9ba47b" stroke-width="15" stroke-linecap="round"/>
-      </g>
-      <g class="limb arm-right">
-       <path d="M114 143 L138 190 L148 216" fill="none" stroke="#41413c" stroke-width="21" stroke-linecap="round"/>
-       <path d="M114 143 L138 190 L148 216" fill="none" stroke="#9ba47b" stroke-width="15" stroke-linecap="round"/>
-      </g>
+    <svg viewBox="0 0 180 340">
+     <g class="sprite">
+      <g class="leg-left"><path d="M75 231 L64 293 L55 316" fill="none" stroke="#41413c" stroke-width="20"/><path d="M75 231 L64 293 L55 316" fill="none" stroke="#9ba47b" stroke-width="14"/></g>
+      <g class="leg-right"><path d="M109 231 L119 293 L127 316" fill="none" stroke="#41413c" stroke-width="20"/><path d="M109 231 L119 293 L127 316" fill="none" stroke="#9ba47b" stroke-width="14"/></g>
+      <g class="arm-left"><path d="M66 143 L43 192 L37 220" fill="none" stroke="#41413c" stroke-width="21" stroke-linecap="round"/><path d="M66 143 L43 192 L37 220" fill="none" stroke="#9ba47b" stroke-width="15" stroke-linecap="round"/></g>
+      <g class="arm-right"><path d="M114 143 L138 190 L148 216" fill="none" stroke="#41413c" stroke-width="21" stroke-linecap="round"/><path d="M114 143 L138 190 L148 216" fill="none" stroke="#9ba47b" stroke-width="15" stroke-linecap="round"/></g>
       <path d="M65 127 L115 127 L132 241 L48 241Z" fill="#626953" stroke="#34373a" stroke-width="4"/>
-      <path d="M90 138 L90 228" stroke="#adb28e" stroke-width="3" opacity=".4"/>
+      <rect x="80" y="105" width="20" height="34" rx="8" fill="#9ba47b"/>
       <circle cx="90" cy="77" r="42" fill="#9ba47b" stroke="#34373a" stroke-width="4"/>
       <path d="M49 69 Q42 32 72 23 Q111 11 133 51 L127 78 L111 52 L94 68 L66 55Z" fill="#44443d" stroke="#34373a" stroke-width="4"/>
       <ellipse cx="76" cy="88" rx="5" ry="7" fill="#29332a"/>
       <ellipse cx="107" cy="88" rx="5" ry="7" fill="#29332a"/>
       <path d="M65 78 L84 74 M98 74 L118 78" stroke="#45473b" stroke-width="4"/>
       <path d="M74 117 Q90 108 107 117" stroke="#4e3935" stroke-width="4" fill="none"/>
-      <path d="M65 47 L52 36 M121 40 L132 27" stroke="#555449" stroke-width="6" stroke-linecap="round"/>
      </g>
     </svg>
    </div>
   </div>
 
-  <!-- Telefonun POV çekimi -->
+  <!-- TELEFON -->
   <div class="phone-pov" id="phonePOV">
-   <div class="pov-label">ARDA'NIN GÖZÜNDEN • TELEFON</div>
-   <div class="phone-hand"></div>
-   <div class="phone-sleeve"></div>
+   <div class="phone-title">ARDA'NIN GÖZÜNDEN • TELEFON</div>
    <div class="phone-device">
     <div class="phone-screen">
-     <div class="phone-notch"></div>
      <div class="phone-status"><span>18:42</span><span>●●● ▰</span></div>
-     <div class="phone-clock" id="phoneClock">18:42</div>
+     <div class="phone-clock">18:42</div>
      <div class="phone-date">Cumartesi • 28 Kasım</div>
      <div class="notification">
-      <div class="notif-top">
-       <span><span class="notif-icon">!</span> ACİL DURUM</span>
-       <span>şimdi</span>
-      </div>
+      <small>🔴 ACİL DURUM UYARISI · ŞİMDİ</small>
       <h3>Şehir genelinde uyarı</h3>
-      <p>Şehir merkezinde açıklanamayan olaylar yaşanıyor. Güvenli bir yerde kalın. Dışarı çıkmayın ve yetkililerin duyurularını takip edin.</p>
+      <p>Şehir merkezinde açıklanamayan olaylar yaşanıyor. Güvenli bir yerde kalın. Dışarı çıkmayın ve resmî duyuruları takip edin.</p>
      </div>
     </div>
    </div>
-   <div class="phone-hint">BİLDİRİMİ OKUMAK İÇİN TELEFONA BAKIYORSUN</div>
+   <div class="phone-hint">BİLDİRİMİ OKUYORSUN</div>
   </div>
 
-  <div class="inventory" id="inventory">🎒 EŞYALAR: <span id="items">Boş</span></div>
   <div class="pickup-pop" id="pickupPop">🔑 Eski anahtar alındı</div>
  </div>
 
@@ -409,7 +441,9 @@ footer{text-align:center;color:#777;padding:30px}
 const $=id=>document.getElementById(id);
 const game=$("game"),stage=$("stage"),world=$("world");
 const choicesBox=$("choices"),phonePOV=$("phonePOV");
-let timers=[],inventory=[],running=false,sceneKey="";
+let timers=[],inventory=[],running=false;
+let sfxOn=true,voiceOn=true,lowOn=false;
+let audioCtx=null;
 
 function later(fn,ms){
  const id=setTimeout(fn,ms);
@@ -419,6 +453,87 @@ function clearTimeline(){
  timers.forEach(clearTimeout);
  timers=[];
 }
+
+/* Hafif ses motoru - harici dosya gerektirmez */
+function audioReady(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ if(!audioCtx)audioCtx=new AC();
+ if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+}
+function tone(freq,duration,type="sine",volume=.035,delay=0,endFreq=null){
+ if(!sfxOn||!audioCtx)return;
+ const now=audioCtx.currentTime+delay;
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ osc.type=type;
+ osc.frequency.setValueAtTime(freq,now);
+ if(endFreq)osc.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),now+duration);
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.exponentialRampToValueAtTime(volume,now+.015);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start(now);
+ osc.stop(now+duration+.02);
+}
+function sound(name){
+ if(!sfxOn)return;
+ audioReady();
+ if(!audioCtx)return;
+ if(name==="notification"){
+  tone(720,.12,"sine",.035);
+  tone(950,.16,"sine",.03,.15);
+ }else if(name==="step"){
+  tone(105,.055,"triangle",.018);
+ }else if(name==="pickup"){
+  tone(480,.12,"sine",.035);
+  tone(760,.2,"sine",.035,.13);
+ }else if(name==="door"){
+  tone(125,.24,"triangle",.04);
+  tone(85,.22,"sine",.025,.18);
+ }else if(name==="zombie"){
+  tone(115,.35,"sawtooth",.018);
+  tone(92,.3,"triangle",.02,.25,65);
+ }else if(name==="click"){
+  tone(430,.045,"sine",.018);
+ }
+}
+function toggleSfx(){
+ sfxOn=!sfxOn;
+ $("sfxBtn").textContent=sfxOn?"♫ Ses açık":"♫ Ses kapalı";
+ $("sfxBtn").classList.toggle("active",sfxOn);
+ if(sfxOn){audioReady();sound("click")}
+}
+function toggleVoice(){
+ voiceOn=!voiceOn;
+ $("voiceBtn").textContent=voiceOn?"Konuşma açık":"Konuşma kapalı";
+ $("voiceBtn").classList.toggle("active",voiceOn);
+ if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();
+}
+function toggleLow(){
+ lowOn=!lowOn;
+ game.classList.toggle("low-graphics",lowOn);
+ $("lowBtn").classList.toggle("active",lowOn);
+ $("lowBtn").textContent=lowOn?"Düşük grafik açık":"Düşük grafik";
+}
+
+/* Cihazın Türkçe sesini kullan */
+function voiceLine(text,name){
+ if(!voiceOn||!window.speechSynthesis)return;
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="tr-TR";
+ utterance.rate=1;
+ utterance.pitch=name==="ECE"?1.08:name==="ARDA"?.96:1;
+ utterance.volume=.8;
+ const voices=speechSynthesis.getVoices();
+ const trVoice=voices.find(v=>v.lang.toLowerCase().startsWith("tr"));
+ if(trVoice)utterance.voice=trVoice;
+ speechSynthesis.speak(utterance);
+}
+
+/* Ekran ve kamera */
 function camera(type="wide"){
  world.className="world cam-"+type;
 }
@@ -429,65 +544,80 @@ function motion(id,type="idle"){
  el.dataset.motion=type;
 }
 function speak(name,text){
- $("speaker").innerText=name;
- $("text").innerText=text;
- $("text").style.animation="none";
- void $("text").offsetWidth;
- $("text").style.animation="fadeText .3s ease";
+ $("speaker").textContent=name;
+ $("text").textContent=text;
+ voiceLine(text,name);
 }
 function clearTalking(){
  ["arda","ece"].forEach(id=>$(id).classList.remove("talking"));
 }
-function talk(id){
+function sayWithMouth(name,text,id){
+ speak(name,text);
  clearTalking();
  if(id)$(id).classList.add("talking");
 }
+
+/* Envanter */
 function inventoryUpdate(){
- $("items").innerText=inventory.length?inventory.join(" • "):"Boş";
- $("inventory").classList.toggle("show",inventory.length>0);
+ $("items").textContent=inventory.length?inventory.join(" • "):"Boş";
 }
 function popup(text){
- $("pickupPop").innerText=text;
+ $("pickupPop").textContent=text;
  $("pickupPop").classList.add("show");
- later(()=>$("pickupPop").classList.remove("show"),2300);
+ later(()=>$("pickupPop").classList.remove("show"),2100);
 }
+
+/* Telefon ve eşya hareketleri */
 function phoneOpen(){
- camera("phone");
- motion("arda","phone");
- phonePOV.classList.remove("show");
- void phonePOV.offsetWidth;
+ camera("wide");
  phonePOV.classList.add("show");
+ sound("notification");
 }
 function phoneClose(){
  phonePOV.classList.remove("show");
- camera("right");
+ camera("close");
  motion("arda","look");
 }
-function takeKeyStart(){
+function keyStart(){
  camera("pickup");
  motion("arda","reach");
- $("propKey").classList.remove("taken");
+ sound("step");
 }
-function takeKeyFinish(){
- $("propKey").classList.add("taken");
+function keyFinish(){
+ $("keyItem").classList.add("taken");
  if(!inventory.includes("Eski anahtar")){
   inventory.push("Eski anahtar");
   inventoryUpdate();
  }
+ sound("pickup");
  popup("🔑 ESKİ ANAHTAR ALINDI");
 }
-function takeKeyEnd(){
+function keyEnd(){
  camera("wide");
  motion("arda","idle");
 }
 
+/* Hareket sesleri */
+function walkSound(){
+ sound("step");
+ later(()=>sound("step"),420);
+ later(()=>sound("step"),850);
+}
+
+/* Başlatma ve çıkış */
 function startGame(){
+ audioReady();
  game.style.display="flex";
  document.body.style.overflow="hidden";
  running=true;
  inventory=[];
  inventoryUpdate();
- if(game.requestFullscreen)game.requestFullscreen().catch(()=>{});
+ if(game.requestFullscreen){
+  try{
+   const result=game.requestFullscreen();
+   if(result&&result.catch)result.catch(()=>{});
+  }catch(e){}
+ }
  play("intro");
 }
 function exitGame(){
@@ -496,269 +626,236 @@ function exitGame(){
  game.style.display="none";
  phonePOV.classList.remove("show");
  document.body.style.overflow="";
- if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ if(document.fullscreenElement&&document.exitFullscreen){
+  document.exitFullscreen().catch(()=>{});
+ }
 }
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&running&&!document.fullscreenElement)exitGame();
-});
-document.addEventListener("fullscreenchange",()=>{
- if(running&&!document.fullscreenElement){
-  // Tam ekran tuşu ile çıkılırsa oyun görünür kalır.
-  game.style.display="flex";
- }
+ if(e.key==="Escape"&&running)exitGame();
 });
 
-function showChoices(options){
- choicesBox.innerHTML="";
- options.forEach(option=>{
-  const b=document.createElement("button");
-  b.className="choice";
-  b.innerText=option.label;
-  b.onclick=()=>{
-   if(!choicesBox.classList.contains("show"))return;
-   choicesBox.classList.remove("show");
-   play(option.next);
-  };
-  choicesBox.appendChild(b);
- });
- choicesBox.classList.add("show");
-}
-
-function action(actionName){
- switch(actionName){
+/* Sahne hareketleri */
+function action(name){
+ switch(name){
   case "phoneOpen":phoneOpen();break;
   case "phoneClose":phoneClose();break;
+  case "walk":
+   motion("arda","walk");walkSound();camera("follow");break;
+  case "run":
+   motion("arda","run");sound("step");camera("follow");break;
   case "zombie":
    stage.classList.add("show-zombie");
    motion("zombie","walk");
+   sound("zombie");
    camera("tension");
    break;
-  case "pickupStart":takeKeyStart();break;
-  case "pickupFinish":takeKeyFinish();break;
-  case "pickupEnd":takeKeyEnd();break;
+  case "keyStart":keyStart();break;
+  case "keyFinish":keyFinish();break;
+  case "keyEnd":keyEnd();break;
   case "eceEnter":
    stage.classList.add("show-ece");
    motion("ece","walk");
-   break;
-  case "run":
-   motion("arda","run");
-   camera("follow");
+   sound("step");later(()=>sound("step"),430);
    break;
   case "hide":
-   motion("arda","hide");
-   motion("ece","hide");
-   camera("low");
-   break;
+   motion("arda","hide");motion("ece","hide");camera("low");break;
+  case "door":
+   sound("door");camera("right");break;
  }
 }
 
+/* Hikâye */
 const scenes={
-
 intro:{
  title:"SON IŞIK • 01",place:"OKUL KORİDORU",bg:"hall",ece:false,
  beats:[
-  {at:0,s:"ANLATICI",t:"Saat 18.42. Okulda son ders biteli birkaç dakika olmuştu. Arda çantasını omzuna takıp koridorda ilerliyordu.",cam:"wide"},
-  {at:2100,s:"ARDA",t:"Ece yine ortadan kayboldu. Bir dakika bekleyeyim, belki sınıftadır.",cam:"follow",motion:"walk",talk:"arda"},
-  {at:4900,s:"TELEFON",t:"Telefon Arda'nın cebinde titreşti. Ekranında acil durum bildirimi belirdi.",action:"phoneOpen"},
-  {at:7900,s:"ARDA",t:"Ne oluyor ya? Şehirde ne olmuş?",action:"phoneClose",talk:"arda",cam:"close"},
-  {at:10300,s:"ANLATICI",t:"Tam o sırada koridorun diğer ucundan garip bir ses geldi. Arda başını çevirdi. Uzaktaki bir gölge hareket ediyordu.",cam:"right",motion:"look"},
-  {at:11600,s:"ANLATICI",t:"Gölge biraz daha yaklaştı. Arda bunun sıradan bir insan olmadığını fark etti.",action:"zombie",cam:"tension"}
+  {at:0,s:"ANLATICI",t:"Saat 18.42. Son ders bitmişti. Arda, çantasını omzuna takıp koridorda ilerliyordu.",cam:"wide"},
+  {at:4300,s:"ARDA",t:"Ece yine ortadan kayboldu. Bir dakika bekleyeyim.",cam:"follow",action:"walk",talk:"arda"},
+  {at:8500,s:"TELEFON",t:"Arda'nın cebindeki telefon titredi. Ekranında acil durum bildirimi belirdi.",action:"phoneOpen"},
+  {at:12000,s:"ARDA",t:"Ne oluyor ya? Şehirde ne olmuş?",action:"phoneClose",talk:"arda"},
+  {at:14800,s:"ANLATICI",t:"Koridorun sonundan garip bir ses geldi. Arda başını çevirdi. Bir gölge hareket ediyordu.",cam:"right"},
+  {at:17200,s:"ANLATICI",t:"Gölge biraz daha yaklaştı. Bunun sıradan bir insan olmadığını fark etti.",action:"zombie",cam:"tension"}
  ],
- choices:[
+ options:[
   {label:"📚 Ece'yi bulmak için kütüphaneye git",next:"library"},
   {label:"📹 Güvenlik odasındaki kameralara bak",next:"security"},
-  {label:"🚪 Okulun ana çıkışına git",next:"exit"}
- ]
+  {label:"🚪 Ana çıkışa git",next:"exit"}
+ ],choiceAt:20700
 },
-
 library:{
  title:"SON IŞIK • KÜTÜPHANE",place:"OKUL KÜTÜPHANESİ",bg:"library",
  beats:[
-  {at:0,s:"ANLATICI",t:"Arda kütüphaneye doğru ilerledi. Kapı tam kapanmamıştı. İçeriden bir kitap düşme sesi geldi.",cam:"follow",motion:"walk"},
-  {at:3300,s:"ARDA",t:"Ece? Burada mısın? Sesimi duyabiliyor musun?",cam:"left",motion:"look",talk:"arda"},
-  {at:6500,s:"ECE",t:"Arda! Buradayım. Ama sessiz ol. Koridorda biri dolaşıyor.",action:"eceEnter",cam:"right"},
-  {at:9600,s:"ANLATICI",t:"Ece kitaplıkların arasından çıktı. Yüzünde endişeli bir ifade vardı.",cam:"close"}
+  {at:0,s:"ANLATICI",t:"Arda kütüphaneye doğru ilerledi. Kapı tam kapanmamıştı.",action:"walk",cam:"follow"},
+  {at:4400,s:"ARDA",t:"Ece? Burada mısın? Sesimi duyabiliyor musun?",cam:"left",talk:"arda"},
+  {at:8700,s:"ECE",t:"Arda! Buradayım. Ama sessiz ol. Koridorda biri dolaşıyor.",action:"eceEnter",cam:"right",talk:"ece"},
+  {at:13100,s:"ANLATICI",t:"Ece kitaplıkların arasından çıktı. Yüzünde endişeli bir ifade vardı.",cam:"close"}
  ],
- choices:[
-  {label:"Ece'nin gördüğü kişiyi sor",next:"meet"},
+ options:[
+  {label:"Ece'ye ne gördüğünü sor",next:"meet"},
   {label:"Masadaki eski anahtarı incele",next:"archive"},
   {label:"Güvenlik odasına birlikte git",next:"security"}
- ]
+ ],choiceAt:17600
 },
-
 meet:{
- title:"SON IŞIK • ECE",place:"OKUL KÜTÜPHANESİ",bg:"library",ece:true,
+ title:"SON IŞIK • ECE",place:"KÜTÜPHANE",bg:"library",ece:true,
  beats:[
   {at:0,s:"ECE",t:"Koridorda birini gördüm. Bana doğru yürüyordu ama yürüyüşü çok tuhaftı.",cam:"close",talk:"ece"},
-  {at:3400,s:"ARDA",t:"Bildirim de geldi. Şehirde bir şeyler oluyor. Burada kalmamız güvenli değil.",cam:"right",talk:"arda"},
-  {at:6800,s:"ECE",t:"Şu masadaki anahtarı görüyor musun? Biraz önce yerde buldum. Belki bir kapıyı açıyordur.",cam:"wide",talk:"ece"},
-  {at:10000,s:"ANLATICI",t:"Ece anahtarı masanın üzerinde bıraktı. İkiniz de koridordan gelen seslere kulak verdiniz.",cam:"tension"}
+  {at:4400,s:"ARDA",t:"Telefonuma da acil durum bildirimi geldi. Burada kalmamız güvenli değil.",cam:"right",talk:"arda"},
+  {at:8700,s:"ECE",t:"Şu masadaki anahtarı görüyor musun? Biraz önce yerde buldum.",cam:"wide",talk:"ece"},
+  {at:13000,s:"ANLATICI",t:"Ece anahtarı masanın üzerinde bıraktı. Koridordan yeniden ses geldi.",cam:"tension"}
  ],
- choices:[
-  {label:"Anahtarı al ve güvenlik odasına git",next:"archive"},
+ options:[
+  {label:"Anahtarı al",next:"archive"},
   {label:"Okulun arka çıkışını araştır",next:"exit"},
-  {label:"Kütüphanede daha fazla ipucu ara",next:"archive"}
- ]
+  {label:"Kütüphanede saklan",next:"hide"}
+ ],choiceAt:17400
 },
-
 security:{
  title:"SON IŞIK • GÜVENLİK",place:"GÜVENLİK ODASI",bg:"security",
  beats:[
-  {at:0,s:"ANLATICI",t:"Güvenlik odasına girdin. Duvar boyunca uzanan monitörler okulun farklı bölümlerini gösteriyor.",cam:"left",motion:"walk"},
-  {at:3400,s:"ARDA",t:"Şu kamera çalışıyor. Önce koridoru kontrol etmeliyim.",cam:"close",talk:"arda"},
-  {at:7000,s:"ANLATICI",t:"Monitörde koridordaki gölge göründü. Görüntü bir an bozuldu ve tekrar açıldığında gölge kameraya çok yaklaşmıştı.",cam:"tension",action:"zombie"},
-  {at:10300,s:"ARDA",t:"Bu şey insan olamaz... Ece'yi hemen bulmalıyım.",cam:"right",talk:"arda"}
+  {at:0,s:"ANLATICI",t:"Güvenlik odasına girdin. Monitörler okulun farklı bölümlerini gösteriyordu.",action:"walk",cam:"left"},
+  {at:4400,s:"ARDA",t:"Şu kamera çalışıyor. Önce koridoru kontrol etmeliyim.",cam:"close",talk:"arda"},
+  {at:8800,s:"ANLATICI",t:"Ekranda koridordaki gölge göründü. Görüntü bozuldu ve tekrar açıldığında gölge kameraya yaklaşmıştı.",cam:"tension",action:"zombie"},
+  {at:13200,s:"ARDA",t:"Ece'yi bulmalıyım. Burada vakit kaybedemem.",cam:"right",talk:"arda"}
  ],
- choices:[
+ options:[
   {label:"Kütüphaneye git",next:"library"},
   {label:"Arşiv odasını araştır",next:"archive"},
   {label:"Ana çıkışa yönel",next:"exit"}
- ]
+ ],choiceAt:17700
 },
-
 archive:{
- title:"SON IŞIK • ESKİ ANAHTAR",place:"OKUL ARŞİVİ",bg:"archive",
+ title:"SON IŞIK • ANAHTAR",place:"OKUL ARŞİVİ",bg:"archive",
  beats:[
-  {at:0,s:"ANLATICI",t:"Arşiv odasında eski dosyalar ve bir masa var. Masanın üzerinde metal bir anahtar duruyor.",cam:"wide"},
-  {at:3100,s:"ARDA",t:"Bu anahtar bir kapıyı açabilir. Belki de çıkışın anahtarıdır.",cam:"close",talk:"arda"},
-  {at:5000,s:"ANLATICI",t:"Arda masaya yaklaştı. Anahtarı almak için yavaşça eğildi.",action:"pickupStart",cam:"pickup"},
-  {at:6500,s:"ANLATICI",t:"Elini uzattı, anahtarı parmaklarının arasına aldı ve dikkatlice kaldırdı.",action:"pickupFinish",cam:"pickup"},
-  {at:8400,s:"ARDA",t:"Aldım. Şimdi bunun hangi kapıyı açtığını bulmamız gerekiyor.",action:"pickupEnd",talk:"arda",cam:"wide"},
-  {at:10500,s:"ANLATICI",t:"Arda anahtarı çantasına koydu. Koridordan gelen sesler yeniden duyuldu.",cam:"right"}
+  {at:0,s:"ANLATICI",t:"Arşiv odasında eski dosyalar ve bir masa vardı. Masanın üzerinde metal bir anahtar duruyordu.",cam:"wide"},
+  {at:4300,s:"ARDA",t:"Bu anahtar bir kapıyı açabilir. Belki de çıkışın anahtarıdır.",cam:"close",talk:"arda"},
+  {at:8500,s:"ANLATICI",t:"Arda masaya yaklaştı. Yavaşça eğildi ve elini anahtara doğru uzattı.",cam:"pickup",action:"keyStart"},
+  {at:10800,s:"ANLATICI",t:"Anahtarı parmaklarının arasına aldı ve dikkatlice kaldırdı.",action:"keyFinish",cam:"pickup"},
+  {at:13900,s:"ARDA",t:"Aldım. Şimdi hangi kapıyı açtığını bulmalıyız.",action:"keyEnd",talk:"arda",cam:"wide"},
+  {at:16200,s:"ANLATICI",t:"Arda anahtarı çantasına koydu. Koridordan tekrar ses geldi.",cam:"right"}
  ],
- choices:[
+ options:[
   {label:"Anahtarı denemek için bodruma git",next:"basement"},
-  {label:"Anahtarı Ece'ye göster",next:"meet"},
-  {label:"Ana çıkışın kapısını dene",next:"exit"}
- ]
+  {label:"Ece'yi bulmaya geri dön",next:"library"},
+  {label:"Ana çıkış kapısını dene",next:"exit"}
+ ],choiceAt:19900
 },
-
 basement:{
  title:"SON IŞIK • BODRUM",place:"OKUL BODRUMU",bg:"basement",
  beats:[
-  {at:0,s:"ANLATICI",t:"Bodrumun kapısı ağır ağır açıldı. İçeride eski dolaplar, kutular ve tozlu bir masa bulunuyordu.",cam:"wide"},
-  {at:3500,s:"ARDA",t:"Buraya yıllardır kimse gelmemiş gibi. Şu duvardaki dosyalar da ne?",cam:"left",talk:"arda"},
-  {at:7000,s:"ANLATICI",t:"Eski dosyalardan birinin üzerinde 'Karantina Projesi' yazıyordu. Yanında okulun gizli bölümlerini gösteren bir plan vardı.",cam:"close"},
-  {at:10000,s:"ANLATICI",t:"Bodrum kapısının dışından ağır adımlar duyuldu. Birisi ya da bir şey oraya doğru geliyordu.",cam:"tension",action:"zombie"}
+  {at:0,s:"ANLATICI",t:"Bodrumun kapısı ağır ağır açıldı. İçeride eski dolaplar ve tozlu bir masa vardı.",action:"door",cam:"wide"},
+  {at:4400,s:"ARDA",t:"Buraya yıllardır kimse gelmemiş gibi. Şu duvardaki dosyalar da ne?",cam:"left",talk:"arda"},
+  {at:8800,s:"ANLATICI",t:"Eski dosyalardan birinde 'Karantina Projesi' yazıyordu. Yanında okulun gizli bölümlerinin planı vardı.",cam:"close"},
+  {at:13200,s:"ANLATICI",t:"Kapının dışından ağır adımlar duyuldu. Birisi bodruma yaklaşıyordu.",action:"zombie",cam:"tension"}
  ],
- choices:[
+ options:[
   {label:"Dosyayı al ve odadan çık",next:"archive"},
   {label:"Rafların arkasına saklan",next:"hide"},
-  {label:"Gizli kapının yerini araştır",next:"secret"}
- ]
+  {label:"Gizli kapıyı araştır",next:"secret"}
+ ],choiceAt:17400
 },
-
 hide:{
- title:"SON IŞIK • SAKLANMA",place:"OKUL BODRUMU",bg:"basement",
- ece:true,
+ title:"SON IŞIK • SAKLANMA",place:"OKUL BODRUMU",bg:"basement",ece:true,
  beats:[
   {at:0,s:"ANLATICI",t:"Arda ve Ece büyük rafların arkasına saklandı. İkisi de ses çıkarmamaya çalışıyordu.",action:"hide",cam:"low"},
-  {at:4000,s:"ECE",t:"Ece fısıldadı: 'Arda, kapının önünde biri var. Bizi duymuş olabilir.'",cam:"close",talk:"ece"},
-  {at:8000,s:"ANLATICI",t:"Kapının gölgesi uzadı. Bir süre sonra adımlar uzaklaştı ama koridor hâlâ güvenli değildi.",cam:"right"}
+  {at:4700,s:"ECE",t:"Kapının önünde biri var. Bizi duymuş olabilir.",cam:"close",talk:"ece"},
+  {at:9300,s:"ANLATICI",t:"Adımlar uzaklaştı ama koridor hâlâ güvenli değildi.",cam:"right"}
  ],
- choices:[
+ options:[
   {label:"Sessizce arşive dön",next:"archive"},
   {label:"Güvenlik odasına git",next:"security"},
-  {label:"Bodrumdaki gizli kapıyı bul",next:"secret"}
- ]
+  {label:"Gizli kapıyı bul",next:"secret"}
+ ],choiceAt:14000
 },
-
 exit:{
- title:"SON IŞIK • ANA ÇIKIŞ",place:"OKULUN ANA GİRİŞİ",bg:"exit",
+ title:"SON IŞIK • ANA ÇIKIŞ",place:"OKUL GİRİŞİ",bg:"exit",
  beats:[
-  {at:0,s:"ANLATICI",t:"Arda ana girişe doğru ilerledi. Dışarıdaki sokak alışılmışın aksine bomboştu.",cam:"follow",motion:"walk"},
-  {at:3500,s:"ARDA",t:"Bu kadar sessiz olması hiç normal değil...",cam:"close",talk:"arda"},
-  {at:7300,s:"ANLATICI",t:"Camın diğer tarafında birkaç zombi yavaşça ilerliyordu. Ana kapı kilitliydi.",cam:"tension",action:"zombie"},
-  {at:10300,s:"ANLATICI",t:"Arda geri çekildi. Okulun arka tarafında başka bir kapı olduğunu hatırladı.",cam:"right"}
+  {at:0,s:"ANLATICI",t:"Arda ana girişe doğru ilerledi. Dışarıdaki sokak alışılmışın aksine bomboştu.",action:"walk",cam:"follow"},
+  {at:4500,s:"ARDA",t:"Bu kadar sessiz olması hiç normal değil.",cam:"close",talk:"arda"},
+  {at:9000,s:"ANLATICI",t:"Camın diğer tarafında birkaç zombi yavaşça ilerliyordu. Ana kapı kilitliydi.",cam:"tension",action:"zombie"},
+  {at:13200,s:"ANLATICI",t:"Arda geri çekildi. Okulun arka tarafında başka bir kapı olduğunu hatırladı.",cam:"right"}
  ],
- choices:[
-  {label:"Arşivden anahtar bulmaya git",next:"archive"},
+ options:[
+  {label:"Arşive dön ve anahtarı ara",next:"archive"},
   {label:"Güvenlik odasına dön",next:"security"},
-  {label:"Bodrumdaki arka çıkışı dene",next:"basement"}
- ]
+  {label:"Bodruma in",next:"basement"}
+ ],choiceAt:17600
 },
-
 secret:{
- title:"SON IŞIK • GİZLİ BÖLÜM",place:"GİZLİ ODA",bg:"archive",
+ title:"SON IŞIK • GİZLİ ODA",place:"GİZLİ ARŞİV",bg:"archive",ece:true,
  beats:[
-  {at:0,s:"ANLATICI",t:"Duvarın arkasındaki küçük bir kapı açıldı. İçerisi eski bilgisayarlar ve dosyalarla doluydu.",cam:"wide"},
-  {at:3800,s:"ARDA",t:"Bu okulun altında böyle bir yer olduğunu bilmiyordum.",cam:"close",talk:"arda"},
-  {at:7200,s:"ANLATICI",t:"Masadaki dosyayı açtığında 'Karantina Projesi' yazısını gördün. Şehirdeki olayların geçmişi burada saklanıyordu.",cam:"pickup"},
-  {at:10400,s:"ECE",t:"Ece etrafına bakındı: 'Bunu öğrenmek için buraya gelmemiz gerekmemeliydi. Hemen bir çıkış bulalım.'",cam:"right",talk:"ece"}
+  {at:0,s:"ANLATICI",t:"Duvarın arkasındaki küçük bir kapı açıldı. İçeride eski bilgisayarlar ve dosyalar vardı.",cam:"wide"},
+  {at:4500,s:"ARDA",t:"Bu okulun altında böyle bir yer olduğunu bilmiyordum.",cam:"close",talk:"arda"},
+  {at:9000,s:"ANLATICI",t:"Masadaki dosyada 'Karantina Projesi' yazıyordu. Olayların geçmişi burada saklanmıştı.",cam:"pickup"},
+  {at:13500,s:"ECE",t:"Bunu öğrenmek için buraya gelmemiz gerekmemeliydi. Hemen bir çıkış bulalım.",cam:"right",talk:"ece"}
  ],
- choices:[
-  {label:"Dosyaları alıp çıkış ara",next:"basement"},
+ options:[
+  {label:"Dosyaları alıp çıkış ara",next:"ending"},
   {label:"Güvenlik odasına dön",next:"security"}
- ]
+ ],choiceAt:18000
+},
+ending:{
+ title:"SON IŞIK • BÖLÜM 1 SONU",place:"GİZLİ ARŞİV",bg:"archive",ece:true,
+ beats:[
+  {at:0,s:"ANLATICI",t:"Dosyaların içinde okulun yıllar önce başlattığı gizli bir araştırmaya ait belgeler bulundu.",cam:"wide"},
+  {at:4800,s:"ECE",t:"Bu olaylar bugün başlamamış. Okulda uzun zamandır bir şeyler saklanmış!",cam:"close",talk:"ece"},
+  {at:9500,s:"ARDA",t:"Bunun cevabını bulacağız. Ama önce buradan güvenli bir yere çıkmalıyız.",cam:"right",talk:"arda"}
+ ],
+ options:[{label:"Bölüm 1'i yeniden oyna",next:"intro"}],
+ choiceAt:14500
 }
 };
 
 function runBeat(b){
  if(b.cam)camera(b.cam);
- if(b.motion)motion("arda",b.motion);
  if(b.action)action(b.action);
- clearTalking();
- if(b.talk)talk(b.talk);
  if(b.s&&b.t)speak(b.s,b.t);
- if(b.emotion){
-  $("arda").dataset.emotion=b.emotion;
- }
- $("progress").style.width=Math.min(100,b.at/13000*100)+"%";
+ clearTalking();
+ if(b.talk)$(b.talk==="ece"?"ece":"arda").classList.add("talking");
+ $("progress").style.width=Math.min(100,b.at/21000*100)+"%";
 }
-
 function play(key){
  clearTimeline();
- sceneKey=key;
  const s=scenes[key];
  if(!s)return;
-
  choicesBox.classList.remove("show");
  choicesBox.innerHTML="";
  phonePOV.classList.remove("show");
  $("pickupPop").classList.remove("show");
  $("progress").style.width="0%";
- $("chapter").innerText=s.title;
- $("location")?.remove();
-
+ $("chapter").textContent=s.title;
+ $("location").textContent=s.place;
  stage.dataset.scene=s.bg;
  stage.classList.toggle("show-ece",!!s.ece);
  stage.classList.remove("show-zombie");
  camera("wide");
  clearTalking();
-
- ["arda","ece","zombie"].forEach(id=>{
-  motion(id,"idle");
-  $(id).style.left=id==="arda"?"34%":id==="ece"?"65%":"77%";
- });
- $("propKey").classList.remove("taken");
-
+ ["arda","ece","zombie"].forEach(id=>motion(id,"idle"));
+ $("keyItem").classList.remove("taken");
  if(key==="archive"&&inventory.includes("Eski anahtar")){
-  $("propKey").style.display="none";
- }else{
-  $("propKey").style.display="";
- }
+  $("keyItem").style.display="none";
+ }else $("keyItem").style.display="";
 
- speak("ANLATICI"," ");
  s.beats.forEach(b=>later(()=>runBeat(b),b.at));
-
  later(()=>{
   clearTalking();
   motion("arda","idle");
   $("progress").style.width="100%";
   speak("ANLATICI","Şimdi ne yapmak istersin?");
-  showChoices(s.choices);
- },13000);
+  showChoices(s.options);
+ },s.choiceAt||17000);
 }
-
 function showChoices(options){
  choicesBox.innerHTML="";
  options.forEach(option=>{
   const b=document.createElement("button");
   b.className="choice";
-  b.innerText=option.label;
+  b.textContent=option.label;
   b.onclick=()=>{
    if(!choicesBox.classList.contains("show"))return;
    choicesBox.classList.remove("show");
+   sound("click");
    play(option.next);
   };
   choicesBox.appendChild(b);
