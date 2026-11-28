@@ -4,149 +4,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HikâyeLand</title>
+<title>HikâyeLand | Hikâyeni Yaşa</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-background:#101322;
-color:white;
-font-family:Arial,sans-serif;
-}
-header{
-background:#191e35;
-padding:25px;
-text-align:center;
-border-bottom:2px solid #715cff;
-}
-header h1{color:#a99aff;margin:0;font-size:35px}
-header p{color:#bbb}
-.container{max-width:1100px;margin:auto;padding:25px}
-h2{color:#a99aff}
-.games{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:20px;
-}
-.game{
-background:#202640;
-border-radius:15px;
-overflow:hidden;
-padding:20px;
-}
-.cover{
-height:130px;
-border-radius:10px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:55px;
-background:linear-gradient(135deg,#453d91,#171c38);
-}
-button{
-background:#765cff;
-color:white;
-border:0;
-padding:12px 22px;
-border-radius:8px;
-cursor:pointer;
-font-weight:bold;
-}
-button:hover{background:#967fff}
-#story{
-display:none;
-background:#202640;
-padding:25px;
-border-radius:15px;
-margin-top:25px;
-}
-#story p{line-height:1.7}
-.choice{display:block;margin:12px 0;width:100%}
-footer{text-align:center;color:#888;padding:30px}
+body{margin:0;background:#0b0b16;color:white;font-family:Arial,sans-serif}
+header{height:75px;background:#141426;border-bottom:1px solid #292747;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-size:25px;font-weight:bold;color:#a58aff}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{padding:75px 8%;background:radial-gradient(ellipse at 80% 20%,#47327d,#17152d 45%,#0b0b16 80%)}
+.hero h1{font-size:48px;max-width:600px;margin:0 0 15px}
+.hero h1 span{color:#a58aff}
+.hero p{color:#c3bfd6;line-height:1.7;max-width:480px}
+button{border:0;background:#805bff;color:white;padding:14px 24px;border-radius:9px;font-weight:bold;cursor:pointer}
+button:hover{background:#a087ff;transform:translateY(-2px)}
+.container{max-width:1150px;margin:auto;padding:35px 25px}
+.heading{font-size:25px;margin-bottom:22px}
+.heading span{color:#a58aff}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:#19192b;border:1px solid #302c4c;border-radius:15px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#896aff}
+.cover{height:170px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(135deg,#493a83,#17182e)}
+.cover.two{background:linear-gradient(135deg,#245c65,#182039)}
+.cover.three{background:linear-gradient(135deg,#7b493e,#281c35)}
+.info{padding:19px}
+.info p{color:#aaa;line-height:1.5;font-size:14px;min-height:40px}
+.tag{color:#ad98ff;font-size:12px}
+.info button{width:100%;margin-top:8px}
+#game{display:none;background:#17172b;border:1px solid #51427d;border-radius:15px;padding:28px;margin-top:30px}
+#game h2{color:#b5a1ff}
+#dialogue{line-height:1.8;color:#e4e0f1}
+.choice{display:block;width:100%;margin-top:12px;text-align:left;background:#292342}
+#end{color:#b5a1ff}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #292747}
+@media(max-width:600px){header{padding:15px;height:auto}nav a{margin-left:8px;font-size:12px}.hero{padding:55px 7%}.hero h1{font-size:35px}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🎮 HikâyeLand</h1>
-<p>Hikâyeni seç, kendi maceranı yaşa!</p>
+<div class="logo">✦ HikâyeLand</div>
+<nav>
+<a href="#">Ana Sayfa</a>
+<a href="#games">Oyunlar</a>
+</nav>
 </header>
 
-<div class="container">
-<h2>🎬 Oyunlarımız</h2>
+<section class="hero">
+<h1>Kendi <span>hikâyeni</span> yaşamaya hazır mısın?</h1>
+<p>Kararlarını ver, maceralara atıl ve hikâyenin sonunu kendin belirle. Her seçim yeni bir yol demek!</p>
+<a href="#games"><button>OYUNLARI KEŞFET →</button></a>
+</section>
+
+<main class="container" id="games">
+<h2 class="heading">✦ Öne Çıkan <span>Oyunlar</span></h2>
 
 <div class="games">
-<div class="game">
+<div class="card">
 <div class="cover">🏫</div>
+<div class="info">
+<span class="tag">HİKÂYE • GİZEM</span>
 <h3>Gizemli Okul</h3>
-<p>Okulda başlayan gizemli bir macera.</p>
-<button onclick="startGame()">OYNA</button>
+<p>Okulda aldığın gizemli mesajın sırrını çöz.</p>
+<button onclick="startGame()">OYNA →</button>
+</div>
 </div>
 
-<div class="game">
-<div class="cover">🌲</div>
+<div class="card">
+<div class="cover two">🌲</div>
+<div class="info">
+<span class="tag">MACERA • KEŞİF</span>
 <h3>Kayıp Orman</h3>
-<p>Gizemlerle dolu bir ormanda hayatta kal.</p>
-<button onclick="alert('Bu oyun yakında!')">YAKINDA</button>
+<p>Gizemli bir ormanda kaybolan yolu bul.</p>
+<button onclick="comingSoon()">YAKINDA</button>
 </div>
 </div>
 
-<div id="story">
-<h2 id="chapter">Bölüm 1</h2>
+<div class="card">
+<div class="cover three">🏙️</div>
+<div class="info">
+<span class="tag">GİZEM • MACERA</span>
+<h3>Son Gece</h3>
+<p>Şehirde yaşanan tuhaf olayların arkasındaki sırrı araştır.</p>
+<button onclick="comingSoon()">YAKINDA</button>
+</div>
+</div>
+</div>
+
+<section id="game">
+<h2 id="chapter">BÖLÜM 1</h2>
 <p id="dialogue"></p>
 <div id="choices"></div>
-</div>
-</div>
+<p id="end"></p>
+</section>
+</main>
 
-<footer>© 2026 HikâyeLand</footer>
+<footer>© 2026 HikâyeLand • Hayal et, seç, yaşa.</footer>
 
 <script>
+const scenes=[
+{text:"Pazartesi sabahı okuluna geldin. Sınıfa girdiğinde sıranın üzerinde sana bırakılmış bir zarf gördün. İçinde şu yazıyor: 'Gerçeği öğrenmek istiyorsan bodruma gel.' Ne yapacaksın?",choices:[["Bodruma git.",1],["Önce arkadaşına göster.",2]]},
+{text:"Bodrumun kapısı aralık. İçeriden hafif bir ışık geliyor. İçeri girdiğinde yerde eski bir defter görüyorsun.",choices:[["Defteri aç.",3],["Işığın geldiği odaya git.",4]]},
+{text:"Arkadaşına zarfı gösterdin. Arkadaşın şaşırdı ve bu zarfın geçen yıl kaybolan bir öğrenciye ait olduğunu söyledi.",choices:[["Birlikte bodruma gidin.",1],["Zarfı araştırmaya karar ver.",5]]},
+{text:"Defterin ilk sayfasında kendi adını gördün! Altında ise 'Bu okulun sırrını yalnızca sen çözebilirsin.' yazıyor.",choices:[["Sonraki sayfayı çevir.",6],["Defteri yanına al ve çık.",5]]},
+{text:"Işığın geldiği odada eski bir bilgisayar buldun. Ekranda bir mesaj var: 'Hoş geldin.'",choices:[["Mesajı aç.",6],["Geri dön.",3]]},
+{text:"Kütüphaneye gittin ve eski okul gazetelerini araştırmaya başladın. Bir fotoğraf buldun. Fotoğraftaki kişi zarfı bırakan kişiye benziyor!",choices:[["Fotoğrafı incele.",6],["Macerayı yeniden başlat.",0]]},
+{text:"Bir anda bilgisayar ekranında yeni bir mesaj belirdi: 'İlk sırrı çözdün. Ama bu sadece başlangıç!' Okulun büyük gizemini keşfetmek için yeni bölümler seni bekliyor.",choices:[["Baştan oyna.",0]]}
+];
+
 function startGame(){
-document.getElementById("story").style.display="block";
+document.getElementById("game").style.display="block";
+document.getElementById("game").scrollIntoView({behavior:"smooth"});
 showScene(0);
 }
-const scenes=[
-{
-text:"Bir sabah okulda telefonuna gizemli bir mesaj geldi: 'Bugün okulda seni bekleyen büyük bir sır var!' Ne yapacaksın?",
-choices:[
-["Mesajın geldiği yere git.",1],
-["Mesajı görmezden gel.",2]
-]
-},
-{
-text:"Eski sınıfa girdin. Masanın üzerinde gizemli bir anahtar buldun. Kapıyı açacak mısın?",
-choices:[
-["Anahtarı kullan.",3],
-["Okuldan ayrıl.",4]
-]
-},
-{
-text:"Mesajı görmezden geldin. Ancak ertesi gün aynı mesaj tekrar geldi. Hikâye burada devam edecek!",
-choices:[["Baştan başla.",0]]
-},
-{
-text:"Kapı açıldı! İçeride yıllardır kayıp olan okul kupasını buldun. Tebrikler, gizemi çözdün!",
-choices:[["Tekrar oyna.",0]]
-},
-{
-text:"Okuldan ayrıldın. Ama gizem hâlâ çözülmedi. Belki başka bir gün...",
-choices:[["Tekrar dene.",0]]
-}
-];
 function showScene(n){
-let s=scenes[n];
-document.getElementById("chapter").innerText="Bölüm "+(n+1);
+const s=scenes[n];
+document.getElementById("chapter").innerText="GİZEMLİ OKUL • BÖLÜM "+(n+1);
 document.getElementById("dialogue").innerText=s.text;
-let area=document.getElementById("choices");
+document.getElementById("end").innerText="";
+const area=document.getElementById("choices");
 area.innerHTML="";
 s.choices.forEach(c=>{
-let b=document.createElement("button");
+const b=document.createElement("button");
 b.className="choice";
 b.innerText=c[0];
 b.onclick=()=>showScene(c[1]);
 area.appendChild(b);
 });
 }
+function comingSoon(){
+alert("Bu oyun yakında HikâyeLand'de!");
+}
 </script>
 </body>
 </html>
+
