@@ -3,17 +3,20 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>HikâyeLand - SON IŞIK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11101b">
+<title>HikâyeLand | SON IŞIK</title>
 <style>
+:root{color-scheme:dark;--bg:#0b0b15;--panel:#19182a;--purple:#a88cff;--line:#44395f;--text:#f5f1ff}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#0c0b16;color:#fff;font-family:Arial,sans-serif}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #d7c5ff;outline-offset:3px}
 header{height:66px;background:#171529;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #36304d}
-.logo{font-size:24px;color:#b49aff;font-weight:900}
-nav a{color:#ddd;text-decoration:none;margin-left:20px}
+.logo{font-size:24px;color:#b49aff;font-weight:900;letter-spacing:.3px}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
 .hero{padding:65px 8%;background:radial-gradient(ellipse at 75% 20%,#493579,#17152b 55%,#0b0b16)}
-.hero h1{font-size:45px;margin:0;max-width:650px}
+.hero h1{font-size:45px;line-height:1.12;margin:0;max-width:650px}
 .hero h1 span{color:#b49aff}
 .hero p{color:#c7bfd8;line-height:1.7;max-width:500px}
 .btn{background:#7958ef;color:white;border:0;padding:14px 24px;border-radius:9px;font-weight:bold}
@@ -22,34 +25,33 @@ nav a{color:#ddd;text-decoration:none;margin-left:20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .card{background:#1a192c;border:1px solid #37304f;border-radius:15px;overflow:hidden}
 .cover{height:160px;display:grid;place-items:center;font-size:70px;background:linear-gradient(135deg,#574484,#202039)}
-.info{padding:18px}
-.info p{color:#aaa;line-height:1.6}
-.info button{width:100%}
+.info{padding:18px}.info p{color:#aaa;line-height:1.6}.info button{width:100%}
 footer{text-align:center;color:#777;padding:30px}
 
 /* OYUN KABUĞU */
-#game{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:1000;background:#10101c;flex-direction:column;overflow:hidden}
-.topbar{height:46px;flex-shrink:0;background:#11111d;border-bottom:1px solid #39334c;display:grid;grid-template-columns:46px 1fr auto;align-items:center;padding:0 8px;gap:6px}
-.menu-button{border:1px solid #48415f;background:#29263a;color:#eee;border-radius:8px;width:36px;height:34px;font-size:22px;line-height:1}
-.chapter{text-align:center;color:#b9a6ff;font-weight:bold;font-size:11px;letter-spacing:1.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hud{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.lives{font-size:12px;letter-spacing:1px;color:#ff8c9c}
-.fullscreen-button{border:1px solid #48415f;background:#29263a;color:#eee;border-radius:8px;width:34px;height:32px;font-size:16px}
+#game{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:1000;background:#10101c;flex-direction:column;overflow:hidden;overscroll-behavior:contain}
+.topbar{height:46px;flex:0 0 46px;background:#11111d;border-bottom:1px solid #39334c;display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;padding:0 9px;gap:8px;position:relative;z-index:80}
+.menu-button,.fullscreen-button{width:35px;height:34px;border:1px solid #48415f;background:#29263a;color:#eee;border-radius:8px}
+.menu-button{font-size:22px;line-height:1}.fullscreen-button{font-size:17px}
+.chapter{min-width:0;text-align:center;color:#b9a6ff;font-weight:bold;font-size:11px;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.lives{font-size:12px;letter-spacing:1px;color:#ff91a5;font-weight:bold}
+.timer-hud{display:none;font-size:13px;font-weight:bold;color:#c8b4ff;min-width:20px;text-align:right}
+.timer-hud.warning{color:#ff596b}
 .menu-popup{display:none;position:absolute;left:8px;top:42px;width:205px;background:#201e32;border:1px solid #5c507e;border-radius:12px;padding:8px;z-index:100;box-shadow:0 12px 35px #0009}
 .menu-popup.show{display:block;animation:menuIn .15s ease}
 @keyframes menuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 .menu-popup button{display:block;width:100%;background:transparent;color:#eee;border:0;text-align:left;padding:13px;border-radius:7px;font-size:13px}
-.menu-popup button:hover{background:#38304e}
-.menu-popup .menu-exit{color:#ff9999}
+.menu-popup button:hover{background:#38304e}.menu-popup .menu-exit{color:#ff9999}
 
 /* AYAR PENCERESİ */
-.modal-layer{display:none;position:absolute;inset:0;z-index:200;background:#05050cbb;align-items:center;justify-content:center;padding:14px}
+.modal-layer{display:none;position:absolute;inset:0;z-index:200;background:#05050cdd;align-items:center;justify-content:center;padding:14px}
 .modal-layer.show{display:flex}
-.settings{width:min(470px,100%);max-height:92%;overflow-y:auto;background:#1a192a;border:1px solid #66558d;border-radius:16px;padding:20px;box-shadow:0 20px 60px #0009}
+.settings{width:min(490px,100%);max-height:92%;overflow-y:auto;background:#1a192a;border:1px solid #66558d;border-radius:16px;padding:20px;box-shadow:0 20px 60px #0009}
 .settings-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .settings-head h2{margin:0;color:#c0aaff;font-size:21px}
 .close-settings{background:#322d43;color:white;border:0;border-radius:7px;padding:8px 12px}
-.setting-section{border-top:1px solid #39334c;padding:15px 0}
+.setting-section{border-top:1px solid #39334c;padding:14px 0}
 .setting-title{font-size:14px;font-weight:bold;margin-bottom:12px;color:#e5ddff}
 .setting-description{font-size:11px;color:#aaa;line-height:1.5;margin-top:7px}
 .quality-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -62,40 +64,29 @@ input[type=range]{width:100%;accent-color:#9d80ff}
 .check-row input{width:18px;height:18px;accent-color:#987aff}
 .settings-footer{width:100%;padding:12px;background:#7958ef;color:white;border:0;border-radius:8px;margin-top:10px}
 
-/* SAHNE ALANI: Bütün arka plan elemanları aynı ölçeklenen sahne içinde */
+/* SAHNE / 2.5D ARKA PLAN */
 .stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#a8bbc4;isolation:isolate}
 .world{position:absolute;inset:0;overflow:hidden;transform-origin:50% 55%;transform:scale(1);transition:transform 1.15s ease;background:linear-gradient(#a9c3d2 0%,#c9c9b9 65%,#81796c 65%,#514b49 100%)}
-.world.cam-wide{transform:scale(1)}
-.world.cam-left{transform:scale(1.09) translateX(3.5%)}
-.world.cam-right{transform:scale(1.09) translateX(-3.5%)}
-.world.cam-close{transform:scale(1.16)}
-.world.cam-follow{transform:scale(1.07) translateX(-2.5%)}
-.world.cam-pickup{transform:scale(1.32) translate(-6%,-2%);transform-origin:60% 76%}
-.world.cam-tension{transform:scale(1.12) translateX(2.5%)}
-.world.cam-low{transform:scale(1.08) translateY(2.5%)}
-.world:after{content:"";position:absolute;bottom:0;width:100%;height:20%;border-top:7px solid #d0bfa4;background:repeating-linear-gradient(90deg,#665c53 0 3px,#a28b75 3px 95px);z-index:0}
-.wall-ceiling{position:absolute;top:0;width:100%;height:13%;background:#696970}
+.world.cam-wide{transform:scale(1)}.world.cam-left{transform:scale(1.09) translateX(3.5%)}.world.cam-right{transform:scale(1.09) translateX(-3.5%)}.world.cam-close{transform:scale(1.16)}.world.cam-follow{transform:scale(1.07) translateX(-2.5%)}.world.cam-pickup{transform:scale(1.30) translate(-6%,-2%);transform-origin:60% 76%}.world.cam-tension{transform:scale(1.12) translateX(2.5%)}.world.cam-low{transform:scale(1.08) translateY(2.5%)}
+.world:after{content:"";position:absolute;bottom:0;width:100%;height:19%;border-top:7px solid #d0bfa4;background:repeating-linear-gradient(90deg,#665c53 0 3px,#a28b75 3px 95px);z-index:0}
+.wall-ceiling{position:absolute;top:0;width:100%;height:13%;background:linear-gradient(#73737b,#55545f)}
 .wall-ceiling:after{content:"";position:absolute;bottom:0;height:5px;background:#d5c9ad;width:100%}
-.lamp{position:absolute;top:8%;left:22%;height:8px;width:12%;background:#fff2c4;box-shadow:0 0 18px #fff2c488}
-.lamp.second{left:68%}
-.window{position:absolute;top:17%;left:8%;width:20%;height:36%;background:linear-gradient(135deg,#81b6cd,#d5e5df);border:9px solid #e5d8c1}
-.window:before{content:"";position:absolute;left:48%;height:100%;width:5px;background:#eee0c8}
-.window:after{content:"";position:absolute;top:48%;height:5px;width:100%;background:#eee0c8}
-.board{position:absolute;top:17%;right:23%;width:24%;height:28%;background:#416b5d;border:9px solid #a68c69}
+.lamp{position:absolute;top:8%;left:22%;height:8px;width:12%;background:#fff2c4;box-shadow:0 0 18px #fff2c488;border-radius:5px}.lamp.second{left:68%}
+.window{position:absolute;top:17%;left:8%;width:20%;height:36%;background:linear-gradient(135deg,#81b6cd,#d5e5df);border:9px solid #e5d8c1;box-shadow:inset 0 0 0 2px #779ca7,0 7px 10px #1d273533}
+.window:before{content:"";position:absolute;left:48%;height:100%;width:5px;background:#eee0c8}.window:after{content:"";position:absolute;top:48%;height:5px;width:100%;background:#eee0c8}
+.board{position:absolute;top:17%;right:23%;width:24%;height:28%;background:linear-gradient(135deg,#416b5d,#284c45);border:9px solid #a68c69;box-shadow:0 7px 12px #1114}
 .board:after{content:"";position:absolute;top:25%;left:12%;width:75%;height:3px;background:#eee4cb;box-shadow:0 30px #eee4cb,0 60px #eee4cb}
-.lockers{position:absolute;left:3%;bottom:20%;height:41%;width:14%;display:flex;gap:3px}
-.lockers span{flex:1;background:#587e89;border:4px solid #d5d0bf}
-.door{position:absolute;right:6%;bottom:20%;height:65%;width:15%;background:#79583f;border:9px solid #d6bd96}
+.lockers{position:absolute;left:3%;bottom:19%;height:41%;width:14%;display:flex;gap:3px;z-index:1}
+.lockers span{flex:1;background:linear-gradient(90deg,#3e6470,#7395a0 45%,#456a76);border:4px solid #d5d0bf;box-shadow:inset -4px 0 #263f48;position:relative}
+.lockers span:after{content:"";position:absolute;right:3px;top:48%;width:3px;height:17px;background:#ddd}
+.door{position:absolute;right:6%;bottom:19%;height:65%;width:15%;background:linear-gradient(90deg,#664831,#98724f 50%,#65462f);border:9px solid #d6bd96;box-shadow:inset 7px 0 #3c302b,0 5px 13px #17151b55;z-index:1}
 .door:after{content:"";position:absolute;right:12%;top:52%;width:9px;height:9px;border-radius:50%;background:#edcf7c}
-.table{display:none;position:absolute;bottom:20%;left:42%;width:28%;height:9%;background:#8c6448;border:5px solid #684932}
+.table{display:none;position:absolute;bottom:19%;left:42%;width:28%;height:10%;background:linear-gradient(#b17d55,#80583e);border:5px solid #684932;z-index:2;box-shadow:0 9px 10px #2218}
 .table:after{content:"";position:absolute;left:10%;top:90%;width:8px;height:65px;background:#684932;box-shadow:145px 0 #684932}
-.shelf{display:none;position:absolute;left:4%;top:9%;width:23%;height:68%;background:#79543c;border:8px solid #523a2e}
+.shelf{display:none;position:absolute;left:4%;top:9%;width:23%;height:68%;background:linear-gradient(90deg,#4d352b,#825b40);border:8px solid #523a2e;z-index:1;box-shadow:6px 8px 13px #17101655}
 .shelf:before{content:"";position:absolute;top:30%;left:0;width:100%;height:8px;background:#4b362b;box-shadow:0 85px #4b362b}
 .shelf:after{content:"";position:absolute;left:12%;top:8%;width:16px;height:49px;background:#cf805c;box-shadow:30px 0 #d4b66d,60px 0 #6c91a5,90px 0 #9a7aba,15px 90px #719b87,55px 90px #c57d59}
-.monitor{display:none;position:absolute;right:7%;top:17%;width:48%;height:36%;background:#252c3d;border:11px solid #565365}
-.monitor:after{content:"CANLI KAMERA   CAM 01";color:#b7cdc8;font-size:10px;position:absolute;bottom:5%;left:5%}
-
-/* Farklı mekân arka planları */
+.monitor{display:none;position:absolute;right:7%;top:17%;width:47%;height:35%;background:#20283a;border:11px solid #565365}
 #stage[data-scene="library"] .world{background:linear-gradient(#9b806b 0 65%,#907258 65%,#51453c)}
 #stage[data-scene="library"] .shelf,#stage[data-scene="library"] .table{display:block}
 #stage[data-scene="library"] .board,#stage[data-scene="library"] .lockers{display:none}
@@ -113,135 +104,157 @@ input[type=range]{width:100%;accent-color:#9d80ff}
 #stage[data-scene="storage"] .world{background:linear-gradient(#49464b 0 65%,#594b43 65%,#302d32)}
 #stage[data-scene="storage"] .window,#stage[data-scene="storage"] .board,#stage[data-scene="storage"] .lockers{display:none}
 #stage[data-scene="storage"] .shelf{display:block}
+#stage[data-scene="lab"] .world{background:linear-gradient(#506574 0 65%,#77827f 65%,#353c43)}
+#stage[data-scene="tunnel"] .world{background:linear-gradient(#3b414b 0 65%,#55504b 65%,#2b2a2d)}
+#stage[data-scene="tunnel"] .window,#stage[data-scene="tunnel"] .board,#stage[data-scene="tunnel"] .lockers{display:none}
+#stage[data-scene="tunnel"] .lamp{left:18%;width:9%}#stage[data-scene="tunnel"] .lamp.second{left:71%;width:9%}
+#stage[data-scene="lab"] .window,#stage[data-scene="lab"] .board,#stage[data-scene="lab"] .lockers{display:none}
 
-/* Eşyalar ve arayüz göstergeleri */
-.key-item{display:none;position:absolute;left:59%;bottom:29%;width:64px;height:45px;z-index:5}
+/* DOLAP VE ECE'NİN ÇIKIŞI */
+.closet{display:none;position:absolute;left:48%;bottom:19%;height:66%;width:24%;z-index:3;perspective:650px}
+.closet-body{position:absolute;inset:0;background:linear-gradient(90deg,#49362e,#87684d 48%,#4f392f);border:8px solid #c2a77f;border-radius:5px;box-shadow:inset 0 0 0 3px #382a25,5px 8px 15px #17101666}
+.closet-split{position:absolute;left:50%;top:0;bottom:0;width:5px;background:#d0b68a;z-index:4}
+.closet-door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#74533c,#a07851);border:5px solid #d2b68d;transform-style:preserve-3d;transition:transform .85s ease;z-index:5}
+.closet-door.left{left:0;transform-origin:left center}.closet-door.right{right:0;transform-origin:right center}
+.closet.open .closet-door.left{transform:rotateY(-95deg)}.closet.open .closet-door.right{transform:rotateY(95deg)}
+.closet-handle{position:absolute;top:48%;right:8px;width:5px;height:23px;border-radius:4px;background:#e2c783}
+#stage[data-scene="lockers"] .closet{display:block}
+#stage[data-scene="lockers"] .world{background:linear-gradient(#92999c 0 65%,#9f8c77 65%,#47413f)}
+#stage[data-scene="lockers"] .window,#stage[data-scene="lockers"] .board{display:none}
+#stage[data-scene="lockers"] .lockers{display:none}
+
+/* GÜVENLİK KAMERALARI: 4 görünür canlı görsel akış */
+.cctv-board{display:none;position:absolute;right:3%;top:13%;width:61%;height:53%;z-index:3;padding:7px;background:#11131b;border:8px solid #444653;border-radius:7px;box-shadow:0 10px 18px #10101688;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px}
+#stage[data-scene="security"] .cctv-board{display:grid}
+.cctv-feed{position:relative;overflow:hidden;min-width:0;border:2px solid #72777b;background:linear-gradient(#627a83 0 61%,#4d4946 61%);font:9px monospace;color:#d8e2d6}
+.cctv-feed:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 4px,#0a101022 5px 6px)}
+.cctv-label{position:absolute;left:5px;top:4px;z-index:3;background:#121820aa;padding:3px 4px;font-size:8px}
+.rec{position:absolute;right:5px;top:4px;z-index:3;color:#ff777e;font-size:8px}
+.feed-door{position:absolute;right:12%;bottom:12%;width:18%;height:65%;background:linear-gradient(90deg,#513d30,#967052);border:3px solid #c9b18b}
+.feed-lockers{position:absolute;left:7%;bottom:14%;height:45%;width:32%;background:repeating-linear-gradient(90deg,#426b75 0 18%,#c6bca7 19% 22%);border:3px solid #c6bca7}
+.feed-person{position:absolute;left:49%;bottom:12%;width:14%;height:40%;background:#22242b;border-radius:45% 45% 5% 5%;animation:feedWalk 3s ease-in-out infinite alternate}
+.feed-person:before{content:"";position:absolute;left:9%;top:-35%;width:82%;aspect-ratio:1;border-radius:50%;background:#202328}
+.feed-person.zed{background:#34343a;animation:feedWalk 4s ease-in-out infinite alternate-reverse}
+.feed-person.zed:before{background:#777c67}
+@keyframes feedWalk{to{transform:translateX(28px)}}
+#stage[data-scene="security"] #arda{left:8%;height:67%;z-index:4}
+
+/* NESNE */
+.key-item{display:none;position:absolute;left:59%;bottom:29%;width:64px;height:45px;z-index:6;filter:drop-shadow(0 5px 4px #19151b88)}
 #stage[data-scene="archive"] .key-item{display:block}
 .key-item svg{width:100%;height:100%}
 .key-item.taken{animation:keyTaken .8s ease-in forwards}
-@keyframes keyTaken{to{transform:translate(75px,-110px) rotate(170deg) scale(.2);opacity:0}}
-.location{position:absolute;left:12px;top:12px;background:#151522df;padding:8px 11px;border-radius:6px;font-size:10px;letter-spacing:1px;z-index:6}
-.inventory{display:none;position:absolute;right:12px;top:12px;background:#171526e8;border:1px solid #9e85ff;border-radius:7px;padding:8px;font-size:11px;z-index:6}
-.inventory.show{display:block}
+@keyframes keyTaken{to{transform:translate(65px,-95px) rotate(160deg) scale(.2);opacity:0}}
+.location{position:absolute;left:12px;top:12px;background:#151522df;padding:8px 11px;border-radius:6px;font-size:10px;letter-spacing:1px;z-index:7}
+.inventory{display:none;position:absolute;right:12px;top:12px;background:#171526e8;border:1px solid #9e85ff;border-radius:7px;padding:8px;font-size:11px;z-index:7}.inventory.show{display:block}
 
-/* Karakter boyutu sahne yüksekliğine bağlı; mobilde ezilmez */
-.character{position:absolute;bottom:1%;height:clamp(155px,76%,355px);width:auto;aspect-ratio:180/340;z-index:4}
-#arda{left:34%}#ece{left:64%;display:none}
-#zombie{left:77%;height:clamp(145px,70%,325px);display:none;z-index:3}
+/* KARAKTER BOYUTLARI: AYNI SVG İSKELETİYLE KIYAFET + GÖVDE BİRLİKTE HAREKET EDER */
+.character{position:absolute;bottom:0;height:clamp(175px,76%,355px);width:auto;aspect-ratio:180/340;z-index:4;filter:drop-shadow(0 5px 3px #15131a40)}
+#arda{left:34%}#ece{left:64%;display:none}#zombie{left:77%;height:clamp(165px,72%,335px);display:none;z-index:3}
 #stage.show-ece #ece{display:block}
 #stage.show-zombie #zombie{display:block}
-.character svg{width:100%;height:100%;overflow:visible}
+.character svg{width:100%;height:100%;overflow:visible;display:block}
 .sprite{transform-origin:50% 90%;animation:breathe 3s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-.character[data-motion="walk"]{animation:walkMove 1.5s ease-in-out forwards}
-.character[data-motion="run"]{animation:runMove .85s ease-in forwards}
-.character[data-motion="approach"]{animation:zombieApproach 2.1s ease-in forwards}
-@keyframes walkMove{to{transform:translateX(55px)}}
-@keyframes runMove{to{transform:translateX(110px)}}
-@keyframes zombieApproach{to{transform:translateX(-23vw) scale(1.13)}}
-.character[data-motion="reach"] .sprite{animation:lean .8s ease forwards}
-@keyframes lean{50%{transform:rotate(8deg) translateY(4px)}100%{transform:rotate(0)}}
-.character[data-motion="reach"] .arm-right{animation:reachArm .85s ease-in-out forwards}
-@keyframes reachArm{0%{transform:rotate(0)}55%{transform:rotate(-65deg)}100%{transform:rotate(-12deg)}}
+.character[data-motion="walk"]{animation:walkMove 1.55s ease-in-out forwards}
+.character[data-motion="run"]{animation:runMove .95s ease-in forwards}
+.character[data-motion="approach"]{animation:zombieApproach 2s ease-in forwards}
+.character[data-motion="emerge"]{animation:emerge .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes walkMove{to{transform:translateX(48px)}}@keyframes runMove{to{transform:translateX(100px)}}
+@keyframes zombieApproach{to{transform:translateX(-18vw) scale(1.12)}}
+@keyframes emerge{from{transform:translate(20px,20px) scale(.9);opacity:0}to{transform:translate(0,0) scale(1);opacity:1}}
+.character[data-motion="reach"] .sprite{animation:lean .9s ease forwards}
+@keyframes lean{0%,100%{transform:rotate(0)}45%,65%{transform:rotate(6deg) translateY(4px)}}
+.character[data-motion="reach"] .arm-right{animation:reachArm .9s ease-in-out forwards}
+@keyframes reachArm{0%{transform:rotate(0)}55%{transform:rotate(-58deg)}100%{transform:rotate(-8deg)}}
 .character[data-motion="hide"]{animation:hideMove .9s forwards}
-@keyframes hideMove{to{transform:translateY(30px) scale(.88)}}
+@keyframes hideMove{to{transform:translateY(25px) scale(.9)}}
 .character .arm-right,.character .arm-left,.character .leg-right,.character .leg-left{transform-box:fill-box}
-.character .arm-right{transform-origin:90% 15%}.character .arm-left{transform-origin:10% 15%}
-.character .leg-right,.character .leg-left{transform-origin:50% 4%}
-.character[data-motion="walk"] .leg-left,.character[data-motion="run"] .leg-left{animation:legSwing .3s infinite alternate}
-.character[data-motion="walk"] .leg-right,.character[data-motion="run"] .leg-right{animation:legSwing .3s infinite alternate-reverse}
-.character[data-motion="walk"] .arm-left,.character[data-motion="run"] .arm-left{animation:armSwing .3s infinite alternate}
-.character[data-motion="walk"] .arm-right,.character[data-motion="run"] .arm-right{animation:armSwing .3s infinite alternate-reverse}
-@keyframes legSwing{to{transform:rotate(17deg)}}
-@keyframes armSwing{to{transform:rotate(-15deg)}}
-.mouth-open{opacity:0;transform-box:fill-box;transform-origin:center}
-.character.talking .mouth-open{opacity:1;animation:mouth .2s infinite alternate}
-.character.talking .mouth-closed{opacity:0}
-@keyframes mouth{from{transform:scaleY(.3)}to{transform:scaleY(1.1)}}
-#arda[data-emotion="scared"] .brow{transform:translateY(-3px)}
-#ece[data-emotion="worried"] .brow{transform:translateY(2px)}
-.brow{transition:transform .2s}
+.character .arm-right{transform-origin:85% 12%}.character .arm-left{transform-origin:15% 12%}
+.character .leg-right,.character .leg-left{transform-origin:50% 5%}
+.character[data-motion="walk"] .leg-left{animation:legSwing .30s ease-in-out 5 alternate}.character[data-motion="run"] .leg-left{animation:legSwing .20s ease-in-out 5 alternate}
+.character[data-motion="walk"] .leg-right{animation:legSwing .30s ease-in-out 5 alternate-reverse}.character[data-motion="run"] .leg-right{animation:legSwing .20s ease-in-out 5 alternate-reverse}
+.character[data-motion="walk"] .arm-left{animation:armSwing .30s ease-in-out 5 alternate}.character[data-motion="run"] .arm-left{animation:armSwing .20s ease-in-out 5 alternate}
+.character[data-motion="walk"] .arm-right{animation:armSwing .30s ease-in-out 5 alternate-reverse}.character[data-motion="run"] .arm-right{animation:armSwing .20s ease-in-out 5 alternate-reverse}
+@keyframes legSwing{to{transform:rotate(14deg)}}@keyframes armSwing{to{transform:rotate(-12deg)}}
+.mouth-open{opacity:0;transform-box:fill-box;transform-origin:center}.character.talking .mouth-open{opacity:1;animation:mouth .2s infinite alternate}.character.talking .mouth-closed{opacity:0}
+@keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+.character[data-face="worried"] .brow-left{transform:rotate(-9deg) translateY(-2px)}.character[data-face="worried"] .brow-right{transform:rotate(9deg) translateY(-2px)}
+.character[data-face="scared"] .brow-left,.character[data-face="scared"] .brow-right{transform:translateY(-5px)}
+.character[data-face="scared"] .eye{transform:scale(1.12)}
+.character[data-face="happy"] .mouth-neutral{opacity:0}.character[data-face="happy"] .mouth-smile{opacity:1}
+.character .brow,.character .eye{transition:transform .22s;transform-box:fill-box;transform-origin:center}
+.mouth-smile{opacity:0}
 
-/* Telefon POV */
-.phone-pov{display:none;position:absolute;inset:0;z-index:20;background:#141b2a;align-items:center;justify-content:center;flex-direction:column}
-.phone-pov.show{display:flex;animation:fadeIn .25s}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.phone-device{height:min(76%,480px);aspect-ratio:9/18.5;max-width:78%;border:7px solid #626777;border-radius:32px;background:#090a10;padding:8px;transform:translateY(40px) rotate(-3deg);animation:phoneRaise .45s ease forwards}
-@keyframes phoneRaise{to{transform:translateY(0) rotate(0)}}
-.phone-screen{height:100%;border-radius:23px;background:linear-gradient(#3f5876,#1c293b);padding:15px;overflow:hidden}
-.phone-status{font-size:10px;display:flex;justify-content:space-between}
-.phone-clock{text-align:center;margin-top:15%;font-size:48px;font-weight:300}
-.phone-date{text-align:center;font-size:11px;color:#d4dce5}
-.notification{background:#edf0f4;color:#202b38;border-radius:12px;margin-top:24%;padding:13px}
-.notification small{font-size:10px;color:#627083}
-.notification h3{font-size:13px;margin:9px 0 5px}
-.notification p{font-size:11px;line-height:1.45;margin:0}
-.phone-title{position:absolute;top:16px;font-size:10px;letter-spacing:2px;color:#ddd}
-.phone-hint{position:absolute;bottom:12px;font-size:10px;color:#ddd}
-.pickup-pop{display:none;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#171a2b;border:1px solid #9d85ff;padding:10px 15px;border-radius:8px;font-size:12px;z-index:11;white-space:nowrap}
-.pickup-pop.show{display:block}
+/* TELEFON POV */
+.phone-pov{display:none;position:absolute;inset:0;z-index:30;background:#141b2a;align-items:center;justify-content:center;flex-direction:column}
+.phone-pov.show{display:flex;animation:fadeIn .25s}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.phone-device{height:min(76%,480px);aspect-ratio:9/18.5;max-width:78%;border:7px solid #626777;border-radius:32px;background:#090a10;padding:8px;transform:translateY(35px) rotate(-2deg);animation:phoneRaise .45s ease forwards}
+@keyframes phoneRaise{to{transform:translateY(0) rotate(0)}}.phone-screen{height:100%;border-radius:23px;background:linear-gradient(#3f5876,#1c293b);padding:15px;overflow:hidden}
+.phone-status{font-size:10px;display:flex;justify-content:space-between}.phone-clock{text-align:center;margin-top:15%;font-size:48px;font-weight:300}.phone-date{text-align:center;font-size:11px;color:#d4dce5}
+.notification{background:#edf0f4;color:#202b38;border-radius:12px;margin-top:24%;padding:13px;box-shadow:0 6px 18px #0004}
+.notification small{font-size:10px;color:#627083}.notification h3{font-size:13px;margin:9px 0 5px}.notification p{font-size:11px;line-height:1.45;margin:0}
+.phone-title{position:absolute;top:16px;font-size:10px;letter-spacing:2px;color:#ddd}.phone-hint{position:absolute;bottom:12px;font-size:10px;color:#ddd}
+.pickup-pop{display:none;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#171a2b;border:1px solid #9d85ff;padding:10px 15px;border-radius:8px;font-size:12px;z-index:35;white-space:nowrap}.pickup-pop.show{display:block;animation:fadeIn .2s}
 
-/* ÖLÜM / YENİDEN DENEME: grafik ayrıntısı olmadan kararma */
-.death-overlay{display:none;position:absolute;inset:0;background:#070710eF;z-index:50;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
-.death-overlay.show{display:flex;animation:fadeIn .35s}
-.death-overlay h2{color:#ff9aa9;letter-spacing:2px;font-size:clamp(20px,4vw,32px)}
-.death-overlay p{color:#ddd;line-height:1.6;font-size:14px}
+/* GERİLİM / ÖLÜM */
+.death-overlay{display:none;position:absolute;inset:0;background:#070710ed;z-index:50;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+.death-overlay.show{display:flex;animation:fadeIn .3s}.death-overlay h2{color:#ff9aa9;letter-spacing:2px;font-size:clamp(20px,4vw,32px)}.death-overlay p{color:#ddd;line-height:1.6;font-size:14px}
 .death-overlay button{background:#7356c9;color:white;border:0;border-radius:8px;padding:11px 18px}
 
-/* Diyalog */
-.dialogue{flex-shrink:0;min-height:135px;max-height:37%;overflow-y:auto;background:linear-gradient(135deg,#171526,#222037);border-top:2px solid #62518a;padding:12px 5% 13px;display:flex;flex-direction:column;justify-content:center}
+/* DİYALOG + 15 SANİYELİK SEÇİM SAYACI */
+.dialogue{flex:0 0 auto;min-height:140px;max-height:36%;overflow-y:auto;background:linear-gradient(135deg,#171526,#222037);border-top:2px solid #62518a;padding:12px 5% 13px;display:flex;flex-direction:column;justify-content:center}
 .speaker{color:#b5a0ff;font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:7px}
 #text{font-size:14px;line-height:1.6;color:#f2eff9;min-height:34px;white-space:pre-wrap}
-.choices{display:none;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}
+.choice-header{display:none;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:#c7bbdf}
+.choice-header.show{display:flex}
+#choiceTimer{font-weight:bold;font-size:15px;color:#d9caff;min-width:25px;text-align:right}
+#choiceTimer.warning{color:#ff5269}
+.choices{display:none;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
 .choices.show{display:grid}
-.choice{background:#302947;color:#eee;border:1px solid #63527e;border-radius:8px;text-align:left;padding:11px;font-size:13px}
+.choice{background:#302947;color:#eee;border:1px solid #63527e;border-radius:8px;text-align:left;padding:11px;font-size:13px;line-height:1.35;min-height:42px}
 .choice:hover{background:#57437e;border-color:#b49aff}
-.waitbar{height:3px;background:#ffffff17;margin-top:8px;overflow:hidden}
-.waitbar span{display:block;height:100%;width:0;background:#9c82ff;transition:width .3s linear}
+.waitbar{height:3px;background:#ffffff17;margin-top:8px;overflow:hidden}.waitbar span{display:block;height:100%;width:0;background:#9c82ff;transition:width .25s linear}
 
-/* Grafik kalitesi */
+/* GRAFİK AYARLARI */
 #game[data-quality="low"] .lamp{display:none}
 #game[data-quality="low"] .world{transition-duration:.3s}
 #game[data-quality="low"] .sprite{animation:none}
-#game[data-quality="low"] .character svg{filter:none}
+#game[data-quality="low"] .character{filter:none}
 #game[data-quality="medium"] .world{transition-duration:.8s}
 #game[data-quality="high"] .world{transition-duration:1.25s}
-#game[data-quality="high"] .character svg{filter:drop-shadow(0 2px 2px #1115)}
-#game[data-quality="high"] .lamp{box-shadow:0 0 20px #fff2c488}
-#game.animations-off *{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){.world,.character,.sprite{animation:none!important;transition:none!important}}
+#game[data-quality="high"] .character{filter:drop-shadow(0 5px 4px #15131a66)}
+#game.animations-off .character,#game.animations-off .world{animation:none!important;transition:none!important}
+#game.animations-off .sprite{animation:none!important}
 
-/* Mobil sahne oranları: duvar zemini ve nesneler uzatılmadan yerleşir */
 @media(max-width:700px){
- header{height:56px;padding:10px 16px}.logo{font-size:20px}
- nav a{font-size:12px;margin-left:9px}
+ header{height:56px;padding:10px 16px}.logo{font-size:20px}nav a{font-size:12px;margin-left:9px}
  .hero{padding:42px 7%}.hero h1{font-size:34px}
- .topbar{height:43px;grid-template-columns:40px 1fr auto;padding:0 5px;gap:4px}
- .menu-button{width:34px;height:32px}.chapter{font-size:10px;letter-spacing:0}
- .hud{gap:5px}.lives{font-size:10px;letter-spacing:0}.fullscreen-button{width:30px;height:30px}
- .stage{min-height:0}
- .window{left:4%;width:24%;height:29%;border-width:6px}
- .board{right:23%;width:25%;height:24%;border-width:6px}
- .door{right:3%;width:18%;height:58%;border-width:6px}
- .lockers{width:17%;height:35%;left:2%}
- .character{height:min(68%,300px);max-height:300px;bottom:0}
- #arda{left:12%}#ece{left:56%}
- #zombie{height:min(64%,280px);left:66%}
- .dialogue{min-height:135px;max-height:38%;padding:10px 12px}
- #text{font-size:12px;line-height:1.5}
- .choices{grid-template-columns:1fr;gap:6px;margin-top:7px}
- .choice{padding:9px;font-size:12px}
+ .topbar{height:43px;flex-basis:43px;grid-template-columns:38px minmax(0,1fr) auto;padding:0 5px;gap:4px}
+ .menu-button{width:33px;height:32px}.chapter{font-size:10px;letter-spacing:0}.hud{gap:5px}.lives{font-size:10px;letter-spacing:0}.timer-hud{font-size:12px}.fullscreen-button{width:30px;height:30px}
+ .stage{min-height:0;flex:1}
+ .window{left:3%;width:27%;height:26%;top:15%;border-width:6px}.board{right:19%;width:27%;height:23%;top:16%;border-width:6px}
+ .door{right:2%;width:18%;height:57%;border-width:6px}.lockers{width:18%;height:34%;left:2%}
+ .character{height:clamp(160px,70%,280px);max-height:280px;bottom:0}
+ #arda{left:12%}#ece{left:59%}#zombie{height:clamp(145px,65%,260px);left:68%}
+ .dialogue{min-height:140px;max-height:38%;padding:9px 11px}
+ #text{font-size:12px;line-height:1.5}.choice{padding:9px;font-size:12px}.choices{grid-template-columns:1fr;gap:6px;margin-top:7px}
  .phone-device{height:min(70%,450px);max-width:78%}
- #stage[data-scene="library"] .shelf,#stage[data-scene="archive"] .shelf{width:27%;left:2%;border-width:6px}
- #stage[data-scene="library"] .table,#stage[data-scene="archive"] .table{left:37%;width:34%}
- #stage[data-scene="security"] .monitor{right:3%;width:55%;height:29%;border-width:7px}
- .settings{padding:15px}
+ #stage[data-scene="library"] .shelf,#stage[data-scene="archive"] .shelf{width:28%;left:2%;border-width:6px}
+ #stage[data-scene="library"] .table,#stage[data-scene="archive"] .table{left:36%;width:37%}
+ #stage[data-scene="security"] #arda{left:1%;height:49%;bottom:0}
+ #stage[data-scene="security"] #ece{left:40%;height:43%;bottom:0}
+ .cctv-board{top:13%;right:2%;width:70%;height:48%;padding:4px;border-width:5px;gap:3px}
+ .cctv-feed{font-size:7px}.cctv-label{font-size:6px;left:2px;top:2px}.rec{font-size:6px;right:2px;top:2px}
+ #stage[data-scene="lockers"] .closet{left:42%;width:36%;height:64%}
+ .settings{padding:15px}.choice-header{font-size:10px}
 }
 @media(max-height:500px) and (orientation:landscape){
- .dialogue{min-height:90px;max-height:32%;padding:6px 14px}
- .character{height:80%;max-height:225px}
- .phone-device{height:74%}
+ .dialogue{min-height:100px;max-height:33%;padding:6px 14px}
+ .character{height:80%;max-height:220px}.phone-device{height:75%}
+ .cctv-board{height:60%;top:11%}
 }
+@media(prefers-reduced-motion:reduce){.character,.sprite,.world,.closet-door{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -252,534 +265,488 @@ input[type=range]{width:100%;accent-color:#9d80ff}
 
 <div id="game" data-quality="medium">
  <div class="topbar">
-  <button class="menu-button" onclick="toggleMenu()" aria-label="Oyun menüsü">☰</button>
+  <button class="menu-button" id="menuButton" onclick="toggleMenu()" aria-label="Oyun menüsü">☰</button>
   <div class="chapter" id="chapter">SON IŞIK</div>
-  <div class="hud"><span class="lives" id="lives">♥ ♥ ♥ ♥ ♥</span><button class="fullscreen-button" onclick="toggleFullscreen()" title="Tam ekran">⛶</button></div>
-  <div class="menu-popup" id="menuPopup">
-   <button onclick="openSettings()">⚙ Ayarlar</button>
-   <button onclick="closeMenu()">▶ Oyuna dön</button>
-   <button class="menu-exit" onclick="exitGame()">↩ Oyundan çık</button>
-  </div>
+  <div class="hud"><span class="lives" id="lives">♥ ♥ ♥ ♥ ♥ ♥ ♥</span><span class="timer-hud" id="timerHud">15</span><button class="fullscreen-button" onclick="toggleFullscreen()" aria-label="Tam ekran">⛶</button></div>
+  <div class="menu-popup" id="menuPopup"><button onclick="openSettings()">⚙ Ayarlar</button><button onclick="closeMenu()">▶ Oyuna dön</button><button class="menu-exit" onclick="exitGame()">↩ Oyundan çık</button></div>
  </div>
-
  <div class="modal-layer" id="settingsModal">
   <div class="settings">
    <div class="settings-head"><h2>⚙ Oyun ayarları</h2><button class="close-settings" onclick="closeSettings()">✕</button></div>
-   <div class="setting-section">
-    <div class="setting-title">🎨 Grafik kalitesi</div>
-    <div class="quality-options">
-     <button class="quality-button" data-quality-button="low" onclick="setQuality('low')">Düşük</button>
-     <button class="quality-button selected" data-quality-button="medium" onclick="setQuality('medium')">Orta</button>
-     <button class="quality-button" data-quality-button="high" onclick="setQuality('high')">Yüksek</button>
-    </div>
-    <div class="setting-description">Düşük: En hafif görünüm. Orta: Dengeli. Yüksek: Ek gölgeler ve daha yumuşak kamera geçişleri.</div>
-   </div>
-   <div class="setting-section">
-    <div class="setting-title">🎵 Arka plan gerilim müziği</div>
-    <label class="range-row" for="musicVolume">Müzik seviyesi <span class="range-value" id="musicValue">%12</span></label>
-    <input id="musicVolume" type="range" min="0" max="40" value="12">
-    <label class="check-row">Gerilim müziğini etkinleştir <input id="musicEnabled" type="checkbox" checked></label>
-    <div class="setting-description">Hafif, özgün ve sözsüz bir gerilim ambiyansı. Haricî müzik dosyası kullanılmaz.</div>
-   </div>
-   <div class="setting-section">
-    <div class="setting-title">🔊 Ses efektleri</div>
-    <label class="range-row" for="sfxVolume">Efekt seviyesi <span class="range-value" id="sfxValue">%55</span></label>
-    <input id="sfxVolume" type="range" min="0" max="100" value="55">
-    <label class="check-row">Ses efektlerini etkinleştir <input id="sfxEnabled" type="checkbox" checked></label>
-   </div>
-   <div class="setting-section">
-    <div class="setting-title">🗣 Karakter ve anlatıcı sesleri</div>
-    <label class="range-row" for="voiceVolume">Konuşma seviyesi <span class="range-value" id="voiceValue">%80</span></label>
-    <input id="voiceVolume" type="range" min="0" max="100" value="80">
-    <label class="check-row">Sesli konuşmayı etkinleştir <input id="voiceEnabled" type="checkbox" checked></label>
-    <div class="setting-description" id="voiceStatus">Türkçe ses, bilgisayarında veya telefonunda bulunan konuşma seslerine bağlıdır.</div>
-   </div>
-   <div class="setting-section">
-    <div class="setting-title">🎞 Animasyonlar</div>
-    <label class="check-row">Karakter ve kamera animasyonları <input id="animationEnabled" type="checkbox" checked></label>
-   </div>
+   <div class="setting-section"><div class="setting-title">🎨 Grafik kalitesi</div><div class="quality-options"><button class="quality-button" data-quality-button="low" onclick="setQuality('low')">Düşük</button><button class="quality-button selected" data-quality-button="medium" onclick="setQuality('medium')">Orta</button><button class="quality-button" data-quality-button="high" onclick="setQuality('high')">Yüksek</button></div><div class="setting-description">Düşük: en hafif. Orta: dengeli. Yüksek: daha belirgin gölgeler ve derinlik.</div></div>
+   <div class="setting-section"><div class="setting-title">🎵 Gerilim müziği</div><label class="range-row" for="musicVolume">Müzik seviyesi <span class="range-value" id="musicValue">%12</span></label><input id="musicVolume" type="range" min="0" max="30" value="12"><label class="check-row">Arka plan müziği <input id="musicEnabled" type="checkbox" checked></label><div class="setting-description">Oyunun içinde üretilen, sözsüz ve düşük sesli özgün gerilim ambiyansı.</div></div>
+   <div class="setting-section"><div class="setting-title">🔊 Ses efektleri</div><label class="range-row" for="sfxVolume">Efekt seviyesi <span class="range-value" id="sfxValue">%55</span></label><input id="sfxVolume" type="range" min="0" max="100" value="55"><label class="check-row">Ses efektleri <input id="sfxEnabled" type="checkbox" checked></label></div>
+   <div class="setting-section"><div class="setting-title">🗣 Karakter ve anlatıcı sesleri</div><label class="range-row" for="voiceVolume">Konuşma seviyesi <span class="range-value" id="voiceValue">%80</span></label><input id="voiceVolume" type="range" min="0" max="100" value="80"><label class="check-row">Sesli konuşma <input id="voiceEnabled" type="checkbox" checked></label><div class="setting-description" id="voiceStatus">Arda ve anlatıcı daha kalın, Ece daha ince tonda konuşur. Ayrı Türkçe sesler cihazında varsa otomatik seçilir.</div></div>
+   <div class="setting-section"><div class="setting-title">🎞 Animasyonlar</div><label class="check-row">Karakter ve kamera animasyonları <input id="animationEnabled" type="checkbox" checked></label></div>
    <button class="settings-footer" onclick="closeSettings()">UYGULA VE OYUNA DÖN</button>
   </div>
  </div>
-
  <div class="stage" id="stage" data-scene="hall">
   <div class="world cam-wide" id="world">
-   <div class="wall-ceiling"></div><div class="lamp"></div><div class="lamp second"></div>
-   <div class="window"></div><div class="board"></div>
-   <div class="lockers"><span></span><span></span><span></span><span></span></div>
-   <div class="door"></div><div class="table"></div><div class="shelf"></div><div class="monitor"></div>
+   <div class="wall-ceiling"></div><div class="lamp"></div><div class="lamp second"></div><div class="window"></div><div class="board"></div>
+   <div class="lockers"><span></span><span></span><span></span><span></span></div><div class="door"></div><div class="table"></div><div class="shelf"></div><div class="monitor"></div>
+   <div class="closet" id="closet"><div class="closet-body"></div><div class="closet-split"></div><div class="closet-door left"><span class="closet-handle"></span></div><div class="closet-door right"><span class="closet-handle"></span></div></div>
+   <div class="cctv-board" id="cctvBoard">
+    <div class="cctv-feed"><span class="cctv-label">CAM 01 • KORİDOR</span><span class="rec">● REC</span><div class="feed-lockers"></div><div class="feed-door"></div><div class="feed-person zed"></div></div>
+    <div class="cctv-feed"><span class="cctv-label">CAM 02 • KÜTÜPHANE</span><span class="rec">● REC</span><div class="feed-lockers"></div><div class="feed-person"></div></div>
+    <div class="cctv-feed"><span class="cctv-label">CAM 03 • BODRUM</span><span class="rec">● REC</span><div class="feed-door"></div><div class="feed-person zed"></div></div>
+    <div class="cctv-feed"><span class="cctv-label">CAM 04 • GİRİŞ</span><span class="rec">● REC</span><div class="feed-lockers"></div><div class="feed-door"></div></div>
+   </div>
    <div class="key-item" id="keyItem"><svg viewBox="0 0 100 65"><circle cx="25" cy="27" r="19" fill="none" stroke="#f0cc70" stroke-width="9"/><circle cx="25" cy="27" r="8" fill="none" stroke="#ac8342" stroke-width="3"/><path d="M44 27 H91 V38 H80 V47 H68 V38 H44Z" fill="#e8bd5e" stroke="#8f6b35" stroke-width="3"/></svg></div>
-   <div class="location" id="location">OKUL KORİDORU</div>
-   <div class="inventory" id="inventory">🎒 Eşyalar: <span id="items">Boş</span></div>
+   <div class="location" id="location">OKUL KORİDORU</div><div class="inventory" id="inventory">🎒 Eşyalar: <span id="items">Boş</span></div>
 
    <!-- ARDA -->
-   <div class="character" id="arda" data-motion="idle" data-emotion="normal">
-    <svg viewBox="0 0 180 340"><g class="sprite">
-     <ellipse cx="90" cy="327" rx="43" ry="8" fill="#17152344"/>
-     <g class="leg-left"><path d="M76 231 L68 290 L58 315" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/><path d="M76 231 L68 290 L58 315" fill="none" stroke="#35435b" stroke-width="13" stroke-linecap="round"/><path d="M47 314 Q64 305 72 320 L73 329 L44 329Z" fill="#ece9e4" stroke="#292631" stroke-width="4"/></g>
-     <g class="leg-right"><path d="M106 231 L115 290 L125 315" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/><path d="M106 231 L115 290 L125 315" fill="none" stroke="#35435b" stroke-width="13" stroke-linecap="round"/><path d="M111 320 Q125 306 136 316 L141 329 L112 329Z" fill="#ece9e4" stroke="#292631" stroke-width="4"/></g>
-     <g class="arm-left"><path d="M67 143 L47 190 L49 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/><path d="M67 143 L47 190 L49 228" fill="none" stroke="#e9b18b" stroke-width="14" stroke-linecap="round"/></g>
-     <g class="arm-right"><path d="M114 143 L133 190 L131 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/><path d="M114 143 L133 190 L131 228" fill="none" stroke="#e9b18b" stroke-width="14" stroke-linecap="round"/></g>
-     <path d="M75 127 Q90 143 105 127 L119 143 L134 172 L117 184 L112 175 L114 247 L66 247 L68 175 L62 184 L46 172 L62 143Z" fill="#7254b9" stroke="#292631" stroke-width="4"/>
-     <path d="M78 136 Q90 165 102 136 L108 144 Q90 177 72 144Z" fill="#49377e"/><path d="M90 158 L90 236" stroke="#d8cbef" stroke-width="2" opacity=".5"/>
-     <rect x="80" y="107" width="20" height="33" rx="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
-     <circle cx="90" cy="77" r="43" fill="#e9b18b" stroke="#292631" stroke-width="4"/><circle cx="47" cy="84" r="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/><circle cx="133" cy="84" r="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
-     <path d="M47 75 Q39 35 70 22 Q85 14 103 21 L112 12 L120 29 Q143 42 132 79 L121 66 L112 45 Q95 69 65 62 L56 80Z" fill="#493024" stroke="#292631" stroke-width="4"/>
-     <path d="M62 38 Q72 24 91 27" fill="none" stroke="#79533b" stroke-width="4" stroke-linecap="round"/>
-     <path class="brow" d="M70 76 Q79 71 85 77 M98 77 Q107 71 114 77" fill="none" stroke="#493024" stroke-width="3"/>
-     <ellipse cx="78" cy="88" rx="3.7" ry="5.3" fill="#27242d"/><ellipse cx="105" cy="88" rx="3.7" ry="5.3" fill="#27242d"/>
-     <path d="M90 92 L87 103 L93 105" fill="none" stroke="#c88a6c" stroke-width="2"/>
-     <g class="mouth"><path class="mouth-closed" d="M79 115 Q90 122 102 115" fill="none" stroke="#974e4a" stroke-width="3"/><ellipse class="mouth-open" cx="90" cy="118" rx="5" ry="3.1" fill="#713d42"/></g>
+   <div class="character" id="arda" data-motion="idle" data-face="normal">
+    <svg viewBox="0 0 180 340" role="img" aria-label="Arda karakteri"><g class="sprite">
+     <ellipse cx="90" cy="328" rx="42" ry="7" fill="#17152366"/>
+     <g class="leg-left"><path d="M75 230 L68 286 L59 313" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/><path d="M75 230 L68 286 L59 313" fill="none" stroke="#303d55" stroke-width="14" stroke-linecap="round"/><path d="M54 303 L67 306 L72 321 Q72 328 63 329 L42 329 Q39 323 47 315Z" fill="#e7e6e4" stroke="#292631" stroke-width="4"/><path d="M44 323 H70" stroke="#a9a9ae" stroke-width="2"/></g>
+     <g class="leg-right"><path d="M105 230 L113 286 L123 313" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/><path d="M105 230 L113 286 L123 313" fill="none" stroke="#303d55" stroke-width="14" stroke-linecap="round"/><path d="M118 304 L131 306 L140 320 Q142 328 132 329 L110 329 Q107 323 114 315Z" fill="#e7e6e4" stroke="#292631" stroke-width="4"/><path d="M112 323 H138" stroke="#a9a9ae" stroke-width="2"/></g>
+     <path d="M69 145 Q54 148 47 162 L65 192 L76 182Z M111 145 Q128 148 134 162 L116 192 L105 182Z" fill="#4e3a80" stroke="#292631" stroke-width="4"/>
+     <g class="arm-left"><path d="M65 148 Q52 157 46 183 L42 214" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/><path d="M65 148 Q52 157 46 183 L42 214" fill="none" stroke="#7255ae" stroke-width="14" stroke-linecap="round"/><path d="M42 214 L40 233" fill="none" stroke="#292631" stroke-width="15" stroke-linecap="round"/><path d="M42 214 L40 233" fill="none" stroke="#e9b18b" stroke-width="10" stroke-linecap="round"/><path d="M40 231 Q32 236 38 245 Q46 250 50 238" fill="#e9b18b" stroke="#292631" stroke-width="3"/></g>
+     <g class="arm-right"><path d="M115 148 Q128 157 134 183 L138 214" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/><path d="M115 148 Q128 157 134 183 L138 214" fill="none" stroke="#7255ae" stroke-width="14" stroke-linecap="round"/><path d="M138 214 L140 233" fill="none" stroke="#292631" stroke-width="15" stroke-linecap="round"/><path d="M138 214 L140 233" fill="none" stroke="#e9b18b" stroke-width="10" stroke-linecap="round"/><path d="M140 231 Q148 236 142 245 Q134 250 130 238" fill="#e9b18b" stroke="#292631" stroke-width="3"/></g>
+     <path d="M72 130 Q90 145 108 130 L122 145 L137 175 L121 187 L114 177 L117 246 Q90 257 63 246 L66 177 L59 187 L43 175 L58 145Z" fill="#7255ae" stroke="#292631" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M77 137 Q90 164 103 137 L109 145 Q90 177 71 145Z" fill="#392d63" stroke="#292631" stroke-width="2"/>
+     <path d="M90 158 V241" stroke="#d4c6ef" stroke-width="2.5" opacity=".85"/><path d="M82 155 L78 170 M98 155 L102 170" stroke="#e6d8ff" stroke-width="2" stroke-linecap="round"/>
+     <path d="M70 204 Q90 194 110 204 L112 226 Q90 234 68 226Z" fill="#5e4695" stroke="#392d63" stroke-width="2"/><path d="M90 205 V228" stroke="#b9a5e9" stroke-width="2"/>
+     <path d="M72 131 L63 145 L73 155 M108 131 L117 145 L107 155" fill="none" stroke="#b9a5e9" stroke-width="3"/>
+     <rect x="80" y="107" width="20" height="34" rx="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
+     <ellipse cx="90" cy="79" rx="42" ry="45" fill="#e9b18b" stroke="#292631" stroke-width="4"/>
+     <ellipse cx="47" cy="87" rx="8" ry="10" fill="#e9b18b" stroke="#292631" stroke-width="3"/><ellipse cx="133" cy="87" rx="8" ry="10" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
+     <path d="M49 73 Q37 34 67 22 Q79 11 96 19 L109 12 L114 28 Q137 40 132 79 L119 64 Q109 66 102 48 Q86 68 57 62 L55 82Z" fill="#493024" stroke="#292631" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M62 40 Q74 24 93 27 M104 29 L117 40" fill="none" stroke="#79533b" stroke-width="4" stroke-linecap="round"/>
+     <path class="brow brow-left" d="M68 75 Q78 70 85 76" fill="none" stroke="#493024" stroke-width="3.5" stroke-linecap="round"/><path class="brow brow-right" d="M98 76 Q107 70 116 75" fill="none" stroke="#493024" stroke-width="3.5" stroke-linecap="round"/>
+     <g class="eye"><ellipse cx="78" cy="88" rx="7" ry="8" fill="#fff"/><ellipse cx="105" cy="88" rx="7" ry="8" fill="#fff"/><ellipse cx="80" cy="89" rx="3.4" ry="4.8" fill="#27242d"/><ellipse cx="103" cy="89" rx="3.4" ry="4.8" fill="#27242d"/></g>
+     <path d="M90 92 L87 103 L93 105" fill="none" stroke="#c88a6c" stroke-width="2" stroke-linecap="round"/>
+     <path class="mouth-neutral mouth-closed" d="M79 116 Q90 122 102 116" fill="none" stroke="#974e4a" stroke-width="3" stroke-linecap="round"/><path class="mouth-open" d="M83 116 Q90 125 98 116 Q97 127 90 128 Q83 126 83 116Z" fill="#65373c"/><path class="mouth-smile" d="M78 114 Q90 130 103 114" fill="none" stroke="#974e4a" stroke-width="3"/>
     </g></svg>
    </div>
 
    <!-- ECE -->
-   <div class="character" id="ece" data-motion="idle" data-emotion="normal">
-    <svg viewBox="0 0 180 340"><g class="sprite">
-     <ellipse cx="90" cy="327" rx="43" ry="8" fill="#17152344"/>
-     <g class="leg-left"><path d="M76 231 L67 290 L58 315" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/><path d="M76 231 L67 290 L58 315" fill="none" stroke="#394b58" stroke-width="13" stroke-linecap="round"/><path d="M47 314 Q64 305 72 320 L73 329 L44 329Z" fill="#e9e7e4" stroke="#292631" stroke-width="4"/></g>
-     <g class="leg-right"><path d="M106 231 L115 290 L125 315" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/><path d="M106 231 L115 290 L125 315" fill="none" stroke="#394b58" stroke-width="13" stroke-linecap="round"/><path d="M111 320 Q125 306 136 316 L141 329 L112 329Z" fill="#e9e7e4" stroke="#292631" stroke-width="4"/></g>
-     <g class="arm-left"><path d="M67 143 L47 190 L49 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/><path d="M67 143 L47 190 L49 228" fill="none" stroke="#efb99a" stroke-width="14" stroke-linecap="round"/></g>
-     <g class="arm-right"><path d="M114 143 L133 190 L131 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/><path d="M114 143 L133 190 L131 228" fill="none" stroke="#efb99a" stroke-width="14" stroke-linecap="round"/></g>
-     <path d="M75 127 Q90 143 105 127 L119 143 L134 172 L117 184 L112 175 L114 247 L66 247 L68 175 L62 184 L46 172 L62 143Z" fill="#398e94" stroke="#292631" stroke-width="4"/><path d="M90 151 L90 238" stroke="#b4e3d9" stroke-width="3"/><path d="M74 146 L90 162 L106 146" fill="none" stroke="#c3ede0" stroke-width="3"/>
-     <rect x="80" y="107" width="20" height="33" rx="8" fill="#efb99a" stroke="#292631" stroke-width="3"/><circle cx="90" cy="77" r="43" fill="#efb99a" stroke="#292631" stroke-width="4"/><circle cx="47" cy="84" r="8" fill="#efb99a" stroke="#292631" stroke-width="3"/><circle cx="133" cy="84" r="8" fill="#efb99a" stroke="#292631" stroke-width="3"/>
-     <path d="M49 76 Q36 38 67 23 Q94 4 120 29 Q145 46 131 100 Q124 76 118 68 Q99 73 75 66 L60 88Z" fill="#58362c" stroke="#292631" stroke-width="4"/><path d="M124 45 Q154 49 149 84 Q146 111 125 109" fill="none" stroke="#58362c" stroke-width="13"/>
-     <path class="brow" d="M70 76 Q79 71 85 77 M98 77 Q107 71 114 77" fill="none" stroke="#58362c" stroke-width="3"/><ellipse cx="78" cy="88" rx="3.7" ry="5.3" fill="#27242d"/><ellipse cx="105" cy="88" rx="3.7" ry="5.3" fill="#27242d"/><path d="M90 92 L87 103 L93 105" fill="none" stroke="#c88a6c" stroke-width="2"/>
-     <g class="mouth"><path class="mouth-closed" d="M79 115 Q90 122 102 115" fill="none" stroke="#974e4a" stroke-width="3"/><ellipse class="mouth-open" cx="90" cy="118" rx="5" ry="3.1" fill="#713d42"/></g>
+   <div class="character" id="ece" data-motion="idle" data-face="normal">
+    <svg viewBox="0 0 180 340" role="img" aria-label="Ece karakteri"><g class="sprite">
+     <ellipse cx="90" cy="328" rx="42" ry="7" fill="#17152366"/>
+     <g class="leg-left"><path d="M75 231 L68 286 L59 313" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/><path d="M75 231 L68 286 L59 313" fill="none" stroke="#394b58" stroke-width="14" stroke-linecap="round"/><path d="M53 304 L67 307 L73 321 Q73 328 63 329 L42 329 Q39 323 47 315Z" fill="#e9e7e4" stroke="#292631" stroke-width="4"/></g>
+     <g class="leg-right"><path d="M105 231 L113 286 L123 313" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/><path d="M105 231 L113 286 L123 313" fill="none" stroke="#394b58" stroke-width="14" stroke-linecap="round"/><path d="M118 304 L131 306 L140 320 Q142 328 132 329 L110 329 Q107 323 114 315Z" fill="#e9e7e4" stroke="#292631" stroke-width="4"/></g>
+     <g class="arm-left"><path d="M65 148 Q52 157 46 183 L42 214" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/><path d="M65 148 Q52 157 46 183 L42 214" fill="none" stroke="#398c91" stroke-width="14" stroke-linecap="round"/><path d="M42 214 L40 233" fill="none" stroke="#292631" stroke-width="15" stroke-linecap="round"/><path d="M42 214 L40 233" fill="none" stroke="#efb99a" stroke-width="10" stroke-linecap="round"/><path d="M40 231 Q32 236 38 245 Q46 250 50 238" fill="#efb99a" stroke="#292631" stroke-width="3"/></g>
+     <g class="arm-right"><path d="M115 148 Q128 157 134 183 L138 214" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/><path d="M115 148 Q128 157 134 183 L138 214" fill="none" stroke="#398c91" stroke-width="14" stroke-linecap="round"/><path d="M138 214 L140 233" fill="none" stroke="#292631" stroke-width="15" stroke-linecap="round"/><path d="M138 214 L140 233" fill="none" stroke="#efb99a" stroke-width="10" stroke-linecap="round"/><path d="M140 231 Q148 236 142 245 Q134 250 130 238" fill="#efb99a" stroke="#292631" stroke-width="3"/></g>
+     <path d="M72 130 Q90 145 108 130 L122 145 L137 175 L121 187 L114 177 L117 246 Q90 257 63 246 L66 177 L59 187 L43 175 L58 145Z" fill="#398c91" stroke="#292631" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M77 136 Q90 157 103 136 L106 159 L90 174 L74 159Z" fill="#e6d8bd" stroke="#292631" stroke-width="2"/>
+     <path d="M90 172 V242" stroke="#d1eee3" stroke-width="2.5"/><path d="M71 194 Q90 187 109 194" fill="none" stroke="#b3ded4" stroke-width="2"/>
+     <path d="M70 132 L62 149 L75 158 M110 132 L118 149 L105 158" fill="none" stroke="#c6eee5" stroke-width="3"/>
+     <rect x="80" y="107" width="20" height="34" rx="8" fill="#efb99a" stroke="#292631" stroke-width="3"/>
+     <path d="M52 67 Q37 17 83 11 Q131 5 134 57 Q150 75 143 119 Q136 140 125 122 L122 83 Q100 57 74 64Z" fill="#57382d" stroke="#292631" stroke-width="4"/>
+     <path d="M126 48 Q159 46 153 91 Q151 117 137 120" fill="none" stroke="#57382d" stroke-width="13" stroke-linecap="round"/>
+     <ellipse cx="90" cy="80" rx="42" ry="44" fill="#efb99a" stroke="#292631" stroke-width="4"/><ellipse cx="47" cy="88" rx="8" ry="10" fill="#efb99a" stroke="#292631" stroke-width="3"/><ellipse cx="133" cy="88" rx="8" ry="10" fill="#efb99a" stroke="#292631" stroke-width="3"/>
+     <path d="M48 72 Q44 35 76 24 Q105 13 128 42 L123 64 Q108 70 96 49 Q76 65 56 84Z" fill="#57382d" stroke="#292631" stroke-width="4"/>
+     <path class="brow brow-left" d="M68 76 Q78 70 85 76" fill="none" stroke="#57382d" stroke-width="3.5" stroke-linecap="round"/><path class="brow brow-right" d="M98 76 Q107 70 116 76" fill="none" stroke="#57382d" stroke-width="3.5" stroke-linecap="round"/>
+     <g class="eye"><ellipse cx="78" cy="89" rx="7" ry="8" fill="#fff"/><ellipse cx="105" cy="89" rx="7" ry="8" fill="#fff"/><ellipse cx="80" cy="90" rx="3.3" ry="4.6" fill="#27242d"/><ellipse cx="103" cy="90" rx="3.3" ry="4.6" fill="#27242d"/></g>
+     <path d="M90 93 L87 104 L93 106" fill="none" stroke="#c88a6c" stroke-width="2" stroke-linecap="round"/>
+     <path class="mouth-neutral mouth-closed" d="M79 116 Q90 122 102 116" fill="none" stroke="#974e4a" stroke-width="3"/><path class="mouth-open" d="M83 116 Q90 125 98 116 Q97 127 90 128 Q83 126 83 116Z" fill="#65373c"/><path class="mouth-smile" d="M78 114 Q90 130 103 114" fill="none" stroke="#974e4a" stroke-width="3"/>
     </g></svg>
    </div>
 
-   <!-- ZOMBİ -->
-   <div class="character" id="zombie" data-motion="idle">
-    <svg viewBox="0 0 180 340"><g class="sprite">
-     <g class="leg-left"><path d="M75 231 L64 293 L55 316" fill="none" stroke="#41413c" stroke-width="20"/><path d="M75 231 L64 293 L55 316" fill="none" stroke="#9ba47b" stroke-width="14"/></g>
-     <g class="leg-right"><path d="M109 231 L119 293 L127 316" fill="none" stroke="#41413c" stroke-width="20"/><path d="M109 231 L119 293 L127 316" fill="none" stroke="#9ba47b" stroke-width="14"/></g>
-     <g class="arm-left"><path d="M66 143 L43 192 L37 220" fill="none" stroke="#41413c" stroke-width="21" stroke-linecap="round"/><path d="M66 143 L43 192 L37 220" fill="none" stroke="#9ba47b" stroke-width="15" stroke-linecap="round"/></g>
-     <g class="arm-right"><path d="M114 143 L138 190 L148 216" fill="none" stroke="#41413c" stroke-width="21" stroke-linecap="round"/><path d="M114 143 L138 190 L148 216" fill="none" stroke="#9ba47b" stroke-width="15" stroke-linecap="round"/></g>
-     <path d="M65 127 L115 127 L132 241 L48 241Z" fill="#626953" stroke="#34373a" stroke-width="4"/><rect x="80" y="105" width="20" height="34" rx="8" fill="#9ba47b"/>
-     <circle cx="90" cy="77" r="42" fill="#9ba47b" stroke="#34373a" stroke-width="4"/><path d="M49 69 Q42 32 72 23 Q111 11 133 51 L127 78 L111 52 L94 68 L66 55Z" fill="#44443d" stroke="#34373a" stroke-width="4"/>
-     <ellipse cx="76" cy="88" rx="5" ry="7" fill="#29332a"/><ellipse cx="107" cy="88" rx="5" ry="7" fill="#29332a"/><path d="M65 78 L84 74 M98 74 L118 78" stroke="#45473b" stroke-width="4"/><path d="M74 117 Q90 108 107 117" stroke="#4e3935" stroke-width="4" fill="none"/>
+   <!-- ZOMBİ: YEŞİL TEN, KOYU KIYAFET -->
+   <div class="character" id="zombie" data-motion="idle" data-face="scared">
+    <svg viewBox="0 0 180 340" role="img" aria-label="Zombi"><g class="sprite">
+     <ellipse cx="90" cy="328" rx="42" ry="7" fill="#17152377"/>
+     <g class="leg-left"><path d="M75 231 L65 287 L56 314" fill="none" stroke="#28272b" stroke-width="19" stroke-linecap="round"/><path d="M75 231 L65 287 L56 314" fill="none" stroke="#353d45" stroke-width="14" stroke-linecap="round"/><path d="M49 307 L65 310 L71 322 L65 329 L43 329 Q40 322 49 307Z" fill="#463f3d" stroke="#27262c" stroke-width="4"/></g>
+     <g class="leg-right"><path d="M105 231 L114 287 L124 314" fill="none" stroke="#28272b" stroke-width="19" stroke-linecap="round"/><path d="M105 231 L114 287 L124 314" fill="none" stroke="#353d45" stroke-width="14" stroke-linecap="round"/><path d="M119 307 L132 310 L140 322 L134 329 L112 329 Q109 322 119 307Z" fill="#463f3d" stroke="#27262c" stroke-width="4"/></g>
+     <g class="arm-left"><path d="M66 147 Q50 158 45 187 L40 216" fill="none" stroke="#29272d" stroke-width="20" stroke-linecap="round"/><path d="M66 147 Q50 158 45 187 L40 216" fill="none" stroke="#514b49" stroke-width="14" stroke-linecap="round"/><path d="M40 214 L38 233" fill="none" stroke="#29272d" stroke-width="14" stroke-linecap="round"/><path d="M40 214 L38 233" fill="none" stroke="#9ba47b" stroke-width="10" stroke-linecap="round"/></g>
+     <g class="arm-right"><path d="M114 147 Q130 158 135 187 L140 216" fill="none" stroke="#29272d" stroke-width="20" stroke-linecap="round"/><path d="M114 147 Q130 158 135 187 L140 216" fill="none" stroke="#514b49" stroke-width="14" stroke-linecap="round"/><path d="M140 214 L142 233" fill="none" stroke="#29272d" stroke-width="14" stroke-linecap="round"/><path d="M140 214 L142 233" fill="none" stroke="#9ba47b" stroke-width="10" stroke-linecap="round"/></g>
+     <path d="M72 130 Q90 143 108 130 L123 145 L137 180 L121 190 L114 179 L117 245 Q90 254 63 245 L66 179 L59 190 L43 180 L58 145Z" fill="#514a43" stroke="#28262a" stroke-width="4"/>
+     <path d="M78 138 L90 157 L102 138 L108 151 L90 177 L72 151Z" fill="#743f3b" stroke="#28262a" stroke-width="3"/>
+     <path d="M90 176 L90 237 M67 194 L82 201 L76 214 L64 206 M114 194 L99 201 L105 214 L118 206" stroke="#a18d7a" stroke-width="2.5" fill="none"/>
+     <path d="M80 107 H100 V140 H80Z" fill="#919b78" stroke="#373935" stroke-width="3"/>
+     <ellipse cx="90" cy="79" rx="42" ry="45" fill="#9ca781" stroke="#373935" stroke-width="4"/><ellipse cx="47" cy="88" rx="8" ry="9" fill="#9ca781" stroke="#373935" stroke-width="3"/><ellipse cx="133" cy="88" rx="8" ry="9" fill="#9ca781" stroke="#373935" stroke-width="3"/>
+     <path d="M49 72 Q41 31 73 21 Q112 11 132 49 L125 76 L108 51 Q88 68 65 57 L55 85Z" fill="#45413c" stroke="#2c2b30" stroke-width="4"/>
+     <path class="brow brow-left" d="M67 77 L85 74" stroke="#444238" stroke-width="4" fill="none"/><path class="brow brow-right" d="M99 74 L117 78" stroke="#444238" stroke-width="4" fill="none"/>
+     <g class="eye"><ellipse cx="78" cy="89" rx="7" ry="8" fill="#d7d4a1"/><ellipse cx="105" cy="89" rx="7" ry="8" fill="#d7d4a1"/><ellipse cx="79" cy="90" rx="3" ry="4" fill="#303028"/><ellipse cx="104" cy="90" rx="3" ry="4" fill="#303028"/></g>
+     <path d="M90 92 L87 104 L93 106" stroke="#758164" stroke-width="2" fill="none"/>
+     <path d="M74 117 Q90 110 107 117" stroke="#4f3936" stroke-width="4" fill="none"/>
     </g></svg>
    </div>
   </div>
 
-  <div class="phone-pov" id="phonePOV">
-   <div class="phone-title">ARDA'NIN GÖZÜNDEN • TELEFON</div>
-   <div class="phone-device"><div class="phone-screen">
-    <div class="phone-status"><span>18:42</span><span>●●● ▰</span></div><div class="phone-clock">18:42</div><div class="phone-date">Cumartesi • 28 Kasım</div>
-    <div class="notification"><small>🔴 ACİL DURUM UYARISI · ŞİMDİ</small><h3>Şehir genelinde uyarı</h3><p>Şehir merkezinde açıklanamayan olaylar yaşanıyor. Güvenli bir yerde kalın. Dışarı çıkmayın ve resmî duyuruları takip edin.</p></div>
-   </div></div>
-   <div class="phone-hint">BİLDİRİMİ OKUYORSUN</div>
-  </div>
-
+  <div class="phone-pov" id="phonePOV"><div class="phone-title">ARDA'NIN GÖZÜNDEN • TELEFON</div><div class="phone-device"><div class="phone-screen"><div class="phone-status"><span>18:42</span><span>●●● ▰</span></div><div class="phone-clock">18:42</div><div class="phone-date">Cumartesi • 28 Kasım</div><div class="notification"><small>🔴 ACİL DURUM UYARISI · ŞİMDİ</small><h3>Şehir genelinde uyarı</h3><p>Şehir merkezinde açıklanamayan olaylar yaşanıyor. Güvenli bir yerde kalın. Dışarı çıkmayın ve resmî duyuruları takip edin.</p></div></div></div><div class="phone-hint">BİLDİRİMİ OKUYORSUN</div></div>
   <div class="pickup-pop" id="pickupPop">🔑 Eski anahtar alındı</div>
-  <div class="death-overlay" id="deathOverlay"><h2 id="deathTitle">YAKALANDIN</h2><p id="deathText">Zombi sana ulaştı.</p></div>
+  <div class="death-overlay" id="deathOverlay"><h2 id="deathTitle">YAKALANDIN</h2><p id="deathText">Zombi seni yakaladı.</p></div>
  </div>
-
- <div class="dialogue"><div class="speaker" id="speaker">ANLATICI</div><div id="text">Hikâye başlıyor...</div><div class="choices" id="choices"></div><div class="waitbar"><span id="progress"></span></div></div>
+ <div class="dialogue"><div class="speaker" id="speaker">ANLATICI</div><div id="text">Hikâye başlıyor...</div><div class="choice-header" id="choiceHeader"><span>Kararını vermek için kalan süre</span><span id="choiceTimer">15</span></div><div class="choices" id="choices"></div><div class="waitbar"><span id="progress"></span></div></div>
 </div>
 
 <script>
+'use strict';
 const $=id=>document.getElementById(id);
-const game=$("game"),stage=$("stage"),world=$("world"),choicesBox=$("choices"),phonePOV=$("phonePOV");
-let sceneToken=0,inventory=[],lives=5,running=false,resolvingChoice=false,currentScene="intro";
-let sfxOn=true,voiceOn=true,musicOn=true,animationsOn=true;
-let sfxVolume=.55,voiceVolume=.8,musicVolume=.12,quality="medium";
-let audioCtx=null,sfxBus=null,musicBus=null,ambientStarted=false,voiceList=[];
+const game=$('game'),stage=$('stage'),world=$('world'),choicesBox=$('choices'),phonePOV=$('phonePOV');
+let sceneToken=0,inventory=[],lives=7,running=false,resolvingChoice=false,currentScene='intro';
+let sfxOn=true,voiceOn=true,musicOn=true,animationsOn=true,sfxVolume=.55,voiceVolume=.8,musicVolume=.12,quality='medium';
+let audioCtx=null,sfxBus=null,musicBus=null,musicTimer=null,musicStep=0,voiceList=[];
+let choiceInterval=null,choiceRemaining=15;
+const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Tüm sahne sesleri tarayıcı içinde üretilir; haricî dosya gerekmez. */
+/* SES MOTORU */
 function loadVoices(){if(window.speechSynthesis)voiceList=speechSynthesis.getVoices()||[]}
-if(window.speechSynthesis){loadVoices();speechSynthesis.addEventListener("voiceschanged",loadVoices)}
+if(window.speechSynthesis){loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}
 function audioReady(){
- const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC)return Promise.resolve(false);
- if(!audioCtx){
-  audioCtx=new AC();
-  sfxBus=audioCtx.createGain();sfxBus.gain.value=sfxOn?sfxVolume:0;sfxBus.connect(audioCtx.destination);
-  musicBus=audioCtx.createGain();musicBus.gain.value=0;musicBus.connect(audioCtx.destination);
- }
- if(audioCtx.state==="suspended")return audioCtx.resume().then(()=>true);
- return Promise.resolve(true);
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return Promise.resolve(false);
+ if(!audioCtx){audioCtx=new AC();sfxBus=audioCtx.createGain();sfxBus.connect(audioCtx.destination);musicBus=audioCtx.createGain();musicBus.connect(audioCtx.destination);updateAudioBuses()}
+ return audioCtx.state==='suspended'?audioCtx.resume().then(()=>true):Promise.resolve(true);
 }
-function startAmbient(){
- if(!audioCtx||ambientStarted)return;
- ambientStarted=true;
- [[55,"sine",.20],[82.41,"triangle",.11],[110,"sine",.045]].forEach(([freq,type,level])=>{
-  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-  osc.type=type;osc.frequency.value=freq;gain.gain.value=level;
-  osc.connect(gain);gain.connect(musicBus);osc.start();
- });
- // Yavaş, çok hafif ses dalgalanması
- const lfo=audioCtx.createOscillator(),lfoGain=audioCtx.createGain(),pulse=audioCtx.createGain();
- lfo.frequency.value=.09;lfoGain.gain.value=.035;pulse.gain.value=1;
- lfo.connect(lfoGain);lfoGain.connect(pulse.gain);pulse.connect(musicBus);lfo.start();
-}
-function updateAudioBuses(){
- if(sfxBus)sfxBus.gain.value=sfxOn?sfxVolume:0;
- if(musicBus)musicBus.gain.value=(musicOn&&running)?musicVolume:0;
-}
-function beep(freq,duration,type="sine",volume=.1,delay=0,endFreq){
- if(!audioCtx||!sfxBus||!sfxOn||audioCtx.state!=="running")return;
- const start=audioCtx.currentTime+delay,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
- osc.type=type;osc.frequency.setValueAtTime(freq,start);
- if(endFreq)osc.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),start+duration);
- gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.015);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
- osc.connect(gain);gain.connect(sfxBus);osc.start(start);osc.stop(start+duration+.03);
+function updateAudioBuses(){if(sfxBus)sfxBus.gain.value=sfxOn?sfxVolume:0;if(musicBus)musicBus.gain.value=(musicOn&&running)?musicVolume:0}
+function note(freq,duration,bus,type='sine',volume=.06,delay=0,endFreq=null){
+ if(!audioCtx||!bus||audioCtx.state!=='running')return;
+ const t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(endFreq)o.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(bus);o.start(t);o.stop(t+duration+.04);
 }
 function sound(name){
- if(!sfxOn)return;
- audioReady().then(()=>{
-  if(!sfxOn)return;
-  const data={
-   click:[[520,.06,"sine",.09,0]],
-   notification:[[650,.13,"sine",.15,0],[900,.18,"sine",.13,.16]],
-   step:[[95,.09,"triangle",.17,0],[65,.07,"sine",.10,.02]],
-   pickup:[[430,.12,"sine",.14,0],[630,.13,"sine",.14,.13],[850,.18,"sine",.11,.25]],
-   door:[[115,.25,"triangle",.15,0,75],[75,.2,"sine",.09,.16]],
-   zombie:[[100,.35,"triangle",.12,0,65],[80,.3,"sine",.10,.2,55]],
-   death:[[100,.8,"triangle",.11,0,45],[58,1.0,"sine",.08,.25,35]]
-  };
-  (data[name]||[]).forEach(a=>beep(...a));
+ if(!sfxOn)return;audioReady().then(()=>{
+ const patterns={click:[[450,.055,'sine',.08,0]],notify:[[600,.12,'sine',.12,0],[840,.16,'sine',.12,.17]],step:[[92,.07,'triangle',.13,0],[62,.06,'sine',.08,.03]],pickup:[[392,.13,'sine',.13,0],[523,.15,'sine',.12,.14],[784,.19,'sine',.11,.3]],door:[[120,.32,'triangle',.14,0,70],[78,.25,'sine',.09,.15]],zombie:[[95,.42,'sawtooth',.08,0,62],[68,.48,'triangle',.08,.2,48]],death:[[110,.65,'triangle',.11,0,45],[65,.9,'sine',.09,.25,35]],power:[[240,.16,'triangle',.1,0],[480,.23,'sine',.08,.17]]};
+ (patterns[name]||[]).forEach(a=>note(a[0],a[1],sfxBus,a[2],a[3],a[4],a[5]));
  }).catch(()=>{});
 }
-function voiceLine(text,name,token){
+let musicOscillators=[];
+function startMusic(){
+ if(!audioCtx||musicTimer)return;
+ if(musicOscillators.length===0){
+  [[55,'sine',.055],[65.41,'triangle',.022],[82.41,'sine',.018]].forEach(([frequency,type,level])=>{
+   const oscillator=audioCtx.createOscillator();const gain=audioCtx.createGain();
+   oscillator.type=type;oscillator.frequency.value=frequency;gain.gain.value=level;
+   oscillator.connect(gain);gain.connect(musicBus);oscillator.start();musicOscillators.push(oscillator);
+  });
+ }
+ const sequence=[146.83,164.81,123.47,110,130.81,146.83,98,110];
+ musicTimer=setInterval(()=>{
+  if(!running||!musicOn||!audioCtx||audioCtx.state!=='running')return;
+  const frequency=sequence[musicStep++%sequence.length];
+  note(frequency,2.8,musicBus,'sine',.045,0,frequency*.985);
+ },4200);
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}musicOscillators.forEach(o=>{try{o.stop()}catch(e){}});musicOscillators=[]}
+function selectVoice(speaker){
+ const turkish=voiceList.filter(v=>(v.lang||'').toLowerCase().startsWith('tr'));
+ if(!turkish.length)return null;
+ const name=v=>(v.name||'').toLowerCase();
+ const female=turkish.find(v=>/emel|female|woman|kadın/i.test(name(v)));
+ const male=turkish.find(v=>/tolga|male|man|erkek/i.test(name(v)));
+ if(speaker==='ECE')return female||turkish[1]||turkish[0];
+ if(speaker==='ARDA')return male||turkish[0];
+ return male||turkish[0];
+}
+function voiceLine(text,speaker,token){
  return new Promise(resolve=>{
   if(token!==sceneToken){resolve();return}
-  if(!voiceOn||!window.speechSynthesis||voiceVolume<=0){
-   const words=text.trim().split(/\s+/).filter(Boolean).length;
-   setTimeout(resolve,Math.max(2200,Math.min(14000,words*390)));
-   return;
-  }
-  const synth=speechSynthesis;
-  loadVoices();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang="tr-TR";
-  u.rate=name==="ANLATICI"?.88:.96;
-  u.pitch=name==="ANLATICI"?.76:name==="ECE"?1.10:.96;
-  u.volume=voiceVolume;
-  const tr=voiceList.find(v=>(v.lang||"").toLowerCase().startsWith("tr"));
-  if(tr)u.voice=tr;
   const words=text.trim().split(/\s+/).filter(Boolean).length;
-  let done=false,watchdog=null;
-  const finish=()=>{
-   if(done)return;done=true;
-   if(watchdog)clearTimeout(watchdog);
-   $("arda").classList.remove("talking");$("ece").classList.remove("talking");
-   setTimeout(resolve,320);
-  };
-  u.onend=finish;u.onerror=finish;
-  watchdog=setTimeout(()=>{try{synth.cancel()}catch(e){}finish()},Math.max(9000,words*650));
-  try{synth.speak(u)}catch(e){finish()}
+  const fallback=Math.max(1900,Math.min(18000,words*430));
+  if(!voiceOn||voiceVolume<=0||!window.speechSynthesis){setTimeout(resolve,fallback);return}
+  const synth=speechSynthesis;loadVoices();synth.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);utterance.lang='tr-TR';utterance.volume=voiceVolume;
+  if(speaker==='ANLATICI'){utterance.rate=.82;utterance.pitch=.68}
+  else if(speaker==='ECE'){utterance.rate=1.00;utterance.pitch=1.22}
+  else if(speaker==='ARDA'){utterance.rate=.94;utterance.pitch=.93}
+  else{utterance.rate=.92;utterance.pitch=.86}
+  const voice=selectVoice(speaker);if(voice)utterance.voice=voice;
+  let done=false;
+  const watchdog=setTimeout(()=>{if(done)return;done=true;try{synth.cancel()}catch(e){}resolve()},Math.max(24000,words*900));
+  const finish=(useSubtitleDelay=false)=>{if(done)return;done=true;clearTimeout(watchdog);if(useSubtitleDelay)setTimeout(resolve,fallback);else setTimeout(resolve,300)};
+  utterance.onend=()=>finish(false);utterance.onerror=()=>finish(true);
+  try{synth.resume();synth.speak(utterance)}catch(e){finish(true)}
  });
 }
-function setText(speaker,text,actor){
- $("speaker").textContent=speaker;$("text").textContent=text;
- $("arda").classList.remove("talking");$("ece").classList.remove("talking");
- if(actor&&animationsOn)$(actor).classList.add("talking");
-}
-function clearTalking(){ $("arda").classList.remove("talking"); $("ece").classList.remove("talking"); }
 
-/* Menü ve ayarlar */
-function toggleMenu(){$("menuPopup").classList.toggle("show")}
-function closeMenu(){$("menuPopup").classList.remove("show")}
-function openSettings(){closeMenu();$("settingsModal").classList.add("show")}
-function closeSettings(){$("settingsModal").classList.remove("show")}
-function setQuality(value){
- quality=value;game.dataset.quality=value;
- document.querySelectorAll("[data-quality-button]").forEach(b=>b.classList.toggle("selected",b.dataset.qualityButton===value));
-}
-function toggleFullscreen(){
- if(!document.fullscreenElement){if(game.requestFullscreen)game.requestFullscreen().catch(()=>{})}
- else if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-}
-$("sfxEnabled").addEventListener("change",e=>{sfxOn=e.target.checked;updateAudioBuses();if(sfxOn)sound("click")});
-$("musicEnabled").addEventListener("change",e=>{musicOn=e.target.checked;audioReady().then(startAmbient);updateAudioBuses()});
-$("voiceEnabled").addEventListener("change",e=>{voiceOn=e.target.checked;if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()});
-$("animationEnabled").addEventListener("change",e=>{animationsOn=e.target.checked;game.classList.toggle("animations-off",!animationsOn)});
-$("sfxVolume").addEventListener("input",e=>{sfxVolume=Number(e.target.value)/100;$("sfxValue").textContent=e.target.value+"%";updateAudioBuses()});
-$("musicVolume").addEventListener("input",e=>{musicVolume=Number(e.target.value)/100;$("musicValue").textContent=e.target.value+"%";audioReady().then(startAmbient);updateAudioBuses()});
-$("voiceVolume").addEventListener("input",e=>{voiceVolume=Number(e.target.value)/100;$("voiceValue").textContent=e.target.value+"%"});
-document.addEventListener("click",e=>{if(!e.target.closest(".topbar")&&!e.target.closest(".menu-popup"))closeMenu()});
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  if($("settingsModal").classList.contains("show"))closeSettings();
-  else if($("menuPopup").classList.contains("show"))closeMenu();
-  else if(running&&!document.fullscreenElement)exitGame();
- }
-});
+/* MENÜ / AYARLAR */
+function toggleMenu(){$('menuPopup').classList.toggle('show')}
+function closeMenu(){$('menuPopup').classList.remove('show')}
+function openSettings(){closeMenu();$('settingsModal').classList.add('show')}
+function closeSettings(){$('settingsModal').classList.remove('show')}
+function setQuality(value){quality=value;game.dataset.quality=value;document.querySelectorAll('[data-quality-button]').forEach(b=>b.classList.toggle('selected',b.dataset.qualityButton===value))}
+function toggleFullscreen(){if(!document.fullscreenElement){if(game.requestFullscreen)game.requestFullscreen().catch(()=>{})}else if(document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
+$('sfxEnabled').addEventListener('change',e=>{sfxOn=e.target.checked;updateAudioBuses();if(sfxOn)sound('click')});
+$('musicEnabled').addEventListener('change',e=>{musicOn=e.target.checked;audioReady().then(startMusic);updateAudioBuses()});
+$('voiceEnabled').addEventListener('change',e=>{voiceOn=e.target.checked;if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()});
+$('animationEnabled').addEventListener('change',e=>{animationsOn=e.target.checked||!reducedMotion;game.classList.toggle('animations-off',!animationsOn)});
+$('sfxVolume').addEventListener('input',e=>{sfxVolume=Number(e.target.value)/100;$('sfxValue').textContent='%'+e.target.value;updateAudioBuses()});
+$('musicVolume').addEventListener('input',e=>{musicVolume=Number(e.target.value)/100;$('musicValue').textContent='%'+e.target.value;updateAudioBuses()});
+$('voiceVolume').addEventListener('input',e=>{voiceVolume=Number(e.target.value)/100;$('voiceValue').textContent='%'+e.target.value});
+document.addEventListener('click',e=>{if(!e.target.closest('.topbar')&&!e.target.closest('.menu-popup'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('settingsModal').classList.contains('show'))closeSettings();else if($('menuPopup').classList.contains('show'))closeMenu();else if(running&&!document.fullscreenElement)exitGame()}});
 
-/* Zamanlama: Her konuşma tamamlanmadan diğer cümle başlamaz. */
-function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
-function clearSequence(){sceneToken++;if(window.speechSynthesis)speechSynthesis.cancel();return sceneToken}
-function camera(type="wide"){world.className="world cam-"+type}
-function motion(id,type="idle"){
- const el=$(id);if(!el)return;
- el.dataset.motion="idle";
- if(animationsOn){void el.offsetWidth;el.dataset.motion=type}
-}
-function updateLives(){$("lives").textContent="♥ ".repeat(lives)+"♡ ".repeat(5-lives)}
-function inventoryUpdate(){$("items").textContent=inventory.length?inventory.join(" • "):"Boş";$("inventory").classList.toggle("show",inventory.length>0)}
-function popup(text){$("pickupPop").textContent=text;$("pickupPop").classList.add("show");setTimeout(()=>$("pickupPop").classList.remove("show"),2100)}
-function phoneOpen(){camera("wide");$("phonePOV").classList.add("show");sound("notification")}
-function phoneClose(){$("phonePOV").classList.remove("show");camera("close");motion("arda","look")}
-function keyStart(){camera("pickup");motion("arda","reach");sound("step")}
-function keyFinish(){
- $("keyItem").classList.add("taken");
- if(!inventory.includes("Eski anahtar")){inventory.push("Eski anahtar");inventoryUpdate()}
- sound("pickup");popup("🔑 ESKİ ANAHTAR ALINDI");
-}
-function keyEnd(){camera("wide");motion("arda","idle")}
-function walkSounds(){sound("step");setTimeout(()=>sound("step"),430);setTimeout(()=>sound("step"),860)}
+/* YARDIMCILAR */
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+function invalidateScene(){sceneToken++;stopChoiceTimer();if(window.speechSynthesis)speechSynthesis.cancel();return sceneToken}
+function camera(type='wide'){world.className='world cam-'+type}
+function motion(id,type='idle'){const el=$(id);if(!el)return;el.dataset.motion='idle';if(animationsOn&&!reducedMotion){void el.offsetWidth;el.dataset.motion=type}}
+function face(id,type='normal'){const el=$(id);if(el)el.dataset.face=type}
+function clearTalking(){ $('arda').classList.remove('talking');$('ece').classList.remove('talking') }
+function setLine(speaker,text,actor){$('speaker').textContent=speaker;$('text').textContent=text;clearTalking();if(actor&&animationsOn)$(actor).classList.add('talking')}
+function livesUI(){$('lives').textContent='♥ '.repeat(lives)+'♡ '.repeat(7-lives)}
+function inventoryUI(){$('items').textContent=inventory.length?inventory.join(' • '):'Boş';$('inventory').classList.toggle('show',inventory.length>0)}
+function pop(text){$('pickupPop').textContent=text;$('pickupPop').classList.add('show');setTimeout(()=>$('pickupPop').classList.remove('show'),2100)}
+function walkSound(){sound('step');setTimeout(()=>sound('step'),420);setTimeout(()=>sound('step'),840)}
+function phoneOpen(){camera('wide');$('phonePOV').classList.add('show');sound('notify')}
+function phoneClose(){$('phonePOV').classList.remove('show');camera('close');motion('arda','look')}
+function keyStart(){camera('pickup');motion('arda','reach');sound('step')}
+function keyFinish(){$('keyItem').classList.add('taken');if(!inventory.includes('Arşiv anahtarı')){inventory.push('Arşiv anahtarı');inventoryUI()}sound('pickup');pop('🔑 ARŞİV ANAHTARI ALINDI')}
+function keyEnd(){camera('wide');motion('arda','idle')}
 function action(name){
  switch(name){
-  case "phoneOpen":phoneOpen();break;
-  case "phoneClose":phoneClose();break;
-  case "walk":motion("arda","walk");walkSounds();camera("follow");break;
-  case "run":motion("arda","run");sound("step");camera("follow");break;
-  case "zombie":stage.classList.add("show-zombie");motion("zombie","walk");sound("zombie");camera("tension");break;
-  case "keyStart":keyStart();break;
-  case "keyFinish":keyFinish();break;
-  case "keyEnd":keyEnd();break;
-  case "eceEnter":stage.classList.add("show-ece");motion("ece","walk");walkSounds();break;
-  case "hide":motion("arda","hide");motion("ece","hide");camera("low");break;
-  case "door":sound("door");camera("right");break;
+  case 'phoneOpen':phoneOpen();break;case 'phoneClose':phoneClose();break;
+  case 'walk':motion('arda','walk');walkSound();camera('follow');break;
+  case 'run':motion('arda','run');walkSound();camera('follow');break;
+  case 'zombie':$('stage').classList.add('show-zombie');motion('zombie','approach');sound('zombie');camera('tension');break;
+  case 'keyStart':keyStart();break;case 'keyFinish':keyFinish();break;case 'keyEnd':keyEnd();break;
+  case 'eceReveal':$('stage').classList.add('show-ece');$('closet').classList.add('open');motion('ece','emerge');sound('door');break;
+  case 'door':sound('door');camera('right');break;
+  case 'hide':motion('arda','hide');motion('ece','hide');camera('low');break;
+  case 'power':sound('power');break;
  }
 }
 
-/* Oyun başlatma ve çıkış */
+/* OYUN BAŞLAT / ÇIK */
 async function startGame(){
- running=true;lives=5;inventory=[];inventoryUpdate();updateLives();
- game.style.display="flex";document.body.style.overflow="hidden";
- await audioReady();startAmbient();updateAudioBuses();
- if(game.requestFullscreen)game.requestFullscreen().catch(()=>{});
- play("intro");
+ running=true;lives=7;inventory=[];inventoryUI();livesUI();$('settingsModal').classList.remove('show');closeMenu();$('deathOverlay').classList.remove('show');$('game').style.display='flex';document.body.style.overflow='hidden';
+ await audioReady();if(musicOn)startMusic();updateAudioBuses();
+ if(game.requestFullscreen)game.requestFullscreen().catch(()=>{});play('intro');
 }
-function exitGame(){
- clearSequence();running=false;
- game.style.display="none";phonePOV.classList.remove("show");
- $("settingsModal").classList.remove("show");closeMenu();
- document.body.style.overflow="";updateAudioBuses();
- if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-}
-document.addEventListener("fullscreenchange",()=>{if(running&&!document.fullscreenElement)game.style.display="flex"});
+function exitGame(){invalidateScene();running=false;$('game').style.display='none';$('phonePOV').classList.remove('show');$('settingsModal').classList.remove('show');closeMenu();document.body.style.overflow='';stopMusic();updateAudioBuses();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(running&&!document.fullscreenElement)$('game').style.display='flex'});
 
-/* İki farklı final */
+/* HİKÂYE: 18 SAHNE + İKİ AYRI SON. DİYALOGLAR SES TAMAMLANINCA İLERLER. */
 const scenes={
- intro:{title:"SON IŞIK • 01",place:"OKUL KORİDORU",bg:"hall",ece:false,beats:[
-  {speaker:"ANLATICI",text:"Saat 18.42. Son ders bitmişti. Arda çantasını omzuna takıp koridorda ilerliyordu."},
-  {speaker:"ARDA",text:"Ece yine ortadan kayboldu. Bir dakika bekleyeyim.",actor:"arda",action:"walk",cam:"follow"},
-  {speaker:"ANLATICI",text:"Arda'nın cebindeki telefon titredi. Ekranında acil durum bildirimi belirdi.",action:"phoneOpen",pause:2500},
-  {speaker:"ARDA",text:"Ne oluyor ya? Şehirde ne olmuş?",actor:"arda",action:"phoneClose"},
-  {speaker:"ANLATICI",text:"Koridorun sonundan garip bir ses geldi. Arda başını çevirdi. Uzakta bir gölge hareket ediyordu.",cam:"right"},
-  {speaker:"ANLATICI",text:"Gölge yavaşça yaklaştı. Arda bunun sıradan bir insan olmadığını fark etti.",action:"zombie",cam:"tension",actor:null}
+ intro:{title:'SON IŞIK • 01',place:'OKUL KORİDORU',bg:'hall',beats:[
+  {s:'ANLATICI',t:'Saat 18.42. Son ders bitmişti. Okulun koridorları neredeyse tamamen boşalmıştı. Arda, çantasını omzuna takıp sınıfın kapısını kapattı.',cam:'wide'},
+  {s:'ARDA',t:'Ece yine ortadan kayboldu. Çıkmadan önce onu bulmam lazım. Telefonuna da cevap vermiyor.',a:'walk',cam:'follow',actor:'arda'},
+  {s:'ANLATICI',t:'Tam merdivenlere yaklaşırken Arda’nın cebindeki telefon titredi. Ekranında şehir genelinde acil durum uyarısı belirdi.',a:'phoneOpen',pause:2300},
+  {s:'ARDA',t:'Ne? Şehir merkezinde açıklanamayan olaylar mı? Bu da nereden çıktı?',a:'phoneClose',actor:'arda',face:'worried'},
+  {s:'ANLATICI',t:'Telefonu cebine koyduğu sırada koridorun sonundan sürüklenen ayak sesleri geldi. Arda yavaşça başını çevirdi. Uzakta, ışığın altında biri duruyordu.',cam:'right'},
+  {s:'ANLATICI',t:'Şekil birkaç adım attı. Okul kıyafeti giymişti ama hareketleri normal değildi. Arda geri çekildi.',a:'zombie',cam:'tension',face:'scared'}
  ],options:[
-  {label:"📚 Ece'yi bulmak için kütüphaneye git",next:"library"},
-  {label:"📹 Güvenlik odasındaki kameralara bak",next:"security"},
-  {label:"🚪 Kilitli ana çıkıştan hemen kaç",safe:false,failText:"Arda ana kapıya koştu. Kapı kilitliydi. Arkasından gelen ayak sesleri hızlandı. Zombi koridorun ucundan ona doğru yaklaşıyordu."}
+  {label:'Kütüphaneye git ve Ece’yi ara',next:'library'},
+  {label:'Güvenlik odasına git',next:'security'},
+  {label:'Ana kapıyı açıp hemen çık',safe:false,fail:'Arda ana kapıya koştu. Kapı kilitliydi. Kilidi zorladığı sırada arkasındaki ayak sesleri hızlandı.'}
  ]},
- library:{title:"SON IŞIK • KÜTÜPHANE",place:"OKUL KÜTÜPHANESİ",bg:"library",beats:[
-  {speaker:"ANLATICI",text:"Arda kütüphaneye doğru ilerledi. Kapı tam kapanmamıştı.",action:"walk",cam:"follow"},
-  {speaker:"ARDA",text:"Ece? Burada mısın? Sesimi duyabiliyor musun?",actor:"arda",cam:"left"},
-  {speaker:"ECE",text:"Arda! Buradayım. Ama sessiz ol. Koridorda biri dolaşıyor.",actor:"ece",action:"eceEnter",cam:"right"},
-  {speaker:"ANLATICI",text:"Ece kitaplıkların arasından çıktı. Yüzünde endişeli bir ifade vardı.",cam:"close",actor:null}
- ],ece:true,options:[
-  {label:"Ece'nin gördüğü kişiyi sor",next:"meet"},
-  {label:"Kitaplığın arkasındaki sese yaklaş",safe:false,failText:"Arda kitaplığın arkasına yaklaştı. Rafın arkasındaki gölge aniden hareket etti. Zombi onu fark etmişti."},
-  {label:"Güvenlik odasına birlikte git",next:"security"}
- ]},
- meet:{title:"SON IŞIK • ECE",place:"KÜTÜPHANE",bg:"library",ece:true,beats:[
-  {speaker:"ECE",text:"Koridorda birini gördüm. Bana doğru yürüyordu ama yürüyüşü çok tuhaftı.",actor:"ece",cam:"close",emotion:"worried"},
-  {speaker:"ARDA",text:"Telefonuma acil durum bildirimi geldi. Burada kalmamız güvenli değil.",actor:"arda",cam:"right"},
-  {speaker:"ECE",text:"Şu masadaki anahtarı görüyor musun? Biraz önce yerde buldum.",actor:"ece",cam:"wide"},
-  {speaker:"ANLATICI",text:"Ece anahtarı masanın üzerinde bıraktı. Koridordan yeniden ses geldi.",cam:"tension"}
+ library:{title:'SON IŞIK • KÜTÜPHANE',place:'KÜTÜPHANE KORİDORU',bg:'library',beats:[
+  {s:'ANLATICI',t:'Arda kütüphaneye doğru hızlı adımlarla ilerledi. Koridorda lambalar titriyordu. Kütüphane kapısı aralık kalmıştı.',a:'walk',cam:'follow'},
+  {s:'ARDA',t:'Ece? Burada mısın? Şaka yapıyorsan hiç komik değil. Cevap ver!',actor:'arda',cam:'left'},
+  {s:'ANLATICI',t:'İçeriden hafif bir tıkırtı duyuldu. Ses, kitaplığın yanındaki büyük dolaptan geliyordu. Dolabın kulpu yavaşça aşağı indi.',cam:'close'},
+  {s:'ANLATICI',t:'Arda kapıya yaklaştı. Dolabın içinde biri vardı. Kapakların arkasından çok hafif bir ses duyuldu.',cam:'right'}
  ],options:[
-  {label:"Anahtarı al ve arşive git",next:"archive"},
-  {label:"Koridordaki sese tek başına yaklaş",safe:false,failText:"Arda koridora çıktı. Sesin geldiği köşeden zombi aniden göründü. Geri çekilmek için çok geç kalmıştı."},
-  {label:"Güvenlik odasına dön",next:"security"}
+  {label:'Dolabın kapağını yavaşça aç',next:'lockerEce'},
+  {label:'Dolabın arkasındaki gölgeye yaklaş',safe:false,fail:'Arda dolabın arkasına geçti. Orada saklanan zombi aniden döndü ve Arda’yı fark etti.'},
+  {label:'Güvenlik odasına gidip yardım ara',next:'security'}
  ]},
- security:{title:"SON IŞIK • GÜVENLİK",place:"GÜVENLİK ODASI",bg:"security",beats:[
-  {speaker:"ANLATICI",text:"Güvenlik odasına girdin. Monitörler okulun farklı bölümlerini gösteriyordu.",action:"walk",cam:"left"},
-  {speaker:"ARDA",text:"Şu kamera çalışıyor. Önce koridoru kontrol etmeliyim.",actor:"arda",cam:"close"},
-  {speaker:"ANLATICI",text:"Ekranda koridordaki gölge göründü. Görüntü bir an bozuldu. Yeniden açıldığında gölge kameraya yaklaşmıştı.",cam:"tension",action:"zombie"},
-  {speaker:"ARDA",text:"Ece'yi bulmalıyım. Burada vakit kaybedemem.",actor:"arda",cam:"right"}
+ lockerEce:{title:'SON IŞIK • DOLAPTAKİ SES',place:'KÜTÜPHANE',bg:'lockers',beats:[
+  {s:'ANLATICI',t:'Arda dolabın önünde durdu. Önce bir adım geri çekildi, sonra iki eliyle kapakların kenarını tuttu.',cam:'close'},
+  {s:'ARDA',t:'Ece, içeride misin? Ben Arda. Korkma, kapıyı açıyorum.',actor:'arda',face:'worried'},
+  {s:'ECE',t:'Arda! Evet, benim. Ama dikkat et. Koridorda bir şey dolaşıyor. Sesini duyarsa buraya gelebilir.',actor:'ece'},
+  {s:'ANLATICI',t:'Arda dolap kapaklarını iki yana doğru açtı. Ece içeriden eğilerek çıktı, ayağa kalktı ve ceketini düzeltti. Sonra Arda’nın yanına geçti.',a:'eceReveal',cam:'wide'},
+  {s:'ECE',t:'Burada saklanıyordum. Telefonumun şarjı bitti. Dışarıda ne olduğunu bilmiyorum. Önce güvenli bir yer bulmalıyız.',actor:'ece',face:'worried'}
  ],options:[
-  {label:"Kütüphaneye git",next:"library"},
-  {label:"Okul anonsunu açıp ses çıkar",safe:false,failText:"Arda anons düğmesine bastı. Hoparlörün sesi bütün koridora yayıldı. Koridordaki zombi sesin geldiği yere yöneldi."},
-  {label:"Arşiv odasını araştır",next:"archive"}
+  {label:'Ece ile güvenlik odasına git',next:'security'},
+  {label:'Kütüphanedeki eski haritayı incele',next:'mapRoom'},
+  {label:'Koridora çıkıp zombiyle yüzleş',safe:false,fail:'Arda dolaptan çıkar çıkmaz koridora koştu. Köşedeki zombi onu fark etti ve hızla yaklaştı.'}
  ]},
- archive:{title:"SON IŞIK • ANAHTAR",place:"OKUL ARŞİVİ",bg:"archive",beats:[
-  {speaker:"ANLATICI",text:"Arşiv odasında eski dosyalar ve bir masa vardı. Masanın üzerinde metal bir anahtar duruyordu.",cam:"wide"},
-  {speaker:"ARDA",text:"Bu anahtar bir kapıyı açabilir. Belki de çıkışın anahtarıdır.",actor:"arda",cam:"close"},
-  {speaker:"ANLATICI",text:"Arda masaya yaklaştı. Yavaşça eğildi ve elini anahtara doğru uzattı.",cam:"pickup",action:"keyStart"},
-  {speaker:"ANLATICI",text:"Anahtarı parmaklarının arasına aldı ve dikkatlice kaldırdı.",action:"keyFinish",cam:"pickup"},
-  {speaker:"ARDA",text:"Aldım. Şimdi hangi kapıyı açtığını bulmalıyız.",actor:"arda",action:"keyEnd",cam:"wide"},
-  {speaker:"ANLATICI",text:"Arda anahtarı çantasına koydu. Koridordan tekrar ses geldi.",cam:"right"}
+ security:{title:'SON IŞIK • GÜVENLİK',place:'GÜVENLİK ODASI',bg:'security',ece:true,beats:[
+  {s:'ANLATICI',t:'Güvenlik odasının kapısı ağırdı. Arda kapıyı yavaşça itti. İçeride dört ayrı kamera ekranı ve eski bir kontrol masası vardı.',a:'walk',cam:'wide'},
+  {s:'ECE',t:'Arda! Seni bulduğuma sevindim. Ben de koridordan buraya kadar geldim. Şu ekranlar hâlâ çalışıyor.',actor:'ece',a:'eceEnter',cam:'left'},
+  {s:'ARDA',t:'Kameralar hâlâ çalışıyor. Belki okulda başka kimse kalmış mı görebiliriz.',actor:'arda',cam:'left'},
+  {s:'ANLATICI',t:'İlk ekranda ana koridor görünüyordu. İkinci ekranda kütüphane kapısı vardı. Üçüncü ekranda bodrum merdivenleri görünüyordu. Dördüncü ekran ise okulun bahçesini gösteriyordu.',cam:'close'},
+  {s:'ECE',t:'Şu ekrana bak! Kütüphanenin önünde biri var. Ama biz buradayız. O zaman ekrandaki kişi kim?',actor:'ece',cam:'right',face:'scared'},
+  {s:'ANLATICI',t:'Görüntüdeki şekil bir an durdu ve başını doğrudan kameraya çevirdi. Sonra ekranda parazit oluştu.',cam:'tension',a:'zombie'}
  ],options:[
-  {label:"Anahtarı denemek için bodruma git",next:"basement"},
-  {label:"Kilitli ana çıkışı zorla",safe:false,failText:"Arda ana girişe koştu. Anahtar kilide uymadı. Kapıyı zorladığı sırada koridordaki zombi yaklaştı."},
-  {label:"Ece'yi bulmaya geri dön",next:"library"}
+  {label:'Kütüphane kamerasını büyüt',next:'cameraZoom'},
+  {label:'Bahçe kamerasını incele',next:'gardenCam'},
+  {label:'Anons sisteminden yüksek sesle konuş',safe:false,fail:'Arda anons düğmesine bastı. Hoparlör sesi bütün koridora yayıldı. Koridordaki zombi sesin geldiği yere yöneldi.'}
  ]},
- basement:{title:"SON IŞIK • BODRUM",place:"OKUL BODRUMU",bg:"basement",beats:[
-  {speaker:"ANLATICI",text:"Bodrumun kapısı ağır ağır açıldı. İçeride eski dolaplar ve tozlu bir masa vardı.",action:"door",cam:"wide"},
-  {speaker:"ARDA",text:"Buraya yıllardır kimse gelmemiş gibi. Şu duvardaki dosyalar da ne?",actor:"arda",cam:"left"},
-  {speaker:"ANLATICI",text:"Eski dosyalardan birinde 'Karantina Projesi' yazıyordu. Yanında okulun gizli bölümlerinin planı vardı.",cam:"close"},
-  {speaker:"ANLATICI",text:"Kapının dışından ağır adımlar duyuldu. Birisi bodruma yaklaşıyordu.",action:"zombie",cam:"tension"}
+ cameraZoom:{title:'SON IŞIK • KAMERA KAYDI',place:'GÜVENLİK ODASI',bg:'security',ece:true,beats:[
+  {s:'ANLATICI',t:'Arda kütüphane kamerasının yakınlaştırma tuşuna bastı. Görüntü büyüdü. Dolabın kapağının açık olduğunu gördüler.',cam:'close'},
+  {s:'ECE',t:'Az önce o dolabın içindeydim. Ekrandaki gölge de aynı yere bakıyor. Bizi arıyor olmalı.',actor:'ece',face:'scared'},
+  {s:'ARDA',t:'Kameranın kayıtlarına bakalım. Belki bu şeyin nereden geldiğini görebiliriz.',actor:'arda'},
+  {s:'ANLATICI',t:'Kayıt birkaç dakika geriye alındı. Koridorda dolaşan kişinin okulun eski güvenlik görevlisi olduğu anlaşıldı. Ancak kaydın son kısmı bozuktu.',cam:'right'},
+  {s:'ECE',t:'Personel odasında eski okul planları vardı. Belki oradan bodruma giden başka bir yol bulabiliriz.',actor:'ece'}
  ],options:[
-  {label:"Dosyayı al ve gizli bölümü araştır",next:"secret"},
-  {label:"Sesin geldiği kapıya yaklaş",safe:false,failText:"Arda kapının önüne yaklaştı. Dışarıdaki zombi onu fark etti ve hızla içeri girdi."},
-  {label:"Rafların arkasına saklan",next:"hide"}
+  {label:'Personel odasına git',next:'staffRoom'},
+  {label:'Arşiv odasına git',next:'archive'},
+  {label:'Kamera odasından çıkıp koridorda bekle',safe:false,fail:'Arda kapıyı açıp koridorda bekledi. Kamera ekranında gördükleri zombi kapının hemen önündeydi.'}
  ]},
- hide:{title:"SON IŞIK • SAKLANMA",place:"OKUL BODRUMU",bg:"basement",ece:true,beats:[
-  {speaker:"ANLATICI",text:"Arda ve Ece büyük rafların arkasına saklandı. İkisi de ses çıkarmamaya çalışıyordu.",action:"hide",cam:"low"},
-  {speaker:"ECE",text:"Kapının önünde biri var. Bizi duymuş olabilir.",actor:"ece",cam:"close"},
-  {speaker:"ANLATICI",text:"Adımlar uzaklaştı ama koridor hâlâ güvenli değildi.",cam:"right"}
+ gardenCam:{title:'SON IŞIK • BAHÇE KAMERASI',place:'GÜVENLİK ODASI',bg:'security',ece:true,beats:[
+  {s:'ANLATICI',t:'Bahçe görüntüsü büyütüldü. Dış kapının yanında devrilmiş bir bisiklet ve açık kalmış bir çanta vardı. Bahçe tamamen boş görünüyordu.',cam:'close'},
+  {s:'ARDA',t:'Dışarı çıkmak güvenli olmayabilir. Önce içeride başka bir çıkış bulmalıyız.',actor:'arda'},
+  {s:'ECE',t:'Okul planında bodrumun yanında bir laboratuvar bölümü vardı. Normalde öğrencilere kapalıydı.',actor:'ece'},
+  {s:'ANLATICI',t:'Arda kayıt cihazının alt çekmecesinde kat planını buldu. Üzerinde kırmızı kalemle işaretlenmiş bir personel geçidi vardı.',cam:'right'}
  ],options:[
-  {label:"Sessizce arşive dön",next:"archive"},
-  {label:"Hemen ayağa kalkıp bağır",safe:false,failText:"Arda ayağa kalkıp seslendi. Bodrumdaki zombi sese doğru döndü ve saklandıkları yere yaklaştı."},
-  {label:"Gizli kapıyı bul",next:"secret"}
+  {label:'Personel odasına git',next:'staffRoom'},
+  {label:'Arşiv odasına git',next:'archive'},
+  {label:'Bahçe kapısından dışarı çık',safe:false,fail:'Arda bahçe kapısına koştu. Kamerada görünmeyen bir zombi duvarın arkasından çıktı ve yolunu kesti.'}
  ]},
- exit:{title:"SON IŞIK • ANA ÇIKIŞ",place:"OKUL GİRİŞİ",bg:"exit",beats:[
-  {speaker:"ANLATICI",text:"Arda ana girişe doğru ilerledi. Dışarıdaki sokak alışılmışın aksine bomboştu.",action:"walk",cam:"follow"},
-  {speaker:"ARDA",text:"Bu kadar sessiz olması hiç normal değil.",actor:"arda",cam:"close"},
-  {speaker:"ANLATICI",text:"Camın diğer tarafında birkaç zombi yavaşça ilerliyordu. Ana kapı kilitliydi.",cam:"tension",action:"zombie"}
+ mapRoom:{title:'SON IŞIK • ESKİ HARİTA',place:'KÜTÜPHANE',bg:'library',ece:true,beats:[
+  {s:'ANLATICI',t:'Ece büyük masanın üzerindeki okul planını açtı. Haritada kütüphanenin arkasında personel odasına giden bir kapı işaretliydi.',cam:'wide'},
+  {s:'ECE',t:'Bu kapıyı daha önce hiç fark etmemiştim. Belki personel odasına buradan ulaşabiliriz.',actor:'ece'},
+  {s:'ARDA',t:'İyi fikir. Koridora çıkmak yerine bu geçidi kullanalım. Ama önce çevreyi dinleyelim.',actor:'arda'},
+  {s:'ANLATICI',t:'Arda kapıyı yavaşça araladı. Arka tarafta dar bir koridor vardı. Uzakta bir lambanın ışığı yanıp sönüyordu.',cam:'right'}
  ],options:[
-  {label:"Arşive dön ve anahtar ara",next:"archive"},
-  {label:"Cam kapıyı açmaya çalış",safe:false,failText:"Arda cam kapıya yaklaştı. Dışarıdaki zombiler hareketi fark etti ve girişe doğru yöneldi."},
-  {label:"Güvenlik odasına dön",next:"security"}
+  {label:'Personel odasına geç',next:'staffRoom'},
+  {label:'Krokideki arka servis geçidini kullan',next:'tunnel'},
+  {label:'Karanlık koridorda koş',safe:false,fail:'Arda karanlık koridorda koştu. Yerdeki kutuya çarptı ve çıkardığı ses zombinin dikkatini çekti.'}
  ]},
- secret:{title:"SON IŞIK • GİZLİ ODA",place:"GİZLİ ARŞİV",bg:"archive",ece:true,beats:[
-  {speaker:"ANLATICI",text:"Duvarın arkasındaki küçük bir kapı açıldı. İçeride eski bilgisayarlar ve dosyalar vardı.",cam:"wide"},
-  {speaker:"ARDA",text:"Bu okulun altında böyle bir yer olduğunu bilmiyordum.",actor:"arda",cam:"close"},
-  {speaker:"ANLATICI",text:"Masadaki dosyada 'Karantina Projesi' yazıyordu. Olayların geçmişi burada saklanmıştı.",cam:"pickup"},
-  {speaker:"ECE",text:"Bunu öğrenmek için buraya gelmemiz gerekmiyordu. Hemen bir çıkış bulalım.",actor:"ece",cam:"right"}
+ staffRoom:{title:'SON IŞIK • PERSONEL ODASI',place:'PERSONEL ODASI',bg:'storage',ece:true,beats:[
+  {s:'ANLATICI',t:'Personel odasında eski dolaplar, bir masa ve duvara asılmış okul krokisi vardı. Ece kapıyı arkasından yavaşça kapattı.',cam:'wide'},
+  {s:'ECE',t:'Şu krokide laboratuvarın yeri işaretlenmiş. Ama kapısı bodrumun alt katında. Oraya ulaşmak için bir anahtar gerekebilir.',actor:'ece'},
+  {s:'ARDA',t:'Arşivde metal bir anahtar görmüştüm. Önce onu bulalım. Sonra laboratuvara giden yolu açabiliriz.',actor:'arda'},
+  {s:'ANLATICI',t:'Masadaki çekmecede küçük bir not bulundu. Notta “Arşiv anahtarı, eski dosyaların yanında” yazıyordu.',cam:'close'},
+  {s:'ECE',t:'O zaman arşive dönelim. Ama dikkatli olalım; az önceki sesler buraya kadar geldi.',actor:'ece'}
  ],options:[
-  {label:"📁 Dosyaları alıp arka çıkıştan kaç",next:"endingEscape"},
-  {label:"📢 Güvenlik odasının anonsuyla herkesi uyar",next:"endingRescue"},
-  {label:"Dosyayı bırakıp koridora çık",safe:false,failText:"Arda dosyayı bırakıp koridora çıktı. Kapının arkasında bekleyen zombi onu gördü."}
+  {label:'Arşiv odasına git',next:'archive'},
+  {label:'Bakım merdiveninden elektrik odasına git',next:'powerRoom'},
+  {label:'Personel odasının penceresinden çık',safe:false,fail:'Arda pencereye yöneldi. Pencerenin dışındaki gölge cama yaklaştı ve içeri girmeye çalıştı.'}
  ]},
- endingEscape:{title:"SON IŞIK • SON 1: KAÇIŞ",place:"OKULUN ARKA ÇIKIŞI",bg:"exit",ece:true,beats:[
-  {speaker:"ANLATICI",text:"Arda ve Ece dosyaları yanlarına aldı. Bodrum planındaki arka merdiveni kullanarak okulun arka bahçesine ulaştılar.",action:"walk",cam:"follow"},
-  {speaker:"ECE",text:"Başardık! En azından okuldan çıktık. Ama bu dosyaları birilerine göstermeliyiz.",actor:"ece",cam:"close"},
-  {speaker:"ARDA",text:"Haklısın. Şehrin neler yaşadığını öğrenmesi gerekiyor. Bu daha başlangıç.",actor:"arda",cam:"right"},
-  {speaker:"ANLATICI",text:"İkili güvenli bir yere ulaştı. Okulun sırrı artık ellerindeydi. SON IŞIK: KAÇIŞ SONU.",cam:"wide"}
- ],options:[{label:"Hikâyeyi yeniden başlat",next:"intro"}]},
- endingRescue:{title:"SON IŞIK • SON 2: UMUT",place:"GÜVENLİK ODASI",bg:"security",ece:true,beats:[
-  {speaker:"ANLATICI",text:"Arda ve Ece güvenlik odasına döndü. Arda okulun anons sistemini açtı.",action:"walk",cam:"follow"},
-  {speaker:"ARDA",text:"Okulda güvende olan herkes spor salonuna gelsin. Arka koridordan ilerleyin. Bir çıkış yolu bulduk!",actor:"arda",cam:"close"},
-  {speaker:"ECE",text:"Sesimizi duydular! İnsanlar buraya doğru geliyor. Onları güvenli yere götürebiliriz.",actor:"ece",cam:"right"},
-  {speaker:"ANLATICI",text:"Öğrenciler güvenli bir alanda toplandı. Arda ve Ece birlikte herkesi korumayı başardı. SON IŞIK: UMUT SONU.",cam:"wide"}
- ],options:[{label:"Hikâyeyi yeniden başlat",next:"intro"}]}
+ archive:{title:'SON IŞIK • ARŞİV ANAHTARI',place:'OKUL ARŞİVİ',bg:'archive',ece:true,beats:[
+  {s:'ANLATICI',t:'Arşiv odasında eski dosyalar ve bir masa vardı. Çekmecenin içinde metal bir anahtar parlıyordu.',cam:'wide'},
+  {s:'ARDA',t:'Aradığımız anahtar bu olmalı. Şu çekmeceyi yavaşça açıyorum.',actor:'arda',cam:'close'},
+  {s:'ANLATICI',t:'Arda masaya yaklaştı, dizlerini hafifçe kırdı ve elini çekmeceye uzattı. Çekmeceyi açıp anahtarı aldı.',cam:'pickup',a:'keyStart'},
+  {s:'ANLATICI',t:'Anahtar parmaklarının arasından avucuna geçti. Arda onu dikkatlice cebine koydu.',a:'keyFinish',cam:'pickup'},
+  {s:'ARDA',t:'Tamam. Artık laboratuvarın kapısını deneyebiliriz.',actor:'arda',a:'keyEnd',cam:'wide'},
+  {s:'ECE',t:'Bodruma inmeden önce elektrik odasına uğrayalım. Işıklar kesilirse yolu bulamayız.',actor:'ece'}
+ ],options:[
+  {label:'Önce elektrik odasına git',next:'powerRoom'},
+  {label:'Doğrudan bodruma in',next:'basement'},
+  {label:'Anahtarı kapının üzerinde denemeden zorla',safe:false,fail:'Arda kapıyı omzuyla zorladı. Metal kapı gürültüyle sarsıldı. Bodrumdaki zombi bu sesi duydu.'}
+ ]},
+ powerRoom:{title:'SON IŞIK • ELEKTRİK ODASI',place:'ELEKTRİK ODASI',bg:'storage',ece:true,beats:[
+  {s:'ANLATICI',t:'Elektrik odasında sigorta panosu ve yedek güç düğmesi bulunuyordu. Bazı lambalar yanıp sönüyordu.',cam:'wide'},
+  {s:'ARDA',t:'Şu yedek güç düğmesi olabilir. Ama üzerinde uyarı var. Önce göstergeleri inceleyelim.',actor:'arda',cam:'close'},
+  {s:'ECE',t:'Kırmızı ışık sönünceye kadar beklemeliyiz. Yoksa bütün okulun elektriği kesilebilir.',actor:'ece'},
+  {s:'ANLATICI',t:'Arda paneldeki göstergeleri kontrol etti ve yedek gücü devreye aldı. Koridor ışıkları sabitlendi.',a:'power',cam:'right'},
+  {s:'ARDA',t:'Oldu. En azından artık ışıklar kapanmayacak. Şimdi bodrum geçidine gidebiliriz.',actor:'arda'}
+ ],options:[
+  {label:'Bodrum merdivenlerine in',next:'basement'},
+  {label:'Servis tünelinden bodruma geç',next:'tunnel'},
+  {label:'Elektrik kablolarına dokun',safe:false,fail:'Arda uyarıları okumadan panele dokundu. Gürültü ve kıvılcım koridordaki zombinin dikkatini çekti.'}
+ ]},
+ basement:{title:'SON IŞIK • BODRUM',place:'OKUL BODRUMU',bg:'basement',ece:true,beats:[
+  {s:'ANLATICI',t:'Bodrum merdivenleri dar ve sessizdi. Arda önden, Ece birkaç adım geriden ilerledi. Duvarlarda eski yön tabelaları vardı.',cam:'wide'},
+  {s:'ECE',t:'Şu tabelada laboratuvar yazıyor. Demek doğru yerdeyiz. Ama kapının önünde bir hareket var.',actor:'ece',face:'scared',cam:'right'},
+  {s:'ANLATICI',t:'Kapının önünde eski güvenlik görevlisine benzeyen zombi duruyordu. Arda ve Ece duvarın arkasına çekildi.',a:'zombie',cam:'tension'},
+  {s:'ARDA',t:'Onun arkasındaki kapıda anahtar deliği var. Anahtarı kullanırsam içeri girebiliriz.',actor:'arda',face:'worried'},
+  {s:'ANLATICI',t:'Arda cebindeki anahtarı çıkardı. Zombi başka tarafa bakarken kapıya yaklaşıp kilidi açtı.',cam:'pickup'}
+ ],options:[
+  {label:'Laboratuvara sessizce gir',next:'lab'},
+  {label:'Arka servis tünelinden laboratuvara ilerle',next:'tunnel'},
+  {label:'Zombinin dikkatini çek',safe:false,fail:'Arda yanlışlıkla metal bir kutuya çarptı. Çıkan ses bodrumda yankılandı ve zombi hemen döndü.'}
+ ]},
+ tunnel:{title:'SON IŞIK • SERVİS TÜNELİ',place:'ARKA SERVİS TÜNELİ',bg:'tunnel',ece:true,beats:[
+  {s:'ANLATICI',t:'Dar servis tünelinde tavana yakın borular ve aralıklarla yanan küçük lambalar vardı. Arda önde, Ece arkasında yürüyordu.',cam:'wide'},
+  {s:'ECE',t:'Bu geçit okulun eski kazan dairesine çıkıyor olmalı. Haritada laboratuvarın arka kapısına bağlandığını görmüştüm.',actor:'ece',cam:'left'},
+  {s:'ARDA',t:'Şu duvardaki işaretlere bak. Aynı sembol laboratuvar dosyasında da vardı. Doğru yoldayız.',actor:'arda',cam:'close'},
+  {s:'ANLATICI',t:'Tünelin sonunda metal bir kapı göründü. Arda anahtarı çıkardı, kilidi çevirdi ve kapıyı yavaşça araladı.',a:'door',cam:'right'}
+ ],options:[
+  {label:'Laboratuvara gir',next:'lab'},
+  {label:'Tünelin sonundaki küçük odayı kontrol et',next:'lab'},
+  {label:'Tünelde yüksek sesle bağır',safe:false,fail:'Arda tünelde bağırdı. Ses dar duvarlarda yankılandı. Arkalarındaki zombi sesin geldiği yöne doğru yaklaştı.'}
+ ]},
+ lab:{title:'SON IŞIK • LABORATUVAR',place:'ESKİ LABORATUVAR',bg:'lab',ece:true,beats:[
+  {s:'ANLATICI',t:'Laboratuvarın içinde cam dolaplar, eski bilgisayarlar ve üstü örtülü deney masaları vardı. Ortada okulun logosunun bulunduğu bir klasör duruyordu.',cam:'wide'},
+  {s:'ARDA',t:'Burası okulun normal bir sınıfı değil. Bu klasörün üzerinde gizli proje yazıyor.',actor:'arda',cam:'close'},
+  {s:'ECE',t:'Dosyanın kapağında tarih var. Olaylar başlamadan çok önce hazırlanmış. Belki de bu yüzden kimse bize bir şey anlatmadı.',actor:'ece'},
+  {s:'ANLATICI',t:'Bilgisayarın ekranı açıldı. Bir kayıt dosyasında, araştırma bölümünün acil durumda kapatıldığı yazıyordu.',cam:'right'},
+  {s:'ARDA',t:'Bu dosyayı almalıyız. İnsanların ne olduğunu öğrenmesi gerekiyor.',actor:'arda'}
+ ],options:[
+  {label:'Bilgisayardaki kayıtları incele',next:'records'},
+  {label:'Laboratuvarın arka kapısını kontrol et',next:'courtyard'},
+  {label:'Cam dolabı kırıp içeri bak',safe:false,fail:'Arda cam dolaba vurdu. Çıkan yüksek ses bodrum koridorunda yankılandı. Zombi laboratuvara yöneldi.'}
+ ]},
+ records:{title:'SON IŞIK • KAYITLAR',place:'LABORATUVAR BİLGİSAYARI',bg:'lab',ece:true,beats:[
+  {s:'ANLATICI',t:'Kayıtlar açıldı. Belgelerde okulun altında yürütülen eski bir proje ve acil durum planı bulunuyordu. Araştırma uzun zaman önce durdurulmuştu.',cam:'close'},
+  {s:'ECE',t:'Burada güvenli çıkışın krokisi de var. Arka avludan dışarı çıkabiliyoruz. Ama içeride kalanları uyarmamız gerekiyor.',actor:'ece'},
+  {s:'ARDA',t:'İki seçenek var. Önce kendi güvenliğimizi sağlayabiliriz ya da okulda kalan herkese haber verebiliriz.',actor:'arda'},
+  {s:'ANLATICI',t:'Bilgisayarın yanında anons sistemine bağlı küçük bir bağlantı paneli vardı. Krokide arka bahçenin kapısı da işaretlenmişti.',cam:'right'}
+ ],options:[
+  {label:'Arka avluya çıkış yolunu kontrol et',next:'courtyard'},
+  {label:'Anons panelinin bağlantısını incele',next:'finalChoice'},
+  {label:'Koridora tek başına geri dön',safe:false,fail:'Arda koridora tek başına çıktı. Kapının yanındaki zombi aniden hareket etti ve dönüş yolunu kapattı.'}
+ ]},
+ courtyard:{title:'SON IŞIK • ARKA AVLU',place:'OKULUN ARKA AVLU KORİDORU',bg:'exit',ece:true,beats:[
+  {s:'ANLATICI',t:'Arda ve Ece arka avluya açılan koridora ulaştı. Dış kapının kilidi içeriden açılabiliyordu. Sokakta uzakta birkaç siluet görünüyordu.',cam:'wide'},
+  {s:'ECE',t:'Dışarı çıkarsak belki güvende oluruz. Ama içeride başkaları da kalmış olabilir.',actor:'ece',face:'worried'},
+  {s:'ARDA',t:'Laboratuvarda bulduğumuz bilgileri hatırla. Anons sistemini kullanabilirsek içeridekileri güvenli yere yönlendirebiliriz.',actor:'arda'},
+  {s:'ANLATICI',t:'Duvarın yanında okulun acil durum krokisi asılıydı. İki farklı plan gösteriyordu: arka çıkıştan kaçış veya içeridekileri toplama.',cam:'close'},
+  {s:'ECE',t:'Kararı sen ver Arda. Hangisini seçersek seçelim birlikte yapacağız.',actor:'ece'}
+ ],options:[
+  {label:'Arka çıkıştan kaç ve dosyayı dışarı çıkar',next:'endingEscape'},
+  {label:'Anons sistemiyle okulda kalanları uyar',next:'endingRescue'},
+  {label:'Zombileri dış kapıdan içeri çekmeye çalış',safe:false,fail:'Arda kapının önünde ses çıkardı. Dışarıdaki zombiler kapıya yöneldi ve çıkış yolu kapandı.'}
+ ]},
+ finalChoice:{title:'SON IŞIK • SON KARAR',place:'ANONS KONTROL NOKTASI',bg:'security',ece:true,beats:[
+  {s:'ANLATICI',t:'Kontrol panelinin bağlantısı hazırdı. Arda okul anonsunu açabilir veya dosyaları alıp arka çıkıştan kaçabilirdi.',cam:'wide'},
+  {s:'ARDA',t:'Bütün bunları öğrenmek için buraya geldik. Artık ne yapacağımıza karar vermeliyiz.',actor:'arda'},
+  {s:'ECE',t:'Ben yanındayım. İster kaçalım ister başkalarına yardım edelim, birlikte hareket edeceğiz.',actor:'ece'},
+  {s:'ANLATICI',t:'Koridorun uzak tarafından yeniden ayak sesleri duyuldu. Karar vermek için fazla zaman kalmamıştı.',cam:'tension'}
+ ],options:[
+  {label:'📢 Anonsu aç ve öğrencileri kurtar',next:'endingRescue'},
+  {label:'🏃 Dosyalarla arka çıkıştan kaç',next:'endingEscape'},
+  {label:'Bekle ve koridora bak',safe:false,fail:'Arda karar vermek için bekledi. Koridordaki zombi kontrol noktasına ulaştı.'}
+ ]},
+ endingEscape:{title:'SON IŞIK • SON 1: KAÇIŞ',place:'OKULUN ARKA ÇIKIŞI',bg:'exit',ece:true,beats:[
+  {s:'ANLATICI',t:'Arda ve Ece dosyaları yanlarına aldı. Bodrum planındaki arka merdiveni kullanarak okulun arka bahçesine ulaştılar.',cam:'wide',a:'walk'},
+  {s:'ECE',t:'Başardık! En azından okuldan çıktık. Bu dosyaları yetkililere ulaştırmalıyız.',actor:'ece',face:'happy'},
+  {s:'ARDA',t:'Haklısın. Şehrin neler yaşadığını öğrenmesi gerekiyor. Bu daha başlangıç.',actor:'arda'},
+  {s:'ANLATICI',t:'İkili güvenli bir yere ulaştı. Okulun sırrı artık ellerindeydi. Fakat uzakta başka bir siren sesi duyuldu. SON IŞIK: KAÇIŞ SONU.',cam:'close'}
+ ],options:[{label:'Hikâyeyi yeniden başlat',next:'intro',restart:true}]},
+ endingRescue:{title:'SON IŞIK • SON 2: UMUT',place:'GÜVENLİK ODASI',bg:'security',ece:true,beats:[
+  {s:'ANLATICI',t:'Arda ve Ece güvenlik odasına döndü. Arda okulun anons sistemini açtı. İlk başta yalnızca cızırtı duyuldu.',cam:'wide'},
+  {s:'ARDA',t:'Okulda güvende olan herkes spor salonuna gelsin. Arka koridordan ilerleyin. Bir çıkış yolu bulduk!',actor:'arda'},
+  {s:'ECE',t:'Sesimizi duydular! İnsanlar buraya doğru geliyor. Onları güvenli yere götürebiliriz.',actor:'ece',face:'happy'},
+  {s:'ANLATICI',t:'Öğrenciler güvenli bir alanda toplandı. Arda ve Ece birlikte herkesi korumayı başardı. Okulun sırrı da artık saklı kalmayacaktı. SON IŞIK: UMUT SONU.',cam:'close'}
+ ],options:[{label:'Hikâyeyi yeniden başlat',next:'intro',restart:true}]}
 };
 
-/* Yanlış seçim ölüm sahnesi: aynı seçenekler yeniden gösterilir. */
-async function handleWrongChoice(option){
- if(resolvingChoice)return;resolvingChoice=true;
- const token=++sceneToken;
- if(window.speechSynthesis)speechSynthesis.cancel();
- const fail=option.failText||"Zombi seni fark etti ve hızla yaklaştı.";
- stage.classList.add("show-zombie");motion("zombie","approach");camera("tension");sound("zombie");
- setText("ANLATICI",fail,null);
- await voiceLine(fail,"ANLATICI",token);
- if(token!==sceneToken||!running)return;
- await wait(600);
- sound("death");lives=Math.max(0,lives-1);updateLives();
- $("deathTitle").textContent="ARDA YAKALANDI";
- $("deathText").textContent=lives>0?"Bir hak kaybettin. Aynı sahnenin seçeneklerini tekrar deneyebilirsin. Kalan hak: "+lives:"Beş hakkın da bitti. Hikâye baştan başlıyor.";
- $("deathOverlay").classList.add("show");
- if(lives===0){
-  await wait(2500);if(token!==sceneToken||!running)return;
-  inventory=[];inventoryUpdate();lives=5;updateLives();play("intro");return;
- }
- await wait(1900);if(token!==sceneToken||!running)return;
- $("deathOverlay").classList.remove("show");stage.classList.remove("show-zombie");
- camera("wide");motion("arda","idle");motion("zombie","idle");
- const s=scenes[currentScene];
- const retry="Tekrar dene. Aynı sahnedesin; seçenekler değişmedi.";
- setText("ANLATICI",retry,null);await voiceLine(retry,"ANLATICI",token);
- if(token!==sceneToken||!running)return;
- resolvingChoice=false;showChoices(s.options);
-}
-
-function showChoices(options){
- choicesBox.innerHTML="";
- options.forEach(option=>{
-  const b=document.createElement("button");b.className="choice";b.textContent=option.label;
-  b.addEventListener("click",()=>{
-   if(!choicesBox.classList.contains("show")||resolvingChoice)return;
-   choicesBox.classList.remove("show");sound("click");
-   if(option.safe===false)handleWrongChoice(option);else play(option.next);
-  });
-  choicesBox.appendChild(b);
- });
- choicesBox.classList.add("show");
-}
-
-/* Zamanlamalı sahne oynatımı: Konuşma tamamlanmadan diğer cümle başlamaz. */
 async function play(key){
- const token=++sceneToken;
- if(window.speechSynthesis)speechSynthesis.cancel();
- const s=scenes[key];if(!s)return;
- currentScene=key;resolvingChoice=false;
- choicesBox.classList.remove("show");choicesBox.innerHTML="";
- phonePOV.classList.remove("show");$("deathOverlay").classList.remove("show");
- $("pickupPop").classList.remove("show");$("progress").style.width="0%";
- $("chapter").textContent=s.title;$("location").textContent=s.place;
- stage.dataset.scene=s.bg;stage.classList.toggle("show-ece",!!s.ece);stage.classList.remove("show-zombie");
- camera("wide");$("arda").dataset.emotion="normal";$("ece").dataset.emotion="normal";
- ["arda","ece","zombie"].forEach(id=>motion(id,"idle"));
- $("keyItem").classList.remove("taken");
- $("keyItem").style.display=(key==="archive"&&inventory.includes("Eski anahtar"))?"none":"";
- let beats=s.beats;
- if(key==="archive"&&inventory.includes("Eski anahtar")){
-  beats=s.beats.filter(beat=>!(["keyStart","keyFinish","keyEnd"].includes(beat.action)));
-  beats=beats.map(beat=>beat.text&&beat.text.includes("Masanın üzerinde metal bir anahtar")?{...beat,text:"Arda daha önce bulduğu anahtarı çantasından çıkardı. Arşivdeki dosyaları yeniden kontrol etti."}:beat);
+ const token=++sceneToken;stopChoiceTimer();if(window.speechSynthesis)speechSynthesis.cancel();
+ const s=scenes[key];if(!s)return;currentScene=key;resolvingChoice=false;
+ choicesBox.classList.remove('show');choicesBox.innerHTML='';$('choiceHeader').classList.remove('show');$('timerHud').style.display='none';
+ phonePOV.classList.remove('show');$('deathOverlay').classList.remove('show');$('pickupPop').classList.remove('show');$('progress').style.width='0%';
+ $('chapter').textContent=s.title;$('location').textContent=s.place;stage.dataset.scene=s.bg;stage.classList.toggle('show-ece',!!s.ece);stage.classList.remove('show-zombie');
+ $('closet').classList.remove('open');$('ece').classList.remove('emerging');camera('wide');face('arda','normal');face('ece','normal');
+ ['arda','ece','zombie'].forEach(id=>motion(id,'idle'));
+ $('keyItem').classList.remove('taken');$('keyItem').style.display=(key==='archive'&&inventory.includes('Arşiv anahtarı'))?'none':'';
+ if(key==='security'||key==='cameraZoom'||key==='gardenCam')stage.dataset.scene='security';
+ if(key==='archive'&&inventory.includes('Arşiv anahtarı')){
+  // Anahtar daha önce alındıysa tekrar alma hareketi oynatılmaz.
+  $('keyItem').style.display='none';
  }
- for(let i=0;i<beats.length;i++){
+ for(let i=0;i<s.beats.length;i++){
   if(token!==sceneToken||!running)return;
-  const beat=beats[i];
-  if(beat.cam)camera(beat.cam);
-  if(beat.action){
-   if(beat.action==="phoneOpen"){
-    action("phoneOpen");
-   }else action(beat.action);
-  }
-  if(beat.emotion&&beat.actor)$(beat.actor).dataset.emotion=beat.emotion;
-  if(beat.text){
-   setText(beat.speaker,beat.text,beat.actor);
-   await voiceLine(beat.text,beat.speaker,token);
-   clearTalking();
-  }
-  if(token!==sceneToken||!running)return;
-  $("progress").style.width=Math.round((i+1)/s.beats.length*100)+"%";
-  await wait(beat.pause===undefined?400:beat.pause);
+  const b=s.beats[i];if(b.cam)camera(b.cam);if(b.a)action(b.a);if(b.face&&b.actor)face(b.actor,b.face);
+  setLine(b.s,b.t,b.actor);
+  await voiceLine(b.t,b.s,token);
+  clearTalking();if(token!==sceneToken||!running)return;
+  if(b.pause)await wait(b.pause);else await wait(450);
+  $('progress').style.width=Math.round((i+1)/s.beats.length*100)+'%';
  }
  if(token!==sceneToken||!running)return;
- camera("wide");
- const prompt="Şimdi ne yapmak istersin?";
- setText("ANLATICI",prompt,null);await voiceLine(prompt,"ANLATICI",token);
- if(token!==sceneToken||!running)return;
- showChoices(s.options);
+ camera('wide');setLine('ANLATICI','Şimdi ne yapmak istersin?',null);await voiceLine('Şimdi ne yapmak istersin?','ANLATICI',token);
+ if(token!==sceneToken||!running)return;showChoices(s.options);
 }
-
-function updateLives(){
- $("lives").textContent="♥ ".repeat(lives)+"♡ ".repeat(5-lives);
+function showChoices(options){
+ choicesBox.innerHTML='';options.forEach(option=>{const b=document.createElement('button');b.className='choice';b.textContent=option.label;b.addEventListener('click',()=>{
+  if(resolvingChoice||!choicesBox.classList.contains('show'))return;stopChoiceTimer();choicesBox.classList.remove('show');sound('click');
+  if(option.safe===false)handleDeath(option.fail||'Yanlış seçim yaptın. Zombi sana yaklaştı.');else if(option.restart){lives=7;inventory=[];inventoryUI();livesUI();play(option.next)}else play(option.next);
+ });choicesBox.appendChild(b)});
+ choicesBox.classList.add('show');startChoiceTimer();
 }
-function startGame(){
- running=true;lives=5;inventory=[];inventoryUpdate();updateLives();
- game.style.display="flex";document.body.style.overflow="hidden";
- audioReady().then(()=>{startAmbient();updateAudioBuses()}).catch(()=>{});
- if(game.requestFullscreen)game.requestFullscreen().catch(()=>{});
- play("intro");
+function startChoiceTimer(){
+ stopChoiceTimer();choiceRemaining=15;$('timerHud').textContent='15';$('choiceTimer').textContent='15';$('timerHud').classList.remove('warning');$('choiceTimer').classList.remove('warning');$('timerHud').style.display='inline-block';$('choiceHeader').classList.add('show');
+ choiceInterval=setInterval(()=>{if($('settingsModal').classList.contains('show'))return;choiceRemaining--;const warning=choiceRemaining<=5;$('timerHud').textContent=String(choiceRemaining);$('choiceTimer').textContent=String(choiceRemaining);$('timerHud').classList.toggle('warning',warning);$('choiceTimer').classList.toggle('warning',warning);$('progress').style.width=((15-choiceRemaining)/15*100)+'%';if(choiceRemaining<=0){stopChoiceTimer();handleDeath('Karar vermek için süren doldu. Koridordaki zombi sana doğru yaklaştı.')}},1000);
 }
-function exitGame(){
- sceneToken++;running=false;
- if(window.speechSynthesis)speechSynthesis.cancel();
- game.style.display="none";phonePOV.classList.remove("show");
- $("settingsModal").classList.remove("show");closeMenu();
- document.body.style.overflow="";updateAudioBuses();
- if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+function stopChoiceTimer(){if(choiceInterval){clearInterval(choiceInterval);choiceInterval=null}$('timerHud').style.display='none';$('choiceHeader').classList.remove('show')}
+async function handleDeath(reason){
+ if(resolvingChoice||!running)return;resolvingChoice=true;stopChoiceTimer();const token=++sceneToken;if(window.speechSynthesis)speechSynthesis.cancel();
+ choicesBox.classList.remove('show');stage.classList.add('show-zombie');motion('zombie','approach');camera('tension');sound('death');setLine('ANLATICI',reason,null);
+ await voiceLine(reason,'ANLATICI',token);if(token!==sceneToken||!running)return;
+ await wait(700);if(token!==sceneToken||!running)return;
+ lives=Math.max(0,lives-1);livesUI();$('deathTitle').textContent=lives?'YAKALANDIN':'7 HAKKIN BİTTİ';$('deathText').textContent=lives?'Bir hakkını kaybettin. Aynı sahnede seçenekleri yeniden deneyebilirsin. Kalan hak: '+lives:'Yedi hakkın da bitti. Hikâye en baştan başlıyor.';$('deathOverlay').classList.add('show');
+ await wait(1900);if(token!==sceneToken||!running)return;$('deathOverlay').classList.remove('show');
+ if(lives===0){inventory=[];inventoryUI();lives=7;livesUI();resolvingChoice=false;play('intro');return}
+ stage.classList.remove('show-zombie');motion('zombie','idle');motion('arda','idle');camera('wide');const retry='Aynı sahneye geri döndün. Bu kez başka bir seçim yap.';setLine('ANLATICI',retry,null);await voiceLine(retry,'ANLATICI',token);if(token!==sceneToken||!running)return;resolvingChoice=false;showChoices(scenes[currentScene].options);
 }
-document.addEventListener("fullscreenchange",()=>{if(running&&!document.fullscreenElement)game.style.display="flex"});
 </script>
 </body>
 </html>
