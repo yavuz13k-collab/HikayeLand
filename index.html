@@ -3,124 +3,272 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HikâyeLand | Hikâyeni Yaşa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HikâyeLand - Gizemli Okul</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0b16;color:white;font-family:Arial,sans-serif}
-header{height:75px;background:#141426;border-bottom:1px solid #292747;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
-.logo{font-size:25px;font-weight:bold;color:#a58aff}
-nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
-.hero{padding:75px 8%;background:radial-gradient(ellipse at 80% 20%,#47327d,#17152d 45%,#0b0b16 80%)}
-.hero h1{font-size:48px;max-width:600px;margin:0 0 15px}
-.hero h1 span{color:#a58aff}
-.hero p{color:#c3bfd6;line-height:1.7;max-width:480px}
-button{border:0;background:#805bff;color:white;padding:14px 24px;border-radius:9px;font-weight:bold;cursor:pointer}
-button:hover{background:#a087ff;transform:translateY(-2px)}
-.container{max-width:1150px;margin:auto;padding:35px 25px}
-.heading{font-size:25px;margin-bottom:22px}
-.heading span{color:#a58aff}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-.card{background:#19192b;border:1px solid #302c4c;border-radius:15px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#896aff}
-.cover{height:170px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(135deg,#493a83,#17182e)}
-.cover.two{background:linear-gradient(135deg,#245c65,#182039)}
-.cover.three{background:linear-gradient(135deg,#7b493e,#281c35)}
-.info{padding:19px}
-.info p{color:#aaa;line-height:1.5;font-size:14px;min-height:40px}
-.tag{color:#ad98ff;font-size:12px}
-.info button{width:100%;margin-top:8px}
-#game{display:none;background:#17172b;border:1px solid #51427d;border-radius:15px;padding:28px;margin-top:30px}
-#game h2{color:#b5a1ff}
-#dialogue{line-height:1.8;color:#e4e0f1}
-.choice{display:block;width:100%;margin-top:12px;text-align:left;background:#292342}
-#end{color:#b5a1ff}
-footer{text-align:center;padding:35px;color:#777;border-top:1px solid #292747}
-@media(max-width:600px){header{padding:15px;height:auto}nav a{margin-left:8px;font-size:12px}.hero{padding:55px 7%}.hero h1{font-size:35px}}
+header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#151526;border-bottom:1px solid #302b4d}
+.logo{font-size:25px;font-weight:bold;color:#b5a0ff}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{padding:65px 8%;background:radial-gradient(ellipse at 80% 20%,#493478,#17152d 50%,#0b0b16)}
+.hero h1{font-size:45px;max-width:600px;margin:0}
+.hero h1 span{color:#b49aff}
+.hero p{color:#c9c3dc;line-height:1.7;max-width:500px}
+button{border:0;background:#7958ef;color:white;border-radius:9px;padding:13px 20px;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{background:#a18aff;transform:translateY(-2px)}
+.container{max-width:1150px;margin:auto;padding:35px 22px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}
+.card{background:#19192c;border:1px solid #302b4d;border-radius:14px;overflow:hidden}
+.cover{height:155px;display:grid;place-items:center;font-size:65px;background:linear-gradient(130deg,#59458e,#20203b)}
+.info{padding:18px}
+.info p{color:#aaa;line-height:1.5;font-size:14px}
+.info button{width:100%}
+#gameScreen{display:none;margin:25px auto;max-width:1100px;padding:0 15px}
+.gamebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.gamebar span{color:#b8a3ff;font-weight:bold}
+.gamebar button{padding:9px 15px}
+.scene{
+height:420px;max-height:60vw;min-height:320px;
+position:relative;overflow:hidden;border-radius:16px;
+border:1px solid #64578c;
+background:linear-gradient(#8dbbd0 0%,#b4cbd1 55%,#b5a28c 56%,#786958 100%);
+isolation:isolate;
+}
+.scene:after{content:"";position:absolute;z-index:-1;bottom:0;left:0;width:100%;height:23%;background:repeating-linear-gradient(90deg,#806f61 0 2px,#a18b76 2px 85px)}
+.scene .window{position:absolute;top:10%;width:17%;height:30%;background:linear-gradient(135deg,#d9f4f8,#75aebc);border:8px solid #f4eee0;box-shadow:0 7px 15px #344b5b55}
+.w1{left:8%}.w2{left:31%}
+.scene .window:after{content:"";position:absolute;left:48%;height:100%;width:5px;background:#f4eee0}
+.scene .door{position:absolute;right:8%;bottom:21%;height:65%;width:15%;background:#775943;border:7px solid #d9c6a2;border-radius:5px 5px 0 0}
+.scene .door:after{content:"";position:absolute;right:12%;top:50%;width:9px;height:9px;border-radius:50%;background:#f5d77a}
+.scene .locker{position:absolute;bottom:21%;left:5%;width:12%;height:40%;background:#567b86;border:4px solid #e0d5c1;box-shadow:inset 0 0 0 2px #355361}
+.scene .locker:after{content:"";position:absolute;top:10%;left:48%;height:80%;width:2px;background:#c3d2d1}
+.scene .board{position:absolute;top:13%;right:28%;width:20%;height:20%;background:#376b62;border:7px solid #ae9a74;box-shadow:0 5px 10px #3334}
+.scene.basement{background:linear-gradient(#292a40 0%,#515066 55%,#71604e 56%,#403b43 100%)}
+.scene.basement .window{display:none}
+.scene.basement .door{background:#292536}
+.scene.basement .locker{background:#51404b}
+.scene.basement .board{background:#564653}
+.scene.library{background:linear-gradient(#d7ba91 0%,#b58f70 56%,#80664f 57%,#51443d 100%)}
+.scene.library .window{background:#e8d9ac}
+.scene.library .locker{background:#704c38}
+.scene.library .board{background:#8e6347}
+.scene.computer{background:linear-gradient(#34384d 0%,#5c5c72 56%,#57494e 57%,#352d38 100%)}
+.scene.computer .window{background:#292b49}
+.scene.computer .board{background:#343247}
+.scene.secret{background:linear-gradient(#292448,#5e477c 55%,#40364e 56%,#241f34 100%)}
+.scene.secret .window{background:#9d80d0}
+.scene.secret .board{background:#4b3768}
+.scene .light{position:absolute;top:0;left:45%;width:22%;height:85%;background:linear-gradient(180deg,#fff5ca55,transparent);pointer-events:none}
+.scene-label{position:absolute;top:15px;left:18px;z-index:5;background:#131322a9;padding:9px 13px;border-radius:8px;font-size:12px;color:#fff}
+.character-wrap{position:absolute;bottom:9%;left:52%;width:220px;height:88%;z-index:2;animation:idle 2.7s ease-in-out infinite;transform-origin:bottom center}
+.character-wrap.friend{left:17%;display:none;animation-delay:.4s}
+.scene.has-friend .friend{display:block}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.character-wrap svg{height:100%;width:100%;overflow:visible}
+.character-wrap .shirt{fill:#597bd4}
+.character-wrap .pants{fill:#35405d}
+.character-wrap .skin{fill:#efbd95}
+.character-wrap .hair{fill:#493126}
+.character-wrap .outline{stroke:#282434;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.friend .shirt{fill:#46a78c}
+.friend .hair{fill:#603e32}
+.friend .pants{fill:#39475b}
+.dialogue{margin-top:14px;background:#19192d;border:1px solid #40365f;border-radius:14px;padding:20px}
+.speaker{color:#b49aff;font-weight:bold;font-size:14px;margin-bottom:10px}
+#dialogueText{line-height:1.75;color:#eee;min-height:48px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:15px}
+.choice{text-align:left;background:#292440;border:1px solid #51436d;min-height:48px}
+.choice:hover{background:#44336f}
+#chapter{font-size:12px;color:#b6a4ff}
+footer{text-align:center;padding:30px;color:#777}
+@media(max-width:600px){
+header{padding:12px;height:auto}
+nav a{margin-left:9px;font-size:12px}
+.hero{padding:45px 7%}
+.hero h1{font-size:34px}
+.scene{height:360px;max-height:none}
+.character-wrap{width:165px;height:75%;left:53%}
+.character-wrap.friend{left:5%}
+.dialogue{padding:15px}
+}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">✦ HikâyeLand</div>
-<nav>
-<a href="#">Ana Sayfa</a>
-<a href="#games">Oyunlar</a>
-</nav>
+<nav><a href="#">Ana Sayfa</a><a href="#games">Oyunlar</a></nav>
 </header>
 
 <section class="hero">
 <h1>Kendi <span>hikâyeni</span> yaşamaya hazır mısın?</h1>
-<p>Kararlarını ver, maceralara atıl ve hikâyenin sonunu kendin belirle. Her seçim yeni bir yol demek!</p>
+<p>Seçimlerini yap, maceraya atıl ve hikâyenin sonunu kendin belirle!</p>
 <a href="#games"><button>OYUNLARI KEŞFET →</button></a>
 </section>
 
 <main class="container" id="games">
-<h2 class="heading">✦ Öne Çıkan <span>Oyunlar</span></h2>
-
+<h2>✦ Hikâyeli Oyunlar</h2>
 <div class="games">
 <div class="card">
 <div class="cover">🏫</div>
 <div class="info">
-<span class="tag">HİKÂYE • GİZEM</span>
 <h3>Gizemli Okul</h3>
-<p>Okulda aldığın gizemli mesajın sırrını çöz.</p>
+<p>Okuldaki sırrı çözmek için maceraya başla.</p>
 <button onclick="startGame()">OYNA →</button>
 </div>
 </div>
-
 <div class="card">
-<div class="cover two">🌲</div>
+<div class="cover">🌲</div>
 <div class="info">
-<span class="tag">MACERA • KEŞİF</span>
 <h3>Kayıp Orman</h3>
-<p>Gizemli bir ormanda kaybolan yolu bul.</p>
-<button onclick="comingSoon()">YAKINDA</button>
-</div>
-</div>
-
-<div class="card">
-<div class="cover three">🏙️</div>
-<div class="info">
-<span class="tag">GİZEM • MACERA</span>
-<h3>Son Gece</h3>
-<p>Şehirde yaşanan tuhaf olayların arkasındaki sırrı araştır.</p>
-<button onclick="comingSoon()">YAKINDA</button>
+<p>Gizemli ormanda yepyeni bir macera.</p>
+<button onclick="alert('Yakında!')">YAKINDA</button>
 </div>
 </div>
 </div>
-
-<section id="game">
-<h2 id="chapter">BÖLÜM 1</h2>
-<p id="dialogue"></p>
-<div id="choices"></div>
-<p id="end"></p>
-</section>
 </main>
 
-<footer>© 2026 HikâyeLand • Hayal et, seç, yaşa.</footer>
+<section id="gameScreen">
+<div class="gamebar">
+<span id="chapter">GİZEMLİ OKUL</span>
+<button onclick="closeGame()">✕ Çıkış</button>
+</div>
+
+<div class="scene corridor" id="scene">
+<div class="light"></div>
+<div class="window w1"></div>
+<div class="window w2"></div>
+<div class="locker"></div>
+<div class="door"></div>
+<div class="board"></div>
+<div class="scene-label" id="location">OKUL KORİDORU</div>
+
+<div class="character-wrap" id="hero">
+<svg viewBox="0 0 240 420" role="img" aria-label="2D çizgi film karakteri">
+<ellipse cx="120" cy="402" rx="54" ry="10" fill="#17152355"/>
+<!-- legs -->
+<path class="outline" fill="none" d="M103 260 L97 344 L82 380 M143 260 L151 344 L166 380"/>
+<path class="pants outline" stroke-width="3" d="M101 247 L145 247 L151 345 L128 349 L120 293 L110 349 L95 345Z"/>
+<!-- shoes -->
+<path d="M80 378 Q94 369 107 382 L109 393 L73 393 Q70 386 80 378Z" fill="#e8e5e1" stroke="#282434" stroke-width="4"/>
+<path d="M159 378 Q174 369 183 383 L187 393 L151 393 Q150 385 159 378Z" fill="#e8e5e1" stroke="#282434" stroke-width="4"/>
+<!-- neck -->
+<rect class="skin outline" x="108" y="135" width="25" height="35" rx="9"/>
+<!-- arms -->
+<path d="M91 164 Q74 195 80 244 L85 260" fill="none" stroke="#282434" stroke-width="22" stroke-linecap="round"/>
+<path class="skin" d="M91 164 Q74 195 80 244 L85 260" fill="none" stroke-width="15" stroke-linecap="round"/>
+<path d="M151 164 Q170 195 164 244 L159 260" fill="none" stroke="#282434" stroke-width="22" stroke-linecap="round"/>
+<path class="skin" d="M151 164 Q170 195 164 244 L159 260" fill="none" stroke-width="15" stroke-linecap="round"/>
+<!-- shirt -->
+<path class="shirt outline" stroke-width="4" d="M106 157 L91 165 L75 183 L91 201 L99 193 L98 262 L148 262 L148 193 L157 201 L175 183 L157 165 L136 157 Q121 173 106 157Z"/>
+<!-- shirt detail -->
+<path d="M119 177 L120 251" stroke="#ffffff55" stroke-width="3"/>
+<!-- head -->
+<circle class="skin outline" cx="120" cy="94" r="48"/>
+<!-- ears -->
+<circle class="skin outline" cx="72" cy="100" r="9"/>
+<circle class="skin outline" cx="168" cy="100" r="9"/>
+<!-- hair -->
+<path class="hair outline" d="M73 87 Q70 42 111 39 Q147 26 165 66 L166 91 Q150 78 145 62 Q125 81 92 72 Q88 85 73 87Z"/>
+<!-- eyebrows -->
+<path d="M94 92 Q104 86 111 92 M132 92 Q141 86 149 92" fill="none" class="outline"/>
+<!-- eyes -->
+<ellipse cx="103" cy="105" rx="4" ry="6" fill="#282434"/>
+<ellipse cx="140" cy="105" rx="4" ry="6" fill="#282434"/>
+<!-- nose and mouth -->
+<path d="M121 108 L118 119 L124 120" fill="none" stroke="#c88e70" stroke-width="2" stroke-linecap="round"/>
+<path d="M110 133 Q121 141 133 132" fill="none" stroke="#9b554c" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+
+<div class="character-wrap friend">
+<svg viewBox="0 0 240 420" aria-label="Arkadaş karakter">
+<ellipse cx="120" cy="402" rx="54" ry="10" fill="#17152355"/>
+<path d="M103 260 L97 344 L82 380 M143 260 L151 344 L166 380" fill="none" stroke="#282434" stroke-width="22" stroke-linecap="round"/>
+<path class="pants outline" d="M101 247 L145 247 L151 345 L128 349 L120 293 L110 349 L95 345Z"/>
+<path d="M80 378 Q94 369 107 382 L109 393 L73 393 Q70 386 80 378Z M159 378 Q174 369 183 383 L187 393 L151 393 Q150 385 159 378Z" fill="#e8e5e1" stroke="#282434" stroke-width="4"/>
+<rect class="skin outline" x="108" y="135" width="25" height="35" rx="9"/>
+<path d="M91 164 Q74 195 80 244 L85 260 M151 164 Q170 195 164 244 L159 260" fill="none" stroke="#282434" stroke-width="22" stroke-linecap="round"/>
+<path class="skin" d="M91 164 Q74 195 80 244 L85 260 M151 164 Q170 195 164 244 L159 260" fill="none" stroke-width="15" stroke-linecap="round"/>
+<path class="shirt outline" d="M106 157 L91 165 L75 183 L91 201 L99 193 L98 262 L148 262 L148 193 L157 201 L175 183 L157 165 L136 157 Q121 173 106 157Z"/>
+<circle class="skin outline" cx="120" cy="94" r="48"/>
+<circle class="skin outline" cx="72" cy="100" r="9"/>
+<circle class="skin outline" cx="168" cy="100" r="9"/>
+<path class="hair outline" d="M72 91 Q73 38 118 39 Q160 34 166 87 L157 75 Q130 88 96 71 Q87 87 72 91Z"/>
+<path d="M94 92 Q104 86 111 92 M132 92 Q141 86 149 92" fill="none" class="outline"/>
+<ellipse cx="103" cy="105" rx="4" ry="6" fill="#282434"/>
+<ellipse cx="140" cy="105" rx="4" ry="6" fill="#282434"/>
+<path d="M110 133 Q121 141 133 132" fill="none" stroke="#9b554c" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+</div>
+
+<div class="dialogue">
+<div class="speaker" id="speaker">ANLATICI</div>
+<p id="dialogueText"></p>
+<div class="choices" id="choices"></div>
+</div>
+</section>
+
+<footer>© 2026 HikâyeLand • Hikâyeni sen seç.</footer>
 
 <script>
 const scenes=[
-{text:"Pazartesi sabahı okuluna geldin. Sınıfa girdiğinde sıranın üzerinde sana bırakılmış bir zarf gördün. İçinde şu yazıyor: 'Gerçeği öğrenmek istiyorsan bodruma gel.' Ne yapacaksın?",choices:[["Bodruma git.",1],["Önce arkadaşına göster.",2]]},
-{text:"Bodrumun kapısı aralık. İçeriden hafif bir ışık geliyor. İçeri girdiğinde yerde eski bir defter görüyorsun.",choices:[["Defteri aç.",3],["Işığın geldiği odaya git.",4]]},
-{text:"Arkadaşına zarfı gösterdin. Arkadaşın şaşırdı ve bu zarfın geçen yıl kaybolan bir öğrenciye ait olduğunu söyledi.",choices:[["Birlikte bodruma gidin.",1],["Zarfı araştırmaya karar ver.",5]]},
-{text:"Defterin ilk sayfasında kendi adını gördün! Altında ise 'Bu okulun sırrını yalnızca sen çözebilirsin.' yazıyor.",choices:[["Sonraki sayfayı çevir.",6],["Defteri yanına al ve çık.",5]]},
-{text:"Işığın geldiği odada eski bir bilgisayar buldun. Ekranda bir mesaj var: 'Hoş geldin.'",choices:[["Mesajı aç.",6],["Geri dön.",3]]},
-{text:"Kütüphaneye gittin ve eski okul gazetelerini araştırmaya başladın. Bir fotoğraf buldun. Fotoğraftaki kişi zarfı bırakan kişiye benziyor!",choices:[["Fotoğrafı incele.",6],["Macerayı yeniden başlat.",0]]},
-{text:"Bir anda bilgisayar ekranında yeni bir mesaj belirdi: 'İlk sırrı çözdün. Ama bu sadece başlangıç!' Okulun büyük gizemini keşfetmek için yeni bölümler seni bekliyor.",choices:[["Baştan oyna.",0]]}
+{
+bg:"corridor",location:"OKUL KORİDORU",speaker:"ANLATICI",
+text:"Pazartesi sabahı okuluna geldin. Sıranın üzerinde üzerinde ismin yazılı gizemli bir zarf var. İçinde tek bir cümle yazıyor: 'Bodrumda seni bekleyen bir sır var.' Ne yapacaksın?",
+choices:[["Bodruma git.",1],["Arkadaşın Mert'i bul.",2]]
+},
+{
+bg:"basement",location:"OKUL BODRUMU",speaker:"ANLATICI",
+text:"Bodrum soğuk ve sessiz. Köşedeki eski masanın üzerinde kilitli bir kutu duruyor. Yanında küçük bir defter var.",
+choices:[["Defteri incele.",3],["Kutuyu açmayı dene.",4]]
+},
+{
+bg:"library",location:"OKUL KÜTÜPHANESİ",friend:true,speaker:"MERT",
+text:"Mert: 'Bu zarfı daha önce görmüştüm! Geçen yıl okulda kaybolan eski bir öğrencinin eşyalarının arasında da aynısı vardı.'",
+choices:[["Eski fotoğraflara bak.",5],["Mert ile bodruma git.",1]]
+},
+{
+bg:"computer",location:"ESKİ BİLGİSAYAR ODASI",speaker:"ANLATICI",
+text:"Defterin sayfalarında kendi adını buldun. Son sayfada bir bilgisayarın şifresi yazıyor. Bilgisayarı açtığında ekranda bir dosya beliriyor.",
+choices:[["Dosyayı aç.",6],["Defteri alıp kütüphaneye git.",5]]
+},
+{
+bg:"basement",location:"OKUL BODRUMU",speaker:"ANLATICI",
+text:"Kutunun kilidi açılmıyor. Ancak altında küçük bir not var: 'Anahtar kütüphanede, eski fotoğrafın arkasında.'",
+choices:[["Kütüphaneye git.",5],["Defteri incele.",3]]
+},
+{
+bg:"library",location:"ESKİ KÜTÜPHANE",friend:true,speaker:"MERT",
+text:"Fotoğrafın arkasında bir anahtar buldunuz. Mert: 'Bence bu anahtar bodrumdaki kutuyu açıyor. Hadi deneyelim!'",
+choices:[["Bodruma dön.",4],["Fotoğrafı daha dikkatli incele.",6]]
+},
+{
+bg:"secret",location:"GİZLİ ODA",speaker:"ANLATICI",
+text:"Fotoğrafın arkasından çıkan not ve eski bilgisayardaki bilgiler birleşti. Gizli bir oda keşfettin. Duvarlarda okulun geçmişini anlatan çizimler var. Büyük sırrın ilk parçasını çözdün!",
+choices:[["Hikâyeyi baştan oyna.",0]]
+}
 ];
 
 function startGame(){
-document.getElementById("game").style.display="block";
-document.getElementById("game").scrollIntoView({behavior:"smooth"});
+document.getElementById("gameScreen").style.display="block";
+document.getElementById("gameScreen").scrollIntoView({behavior:"smooth"});
 showScene(0);
+}
+function closeGame(){
+document.getElementById("gameScreen").style.display="none";
+document.getElementById("games").scrollIntoView({behavior:"smooth"});
 }
 function showScene(n){
 const s=scenes[n];
+const scene=document.getElementById("scene");
+scene.className="scene "+s.bg+(s.friend?" has-friend":"");
+document.getElementById("location").innerText=s.location;
+document.getElementById("speaker").innerText=s.speaker;
 document.getElementById("chapter").innerText="GİZEMLİ OKUL • BÖLÜM "+(n+1);
-document.getElementById("dialogue").innerText=s.text;
-document.getElementById("end").innerText="";
+document.getElementById("dialogueText").innerText=s.text;
 const area=document.getElementById("choices");
 area.innerHTML="";
 s.choices.forEach(c=>{
@@ -131,10 +279,6 @@ b.onclick=()=>showScene(c[1]);
 area.appendChild(b);
 });
 }
-function comingSoon(){
-alert("Bu oyun yakında HikâyeLand'de!");
-}
 </script>
 </body>
 </html>
-
