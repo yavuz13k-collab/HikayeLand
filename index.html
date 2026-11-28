@@ -1,11 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#11101b">
+<meta name="theme-color" content="#101116">
+<meta name="description" content="HikâyeLand SON IŞIK: seçimlerinle ilerleyen, 2.5D görünümlü gizem ve macera hikâyesi.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws: wss: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://*.firebaseio.com; frame-src https://*.firebaseapp.com https://accounts.google.com;">
 <title>HikâyeLand | SON IŞIK</title>
 <style>
+
 :root{color-scheme:dark;--bg:#0b0b15;--panel:#19182a;--purple:#a88cff;--line:#44395f;--text:#f5f1ff}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
@@ -272,37 +275,135 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 85% 10%,#
 @media(max-width:400px){.site-header{gap:5px}.site-header .logo{font-size:15px}.site-header nav{gap:7px}.site-header nav a{font-size:10px}.account-area{margin-left:0}.account-area>span{display:none}.account-btn{padding:6px 8px;font-size:9px}}
 @media(max-width:700px){.site-header{height:59px;padding:0 13px;gap:8px}.site-header .logo{font-size:18px}.site-header nav{gap:10px}.site-header nav a{font-size:11px}.account-area{gap:5px;margin-left:0;font-size:9px}.account-btn{padding:7px 10px;font-size:10px}.hero{min-height:0;padding:38px 22px 22px;grid-template-columns:1fr;gap:0}.hero h1{font-size:39px;margin:14px 0}.hero p{font-size:12px;max-width:95%}.hero-meta{margin-top:20px;gap:8px;display:grid}.hero-art{height:230px;margin-top:5px}.hero-orb{width:190px;height:190px}.hero-card-front,.hero-card-back{width:145px;height:205px;border-radius:13px}.hero-card-front{padding:17px}.hero-card-kicker{font-size:6px}.hero-card-title{font-size:35px;margin-top:31px}.hero-card-sub{font-size:6px;margin-top:11px}.hero-stamp{right:7%;bottom:8px}.game-library{padding:38px 16px 55px}.section-heading h2{font-size:24px}.library-count{font-size:32px}.featured-card{grid-template-columns:1fr}.featured-card .cover{min-height:235px}.cover-title strong{font-size:53px;margin:19px 0 12px}.featured-card .info{padding:21px}.featured-card .info h3{font-size:24px}.featured-card .info p{font-size:12px}.auth-card{padding:23px 19px}.auth-card h2{font-size:21px}}
 
+
+/* 2.5D / sabit taban: karakterlerin dikey animasyonu kapalıdır. */
+.character svg{transform:translateY(3.24%);transform-origin:50% 100%}
+.character[data-motion="walk"],
+.character[data-motion="run"],
+.character[data-motion="approach"],
+.character[data-motion="hide"]{animation:none!important;transform:none!important}
+.character[data-motion="emerge"]{animation:characterFadeIn .24s ease-out both!important;transform:none!important}
+.character[data-motion="reach"] .sprite{animation:none!important;transform:none!important}
+.character[data-motion="walk"] .arm-left,
+.character[data-motion="run"] .arm-left{animation:none!important}
+.character[data-motion="walk"] .arm-right,
+.character[data-motion="run"] .arm-right{animation:none!important}
+.character .leg-left,.character .leg-right{animation:none!important;transform:none!important}
+@keyframes characterFadeIn{from{opacity:.35}to{opacity:1}}
+#stage[data-scene="security"] #zombie{left:87%;height:43%;z-index:2}
+#game.three-ready .world{background:transparent!important;transform:none!important}
+#game.three-ready .world::after,
+#game.three-ready .wall-ceiling,
+#game.three-ready .lamp,
+#game.three-ready .window,
+#game.three-ready .board,
+#game.three-ready .lockers,
+#game.three-ready .door,
+#game.three-ready .table,
+#game.three-ready .shelf,
+#game.three-ready .monitor,
+#game.three-ready .closet{display:none!important}
+#game.three-ready #stage[data-scene="security"] .cctv-board{display:grid!important;z-index:8;pointer-events:none}
+
+/* Native dialog görünümü: showModal() ve Escape davranışlarıyla uyumlu. */
+dialog{box-sizing:border-box;margin:auto;padding:0;color:var(--text);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(5,6,10,.82);backdrop-filter:blur(7px)}
+.auth-modal{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:18px;border:0;background:rgba(8,8,15,.92);align-items:center;justify-content:center;overflow:auto}
+.auth-modal[open]{display:flex}
+.auth-modal.show{display:flex}
+.modal-layer{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:14px;border:0;background:rgba(5,5,12,.86);align-items:center;justify-content:center;overflow:auto}
+.modal-layer[open]{display:flex}
+.exit-overlay{display:none;position:fixed;inset:0;width:100%;height:100%;margin:0;padding:18px;border:0;background:rgba(7,7,16,.94);align-items:center;justify-content:center;overflow:auto}
+.exit-overlay[open]{display:flex}
+.exit-card{max-height:calc(100dvh - 36px);overflow:auto}
+.settings{max-height:min(92dvh,720px);overflow:auto;overscroll-behavior:contain}
+.is-hidden{display:none!important}
+
+/* Gamekult'tan esinlenen koyu oyun-editoryal ana sayfa. */
+:root{--accent:#e7ae4b;--accent-soft:#f0c875;--page:#101215;--panel:#1a1d21;--text:#f4f2ed}
+html,body{background:var(--page);color:var(--text)}
+.site-header{height:68px;padding:0 max(5%,calc((100% - 1240px)/2));background:#121518;border-bottom:1px solid #30353a;display:flex;align-items:center;gap:28px;position:relative;z-index:5}
+.site-header .logo{color:#f1c46c;font-size:22px;white-space:nowrap;text-decoration:none;letter-spacing:-.4px}
+.site-header nav{display:flex;gap:23px;align-items:center}
+.site-header nav a{margin:0;color:#c9c8c2;font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.site-header nav a:hover{color:var(--accent-soft)}
+.account-area{display:flex;align-items:center;gap:12px;margin-left:auto;color:#aaa;font-size:11px}
+.account-btn{border:1px solid #55524a;border-radius:4px;background:#24272a;color:#f3ead9;padding:9px 14px;font-size:11px;font-weight:800}
+.account-btn:hover{background:#38352c;border-color:var(--accent)}
+.hero{min-height:440px;padding:64px max(5%,calc((100% - 1240px)/2));grid-template-columns:1.2fr .8fr;gap:35px;background:radial-gradient(ellipse at 77% 44%,#73552b3b,transparent 34%),linear-gradient(105deg,#171a1d,#101316 73%);border-bottom:1px solid #30353a}
+.hero:before{opacity:.055;background-size:56px 56px}
+.eyebrow{color:var(--accent-soft);font-size:9px;letter-spacing:2px}
+.eyebrow>span{background:var(--accent);box-shadow:0 0 12px #e7ae4b66}
+.hero h1{font-size:clamp(38px,5vw,64px);letter-spacing:-2.2px}
+.hero h1 span{color:var(--accent-soft);text-shadow:0 0 30px #e7ae4b28}
+.hero p{color:#bbbcb8;font-size:14px}
+.hero-btn,.btn{background:#c48b30;color:#17130d;border-radius:4px;box-shadow:none;font-size:11px;letter-spacing:.65px}
+.hero-btn:hover,.btn:hover{background:#efbd62;color:#17130d}
+.hero-art{perspective:1100px}
+.hero-orb{background:radial-gradient(circle at 35% 28%,#d2a45b,#624821 40%,#1b1d1e 75%);box-shadow:0 0 90px #c28a3555}
+.hero-card-front{border-color:#d8b16b66;border-radius:7px;background:linear-gradient(150deg,#51402a,#24201a 53%,#121517);box-shadow:0 28px 70px #000b,inset 0 0 40px #e8b65b12}
+.hero-card-back{border-radius:7px;background:linear-gradient(145deg,#36312a,#141719)}
+.hero-card-kicker,.hero-card-sub,.hero-card-title,.hero-card-symbol{color:#f4e5c5}
+.hero-stamp{border-color:#cfa65c88;background:#1b1e20;color:#f0d49b}
+.game-library{padding-top:47px;padding-bottom:70px}
+.section-heading h2{font-size:28px;letter-spacing:-.6px}
+.library-count{color:var(--accent-soft)}
+.library-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:stretch}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:18px}
+.featured-card{grid-template-columns:1.05fr .95fr;border:1px solid #3a3e40;border-radius:6px;background:linear-gradient(120deg,#202326,#171a1c);box-shadow:0 15px 35px #0005;transition:border-color .2s,box-shadow .2s}
+.featured-card:hover{transform:none;border-color:#ad874a;box-shadow:0 18px 45px #0007}
+.featured-card .cover{background:radial-gradient(ellipse at 65% 28%,#79613c,#33302b 47%,#15191b 90%)}
+.cover-moon{box-shadow:0 0 45px #ddc48b55}
+.cover-title small,.cover-title span{color:#f1d9a8}
+.cover-rating{border-color:#c8a45d77;background:#171a1bdc;color:#efddb8}
+.featured-card .info{padding:28px}
+.game-kicker{color:var(--accent-soft)}
+.continue-btn{border-radius:4px;background:#292a28;border-color:#71644c;color:#f3e8d1}
+.game-tags span{border-color:#454642;border-radius:3px;color:#b8b5ac}
+.editorial-rail{display:flex;flex-direction:column;min-width:0;border:1px solid #353a3c;border-radius:6px;background:#171a1c;padding:17px 16px;box-shadow:0 12px 35px #0003}
+.rail-heading{padding-bottom:12px;border-bottom:2px solid var(--accent);font-size:10px;letter-spacing:1.8px;font-weight:900;color:#f1d18e}
+.rail-item{padding:16px 0;border-bottom:1px solid #33383a}
+.rail-item span{display:block;margin-bottom:7px;color:#c89c54;font-size:8px;font-weight:900;letter-spacing:1.2px}
+.rail-item strong{display:block;font-size:15px;color:#f0eee8}
+.rail-item p{margin:6px 0 0;color:#a6a9a7;font-size:11px;line-height:1.55}
+.rail-footer{display:flex;justify-content:space-between;margin-top:auto;padding-top:18px;color:#8f918f;font-size:8px;letter-spacing:1.5px}
+.rail-footer span,.library-note span{color:var(--accent-soft)}
+footer{border-top:1px solid #2e3336;color:#777d7e;background:#101316}
+@media(max-width:800px){.library-grid{grid-template-columns:minmax(0,1fr)}.editorial-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rail-heading,.rail-footer{grid-column:1/-1}.rail-item{border-bottom:0;padding:8px 0}.rail-item strong{font-size:13px}}
+@media(max-width:700px){.site-header{height:59px;padding:0 13px;gap:8px}.site-header .logo{font-size:18px}.site-header nav{gap:10px}.site-header nav a{font-size:10px}.account-area{gap:5px;margin-left:0;font-size:9px}.account-btn{padding:7px 9px;font-size:9px}.hero{min-height:0;padding:38px 22px 22px;grid-template-columns:1fr;gap:0}.hero h1{font-size:39px;margin:14px 0}.hero p{font-size:12px;max-width:95%}.hero-meta{margin-top:20px;gap:8px;display:grid}.hero-art{height:230px;margin-top:5px}.hero-orb{width:190px;height:190px}.hero-card-front,.hero-card-back{width:145px;height:205px;border-radius:7px}.hero-card-front{padding:17px}.hero-card-kicker{font-size:6px}.hero-card-title{font-size:35px;margin-top:31px}.hero-card-sub{font-size:6px;margin-top:11px}.hero-stamp{right:7%;bottom:8px}.game-library{padding:38px 16px 55px}.section-heading h2{font-size:24px}.library-count{font-size:32px}.featured-card{grid-template-columns:1fr}.featured-card .cover{min-height:235px}.cover-title strong{font-size:53px;margin:19px 0 12px}.featured-card .info{padding:21px}.featured-card .info h3{font-size:24px}.featured-card .info p{font-size:12px}.editorial-rail{grid-template-columns:1fr;gap:0}.rail-heading,.rail-footer{grid-column:1}.rail-item{border-bottom:1px solid #33383a;padding:13px 0}.auth-card{padding:23px 19px}.auth-card h2{font-size:21px}}
+
 </style>
 </head>
 <body>
-<header class="site-header"><a class="logo" href="#home">✦ HikâyeLand</a><nav><a href="#home">Ana Sayfa</a><a href="#games">Oyunlar</a></nav><div class="account-area"><span id="accountStatus">Misafir</span><button class="account-btn" id="authButton" onclick="openAuth()">Giriş yap</button></div></header>
-<section class="hero" id="home"><div class="hero-copy"><div class="eyebrow"><span></span> ETKİLEŞİMLİ HİKÂYE EVRENİ</div><h1>Hikâyenin <span>kahramanı</span><br>sen ol.</h1><p>Her kararın hikâyeyi değiştirir. Gizemleri çöz, karakterlerle tanış ve kendi sonunu kendin belirle.</p><a href="#games"><button class="btn hero-btn">OYUNLARI KEŞFET <span>→</span></button></a><div class="hero-meta"><span>✦ Seçimlerine göre şekillenen hikâye</span><span>◈ Kaldığın yerden devam et</span></div></div><div class="hero-art" aria-hidden="true"><div class="hero-orb"></div><div class="hero-card-back"></div><div class="hero-card-front"><div class="hero-card-kicker">HİKÂYELİ OYUN</div><div class="hero-card-title">SON<br>IŞIK</div><div class="hero-card-sub">KARAR VER. HAYATTA KAL.</div><div class="hero-card-symbol">✦</div></div><div class="hero-stamp">YOUR<br>STORY</div></div></section>
-<main class="container game-library" id="games"><div class="section-heading"><div><div class="eyebrow">HİKÂYENİ SEÇ</div><h2>Oyun kütüphanesi</h2><p>Yeni maceralar burada başlıyor.</p></div><div class="library-count">01 <span>OYUN</span></div></div><div class="cards"><article class="card featured-card"><div class="cover"><div class="cover-grain"></div><div class="cover-moon"></div><div class="cover-building"></div><div class="cover-title"><small>HİKÂYELAND ORIGINAL</small><strong>SON<br>IŞIK</strong><span>GERİLİM • GİZEM • SEÇİM</span></div><div class="cover-rating">✦ HİKÂYE OYUNU</div></div><div class="info"><div class="game-kicker">1. SEZON · 2 FARKLI SON</div><h3>SON IŞIK</h3><p>Okulda başlayan gizemli olayların ardındaki sırrı keşfet. Her kararın seni farklı bir sona götürebilir.</p><div class="game-actions"><button class="btn" onclick="startGame(false)">YENİ OYUN <span>→</span></button><button class="continue-btn" id="continuePlay" onclick="startGame(true)" style="display:none">KALDIĞIN YERDEN <span>↗</span></button></div><div class="game-tags"><span>3D KARAKTERLER</span><span>SES EFEKTLERİ</span><span>7 HAK</span></div></div></article></div><div class="library-note"><span>✦</span> Yeni hikâyeler hazırlanıyor. Bu kütüphaneye yakında daha fazla oyun eklenecek.</div></main>
+
+<header class="site-header"><a class="logo" href="#home">✦ HikâyeLand</a><nav aria-label="Ana gezinme"><a href="#home">Ana Sayfa</a><a href="#games">Oyunlar</a></nav><div class="account-area"><span id="accountStatus">Misafir</span><button type="button" class="account-btn" id="authButton" data-action="openAuth">Giriş yap</button></div></header>
+<section class="hero" id="home"><div class="hero-copy"><div class="eyebrow"><span></span> ETKİLEŞİMLİ HİKÂYE EVRENİ</div><h1>Hikâyenin <span>kahramanı</span><br>sen ol.</h1><p>Her kararın hikâyeyi değiştirir. Gizemleri çöz, karakterlerle tanış ve kendi sonunu kendin belirle.</p><a class="btn hero-btn" href="#games">OYUNLARI KEŞFET <span>→</span></a><div class="hero-meta"><span>✦ Seçimlerine göre şekillenen hikâye</span><span>◈ Kaldığın yerden devam et</span></div></div><div class="hero-art" aria-hidden="true"><div class="hero-orb"></div><div class="hero-card-back"></div><div class="hero-card-front"><div class="hero-card-kicker">HİKÂYELİ OYUN</div><div class="hero-card-title">SON<br>IŞIK</div><div class="hero-card-sub">KARAR VER. HAYATTA KAL.</div><div class="hero-card-symbol">✦</div></div><div class="hero-stamp">YOUR<br>STORY</div></div></section>
+<main class="container game-library" id="games"><div class="section-heading"><div><div class="eyebrow">HİKÂYENİ SEÇ</div><h2>Oyun kütüphanesi</h2><p>Yeni maceralar burada başlıyor.</p></div><div class="library-count">01 <span>OYUN</span></div></div><div class="library-grid"><div class="cards"><article class="card featured-card"><div class="cover"><div class="cover-grain"></div><div class="cover-moon"></div><div class="cover-building"></div><div class="cover-title"><small>HİKÂYELAND ORIGINAL</small><strong>SON<br>IŞIK</strong><span>GERİLİM • GİZEM • SEÇİM</span></div><div class="cover-rating">✦ HİKÂYE OYUNU</div></div><div class="info"><div class="game-kicker">1. SEZON · 2 FARKLI SON</div><h3>SON IŞIK</h3><p>Okulda başlayan gizemli olayların ardındaki sırrı keşfet. Her kararın seni farklı bir sona götürebilir.</p><div class="game-actions"><button type="button" class="btn" data-action="startGame" data-value="false">YENİ OYUN <span>→</span></button><button type="button" class="continue-btn is-hidden" id="continuePlay" data-action="startGame" data-value="true">KALDIĞIN YERDEN <span>↗</span></button></div><div class="game-tags"><span>3D KARAKTERLER</span><span>SES EFEKTLERİ</span><span>7 HAK</span></div></div></article></div><aside class="editorial-rail" aria-label="Öne çıkan hikâye bilgileri"><div class="rail-heading">HİKÂYE DOSYASI</div><article class="rail-item"><span>01 · BAŞLANGIÇ</span><strong>Son ders bitince</strong><p>Okulun sessiz koridorlarında başlayan gizem.</p></article><article class="rail-item"><span>02 · KEŞİF</span><strong>Gizli kayıtlar</strong><p>Güvenlik odası ve arşivdeki ipuçları.</p></article><article class="rail-item"><span>03 · FİNAL</span><strong>İki farklı son</strong><p>Seçimlerin kaçışı veya kurtuluşu belirler.</p></article><div class="rail-footer">HİKÂYELAND ORIGINAL <span>✦</span></div></aside></div><div class="library-note"><span>✦</span> Yeni hikâyeler hazırlanıyor. Bu kütüphaneye yakında daha fazla oyun eklenecek.</div></main>
 <footer>© 2026 HikâyeLand</footer>
-<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
- <div class="auth-card"><button class="auth-close" onclick="closeAuth()" aria-label="Kapat">✕</button><div class="auth-mark">✦</div><div class="eyebrow">HİKÂYELAND HESABI</div><h2 id="authTitle">Hikâyene kaldığın yerden devam et.</h2><p class="auth-desc">Hesap açmadan da oynayabilirsin. Misafir kayıtları bu cihazda saklanır. Hesapla giriş yaparsan kayıtların buluta da gönderilir.</p><button class="google-btn" onclick="authGoogle()"><span class="google-g">G</span> Google ile devam et</button><div class="auth-divider"><span>veya e-posta ile</span></div><label for="authEmail">E-posta</label><input id="authEmail" type="email" autocomplete="email" placeholder="ornek@mail.com"><label for="authPassword">Şifre</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="En az 6 karakter"><div class="auth-actions"><button class="btn" onclick="authLogin()">Giriş yap</button><button class="register-btn" onclick="authRegister()">Hesap oluştur</button></div><div class="auth-status" id="authStatus" role="status">Bulut hesabı ayarlanmamışsa yerel kayıt yine çalışır.</div><button class="guest-btn" onclick="closeAuth()">Şimdilik misafir olarak devam et</button><button class="signout-btn" id="signoutButton" onclick="authLogout()" style="display:none">Hesaptan çıkış yap</button></div>
-</div>
+<dialog class="auth-modal" id="authModal" aria-labelledby="authTitle">
+ <div class="auth-card"><button type="button" class="auth-close" data-action="closeAuth" aria-label="Giriş penceresini kapat">✕</button><div class="auth-mark">✦</div><div class="eyebrow">HİKÂYELAND HESABI</div><h2 id="authTitle">Hikâyene kaldığın yerden devam et.</h2><p class="auth-desc">Hesap açmadan da oynayabilirsin. Misafir kayıtları bu cihazda saklanır. Hesapla giriş yaparsan kayıtların buluta da gönderilir.</p><button type="button" class="google-btn" data-action="authGoogle"><span class="google-g">G</span> Google ile devam et</button><div class="auth-divider"><span>veya e-posta ile</span></div><label for="authEmail">E-posta</label><input id="authEmail" type="email" autocomplete="email" placeholder="ornek@mail.com"><label for="authPassword">Şifre</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="En az 6 karakter"><div class="auth-actions"><button type="button" class="btn" data-action="authLogin">Giriş yap</button><button type="button" class="register-btn" data-action="authRegister">Hesap oluştur</button></div><div class="auth-status" id="authStatus" role="status" aria-live="polite">Bulut hesabı ayarlanmamışsa yerel kayıt yine çalışır.</div><button type="button" class="guest-btn" data-action="closeAuth">Şimdilik misafir olarak devam et</button><button type="button" class="signout-btn is-hidden" id="signoutButton" data-action="authLogout">Hesaptan çıkış yap</button></div>
+</dialog>
 
 <div id="game" data-quality="medium">
-  <div class="exit-overlay" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle" hidden>
-   <div class="exit-card"><div class="exit-mark">✦</div><h2 id="exitTitle">Oyunun kaydedilsin mi?</h2><p>Şu ana kadarki ilerlemeni bu cihazda saklayabilirsin.</p><div class="exit-actions"><button class="exit-save" onclick="finishExit(true)">Kaydet ve çık</button><button class="exit-nosave" onclick="finishExit(false)">Kaydetmeden çık</button><button class="exit-cancel" onclick="cancelExit()">Oyuna dön</button></div></div>
-  </div>
+  <dialog class="exit-overlay" id="exitModal" aria-labelledby="exitTitle">
+   <div class="exit-card"><div class="exit-mark">✦</div><h2 id="exitTitle">Oyunun kaydedilsin mi?</h2><p>Şu ana kadarki ilerlemeni bu cihazda saklayabilirsin.</p><div class="exit-actions"><button type="button" class="exit-save" data-action="finishExit" data-value="true">Kaydet ve çık</button><button type="button" class="exit-nosave" data-action="finishExit" data-value="false">Kaydetmeden çık</button><button type="button" class="exit-cancel" data-action="cancelExit">Oyuna dön</button></div></div>
+  </dialog>
  <div class="topbar">
-  <button class="menu-button" id="menuButton" onclick="toggleMenu()" aria-label="Oyun menüsü">☰</button>
+  <button type="button" class="menu-button" id="menuButton" data-action="toggleMenu" aria-label="Oyun menüsü">☰</button>
   <div class="chapter" id="chapter">SON IŞIK</div>
-  <div class="hud"><span class="lives" id="lives">♥ ♥ ♥ ♥ ♥ ♥ ♥</span><span class="timer-hud" id="timerHud">15</span><button class="fullscreen-button" onclick="toggleFullscreen()" aria-label="Tam ekran">⛶</button></div>
-  <div class="menu-popup" id="menuPopup"><button onclick="openSettings()">⚙ Ayarlar</button><button onclick="closeMenu()">▶ Oyuna dön</button><button class="menu-exit" onclick="exitGame()">↩ Oyundan çık</button></div>
+  <div class="hud"><span class="lives" id="lives">♥ ♥ ♥ ♥ ♥ ♥ ♥</span><span class="timer-hud" id="timerHud">15</span><button type="button" class="fullscreen-button" data-action="toggleFullscreen" aria-label="Tam ekranı aç veya kapat">⛶</button></div>
+  <div class="menu-popup" id="menuPopup"><button type="button" data-action="openSettings">⚙ Ayarlar</button><button type="button" data-action="closeMenu">▶ Oyuna dön</button><button type="button" class="menu-exit" data-action="exitGame">↩ Oyundan çık</button></div>
  </div>
- <div class="modal-layer" id="settingsModal">
+ <dialog class="modal-layer" id="settingsModal" aria-labelledby="settingsTitle">
   <div class="settings">
-   <div class="settings-head"><h2>⚙ Oyun ayarları</h2><button class="close-settings" onclick="closeSettings()">✕</button></div>
-   <div class="setting-section"><div class="setting-title">🎨 Grafik kalitesi</div><div class="quality-options"><button class="quality-button" data-quality-button="low" onclick="setQuality('low')">Düşük</button><button class="quality-button selected" data-quality-button="medium" onclick="setQuality('medium')">Orta</button><button class="quality-button" data-quality-button="high" onclick="setQuality('high')">Yüksek</button></div><div class="setting-description">Düşük: en hafif. Orta: dengeli. Yüksek: daha belirgin gölgeler ve derinlik.</div></div>
-   <div class="setting-section"><div class="setting-title">🔊 Ses efektleri</div><label class="range-row" for="sfxVolume">Efekt seviyesi <span class="range-value" id="sfxValue">%55</span></label><input id="sfxVolume" type="range" min="0" max="100" value="55"><label class="check-row">Ses efektleri <input id="sfxEnabled" type="checkbox" checked></label></div>
-   <div class="setting-section"><div class="setting-title">🗣 Karakter ve anlatıcı sesleri</div><label class="range-row" for="voiceVolume">Konuşma seviyesi <span class="range-value" id="voiceValue">%80</span></label><input id="voiceVolume" type="range" min="0" max="100" value="80"><label class="check-row">Sesli konuşma <input id="voiceEnabled" type="checkbox" checked></label><div class="setting-description" id="voiceStatus">Arda, Ece ve anlatıcı için farklı Türkçe sesler seçilir. Seslerin doğallığı cihazındaki Türkçe konuşma paketlerine bağlıdır.</div></div>
-   <div class="setting-section"><div class="setting-title">🎞 Animasyonlar</div><label class="check-row">Karakter ve kamera animasyonları <input id="animationEnabled" type="checkbox" checked></label></div>
-   <button class="settings-footer" onclick="closeSettings()">UYGULA VE OYUNA DÖN</button>
+   <div class="settings-head"><h2 id="settingsTitle">⚙ Oyun ayarları</h2><button type="button" class="close-settings" data-action="closeSettings" aria-label="Ayarları kapat">✕</button></div>
+   <div class="setting-section"><div class="setting-title">🎨 Grafik kalitesi</div><div class="quality-options"><button type="button" class="quality-button" data-quality-button="low" data-action="setQuality" data-value="low">Düşük</button><button type="button" class="quality-button selected" data-quality-button="medium" data-action="setQuality" data-value="medium">Orta</button><button type="button" class="quality-button" data-quality-button="high" data-action="setQuality" data-value="high">Yüksek</button></div><div class="setting-description">Düşük: en hafif. Orta: dengeli. Yüksek: daha belirgin gölgeler ve derinlik.</div></div>
+   <div class="setting-section"><div class="setting-title">🔊 Ses efektleri</div><label class="range-row" for="sfxVolume">Efekt seviyesi <span class="range-value" id="sfxValue">%55</span></label><input id="sfxVolume" aria-label="Ses efektlerinin seviyesi" type="range" min="0" max="100" value="55"><label class="check-row">Ses efektleri <input id="sfxEnabled" type="checkbox" aria-label="Ses efektlerini aç veya kapat" checked></label></div>
+   <div class="setting-section"><div class="setting-title">🗣 Karakter ve anlatıcı sesleri</div><label class="range-row" for="voiceVolume">Konuşma seviyesi <span class="range-value" id="voiceValue">%80</span></label><input id="voiceVolume" aria-label="Konuşma seslerinin seviyesi" type="range" min="0" max="100" value="80"><label class="check-row">Sesli konuşma <input id="voiceEnabled" type="checkbox" aria-label="Konuşma seslerini aç veya kapat" checked></label><div class="setting-description" id="voiceStatus">Arda, Ece ve anlatıcı için farklı Türkçe sesler seçilir. Seslerin doğallığı cihazındaki Türkçe konuşma paketlerine bağlıdır.</div></div>
+   <div class="setting-section"><div class="setting-title">🎞 Animasyonlar</div><label class="check-row">Karakter ve kamera animasyonları <input id="animationEnabled" type="checkbox" aria-label="Karakter animasyonlarını aç veya kapat" checked></label></div>
+   <button type="button" class="settings-footer" data-action="closeSettings">UYGULA VE OYUNA DÖN</button>
   </div>
- </div>
+ </dialog>
  <div class="stage" id="stage" data-scene="hall">
   <div class="world cam-wide" id="world">
    <div class="wall-ceiling"></div><div class="lamp"></div><div class="lamp second"></div><div class="window"></div><div class="board"></div>
@@ -314,7 +415,7 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 85% 10%,#
     <div class="cctv-feed"><span class="cctv-label">CAM 03 • BODRUM</span><span class="rec">● REC</span><div class="feed-door"></div><div class="feed-person zed"></div></div>
     <div class="cctv-feed"><span class="cctv-label">CAM 04 • GİRİŞ</span><span class="rec">● REC</span><div class="feed-lockers"></div><div class="feed-door"></div></div>
    </div>
-   <div class="key-item" id="keyItem"><svg viewBox="0 0 100 65"><circle cx="25" cy="27" r="19" fill="none" stroke="#f0cc70" stroke-width="9"/><circle cx="25" cy="27" r="8" fill="none" stroke="#ac8342" stroke-width="3"/><path d="M44 27 H91 V38 H80 V47 H68 V38 H44Z" fill="#e8bd5e" stroke="#8f6b35" stroke-width="3"/></svg></div>
+   <div class="key-item" id="keyItem" role="img" aria-label="Arşiv anahtarı"><svg viewBox="0 0 100 65"><circle cx="25" cy="27" r="19" fill="none" stroke="#f0cc70" stroke-width="9"/><circle cx="25" cy="27" r="8" fill="none" stroke="#ac8342" stroke-width="3"/><path d="M44 27 H91 V38 H80 V47 H68 V38 H44Z" fill="#e8bd5e" stroke="#8f6b35" stroke-width="3"/></svg></div>
    <div class="location" id="location">OKUL KORİDORU</div><div class="inventory" id="inventory">🎒 Eşyalar: <span id="items">Boş</span></div>
 
    <!-- ARDA: kıyafet, kollar ve gövde aynı SVG iskeletine bağlı -->
@@ -394,175 +495,1138 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 85% 10%,#
   <div class="pickup-pop" id="pickupPop">🔑 Eski anahtar alındı</div>
   <div class="death-overlay" id="deathOverlay"><h2 id="deathTitle">YAKALANDIN</h2><p id="deathText">Zombi seni yakaladı.</p></div>
  </div>
- <div class="dialogue"><div class="speaker" id="speaker">ANLATICI</div><div id="text">Hikâye başlıyor...</div><div class="choice-header" id="choiceHeader"><span>Kararını vermek için kalan süre</span><span id="choiceTimer">15</span></div><div class="choices" id="choices"></div><div class="waitbar"><span id="progress"></span></div></div>
+ <div class="dialogue"><div class="speaker" id="speaker">ANLATICI</div><div id="text" aria-live="polite" aria-atomic="true">Hikâye başlıyor...</div><div class="choice-header" id="choiceHeader"><span>Kararını vermek için kalan süre</span><span id="choiceTimer">15</span></div><div class="choices" id="choices"></div><div class="waitbar"><span id="progress"></span></div></div>
 </div>
 
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-const game=$('game'),stage=$('stage'),world=$('world'),choicesBox=$('choices'),phonePOV=$('phonePOV');
-let sceneToken=0,inventory=[],lives=7,running=false,resolvingChoice=false,currentScene='intro';
-let sfxOn=true,voiceOn=true,animationsOn=true,sfxVolume=.55,voiceVolume=.8,quality='medium';
-let audioCtx=null,sfxBus=null,voiceList=[];
-let choiceInterval=null,choiceRemaining=15;
-const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* SES MOTORU */
-function loadVoices(){if(window.speechSynthesis)voiceList=speechSynthesis.getVoices()||[]}
-if(window.speechSynthesis){loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}
-function audioReady(){
- const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return Promise.resolve(false);
- if(!audioCtx){audioCtx=new AC();sfxBus=audioCtx.createGain();sfxBus.connect(audioCtx.destination);updateAudioBuses()}
- return audioCtx.state==='suspended'?audioCtx.resume().then(()=>true):Promise.resolve(true);
-}
-function updateAudioBuses(){
- if(sfxBus)sfxBus.gain.value=sfxOn?sfxVolume:0;
-}
-function note(freq,duration,bus,type='sine',volume=.06,delay=0,endFreq=null){
- if(!audioCtx||!bus||audioCtx.state!=='running')return;
- const t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(endFreq)o.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(bus);o.start(t);o.stop(t+duration+.04);
-}
-function noiseBurst(duration,bus,filterType='lowpass',frequency=220,volume=.06,delay=0){
- if(!audioCtx||!bus||audioCtx.state!=='running')return;
- const length=Math.max(1,Math.floor(audioCtx.sampleRate*duration)),buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);
- for(let i=0;i<length;i++){const fade=1-i/length;data[i]=(Math.random()*2-1)*fade*fade;}
- const source=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain(),start=audioCtx.currentTime+delay;
- source.buffer=buffer;filter.type=filterType;filter.frequency.setValueAtTime(frequency,start);filter.Q.value=filterType==='bandpass'?1.1:.7;
- gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+.018);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
- source.connect(filter);filter.connect(gain);gain.connect(bus);source.start(start);source.stop(start+duration+.02);
-}
-function sound(name){
- if(!sfxOn)return;audioReady().then(()=>{
- if(name==='step'){noiseBurst(.11,sfxBus,'lowpass',190,.075);note(76,.09,sfxBus,'triangle',.09,0,48);}
- if(name==='door'){noiseBurst(.34,sfxBus,'lowpass',380,.10);}
- if(name==='zombie'){noiseBurst(.48,sfxBus,'bandpass',520,.08);}
- if(name==='death'){noiseBurst(.72,sfxBus,'lowpass',125,.10);}
- const patterns={click:[[450,.055,'sine',.08,0]],notify:[[600,.12,'sine',.12,0],[840,.16,'sine',.12,.17]],step:[[92,.07,'triangle',.13,0],[62,.06,'sine',.08,.03]],pickup:[[392,.13,'sine',.13,0],[523,.15,'sine',.12,.14],[784,.19,'sine',.11,.3]],door:[[120,.32,'triangle',.14,0,70],[78,.25,'sine',.09,.15]],zombie:[[95,.42,'sawtooth',.08,0,62],[68,.48,'triangle',.08,.2,48]],death:[[110,.65,'triangle',.11,0,45],[65,.9,'sine',.09,.25,35]],power:[[240,.16,'triangle',.1,0],[480,.23,'sine',.08,.17]]};
- (patterns[name]||[]).forEach(a=>note(a[0],a[1],sfxBus,a[2],a[3],a[4],a[5]));
- }).catch(()=>{});
-}
-function selectVoice(speaker){
- const turkish=voiceList.filter(v=>(v.lang||'').toLowerCase().startsWith('tr'));
- if(!turkish.length)return null;
- const name=v=>(v.name||'').toLowerCase();
- const female=turkish.find(v=>/emel|female|woman|kadın/i.test(name(v)));
- const male=turkish.find(v=>/tolga|male|man|erkek/i.test(name(v)));
- if(speaker==='ECE')return female||turkish.find(v=>v!==male)||turkish[0];
- if(speaker==='ARDA')return male||turkish[0];
- return turkish.find(v=>v!==male&&v!==female)||turkish.find(v=>v!==male)||male||turkish[0];
-}
-function voiceLine(text,speaker,token){
- return new Promise(resolve=>{
-  if(token!==sceneToken){resolve();return}
-  const words=text.trim().split(/\s+/).filter(Boolean).length;
-  const fallback=Math.max(1900,Math.min(18000,words*430));
-  if(!voiceOn||voiceVolume<=0||!window.speechSynthesis){setTimeout(resolve,fallback);return}
-  const synth=speechSynthesis;loadVoices();synth.cancel();
-  const utterance=new SpeechSynthesisUtterance(text);utterance.lang='tr-TR';utterance.volume=voiceVolume;
-  if(speaker==='ANLATICI'){utterance.rate=.92;utterance.pitch=.96}
-  else if(speaker==='ECE'){utterance.rate=1.00;utterance.pitch=1.12}
-  else if(speaker==='ARDA'){utterance.rate=.96;utterance.pitch=.88}
-  else{utterance.rate=.95;utterance.pitch=.94}
-  const voice=selectVoice(speaker);if(voice)utterance.voice=voice;
-  let done=false;
-  const watchdog=setTimeout(()=>{if(done)return;done=true;try{synth.cancel()}catch(e){}resolve()},Math.max(24000,words*900));
-  const finish=(useSubtitleDelay=false)=>{if(done)return;done=true;clearTimeout(watchdog);if(useSubtitleDelay)setTimeout(resolve,fallback);else setTimeout(resolve,300)};
-  utterance.onend=()=>finish(false);utterance.onerror=()=>finish(true);
-  try{synth.resume();synth.speak(utterance)}catch(e){finish(true)}
- });
-}
 
 
-function openAuth(){$('authModal').classList.add('show')}
-function closeAuth(){$('authModal').classList.remove('show')}
-window.authGoogle=()=>{$('authStatus').textContent='Google girişi için Firebase ayarları ve internet bağlantısı gerekli.'};window.authLogin=()=>{$('authStatus').textContent='E-posta hesabı için Firebase ayarları gerekli.'};window.authRegister=window.authLogin;window.authLogout=()=>{$('authStatus').textContent='Şu anda oturum kapalı.'};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('authModal').classList.contains('show'))closeAuth()});
 
-/* MENÜ / AYARLAR */
-function toggleMenu(){$('menuPopup').classList.toggle('show')}
-function closeMenu(){$('menuPopup').classList.remove('show')}
-function openSettings(){closeMenu();$('settingsModal').classList.add('show')}
-function closeSettings(){$('settingsModal').classList.remove('show')}
-function setQuality(value){quality=value;game.dataset.quality=value;document.querySelectorAll('[data-quality-button]').forEach(b=>b.classList.toggle('selected',b.dataset.qualityButton===value));if(window.setThreeQuality)window.setThreeQuality(value)}
-function toggleFullscreen(){if(!document.fullscreenElement){if(game.requestFullscreen)game.requestFullscreen().catch(()=>{})}else if(document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
-$('sfxEnabled').addEventListener('change',e=>{sfxOn=e.target.checked;updateAudioBuses();if(sfxOn)sound('click')});
-$('voiceEnabled').addEventListener('change',e=>{voiceOn=e.target.checked;if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()});
-$('animationEnabled').addEventListener('change',e=>{animationsOn=e.target.checked&&!reducedMotion;game.classList.toggle('animations-off',!animationsOn)});
-$('sfxVolume').addEventListener('input',e=>{sfxVolume=Number(e.target.value)/100;$('sfxValue').textContent='%'+e.target.value;updateAudioBuses()});
-$('voiceVolume').addEventListener('input',e=>{voiceVolume=Number(e.target.value)/100;$('voiceValue').textContent='%'+e.target.value});
-document.addEventListener('click',e=>{if(!e.target.closest('.topbar')&&!e.target.closest('.menu-popup'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('exitModal').hidden){cancelExit();return}if($('settingsModal').classList.contains('show'))closeSettings();else if($('menuPopup').classList.contains('show'))closeMenu();else if(running&&!document.fullscreenElement)exitGame()}});
 
-/* YARDIMCILAR */
-function wait(ms){return new Promise(r=>setTimeout(r,ms))}
-function invalidateScene(){sceneToken++;stopChoiceTimer();if(window.speechSynthesis)speechSynthesis.cancel();return sceneToken}
-function camera(type='wide'){world.className='world cam-'+type;if(window.setThreeCamera)window.setThreeCamera(type)}
-function motion(id,type='idle'){const el=$(id);if(!el)return;el.dataset.motion='idle';if(animationsOn&&!reducedMotion){void el.offsetWidth;el.dataset.motion=type}if(window.setThreeMotion)window.setThreeMotion(id,type,animationsOn&&!reducedMotion)}
-function face(id,type='normal'){const el=$(id);if(el)el.dataset.face=type;if(window.setThreeFace)window.setThreeFace(id,type)}
-function clearTalking(){ $('arda').classList.remove('talking');$('ece').classList.remove('talking');if(window.setThreeTalking)window.setThreeTalking(null) }
-function setLine(speaker,text,actor){$('speaker').textContent=speaker;$('text').textContent=text;clearTalking();if(actor&&animationsOn)$(actor).classList.add('talking');if(window.setThreeTalking)window.setThreeTalking(actor&&animationsOn?actor:null)}
-function livesUI(){$('lives').textContent='♥ '.repeat(lives)+'♡ '.repeat(7-lives)}
-function inventoryUI(){$('items').textContent=inventory.length?inventory.join(' • '):'Boş';$('inventory').classList.toggle('show',inventory.length>0)}
-function pop(text){$('pickupPop').textContent=text;$('pickupPop').classList.add('show');setTimeout(()=>$('pickupPop').classList.remove('show'),2100)}
-function walkSound(){sound('step');setTimeout(()=>sound('step'),420);setTimeout(()=>sound('step'),840)}
-function phoneOpen(){camera('wide');$('phonePOV').classList.add('show');sound('notify')}
-function phoneClose(){ $('phonePOV').classList.remove('show');camera('close');motion('arda','look') }
-function keyStart(){camera('pickup');motion('arda','reach');sound('step')}
-function keyFinish(){$('keyItem').classList.add('taken');if(!inventory.includes('Arşiv anahtarı')){inventory.push('Arşiv anahtarı');inventoryUI()}sound('pickup');pop('🔑 ARŞİV ANAHTARI ALINDI')}
-function keyEnd(){camera('wide');motion('arda','idle')}
-function action(name){
- switch(name){
-  case 'phoneOpen':phoneOpen();break;case 'phoneClose':phoneClose();break;
-  case 'walk':motion('arda','walk');walkSound();camera('follow');break;
-  case 'look':motion('arda','look');camera('right');break;
-  case 'run':motion('arda','run');walkSound();camera('follow');break;
-  case 'zombie':$('stage').classList.add('show-zombie');motion('zombie','approach');sound('zombie');camera('tension');break;
-  case 'keyStart':keyStart();break;case 'keyFinish':keyFinish();break;case 'keyEnd':keyEnd();break;
-  case 'eceReveal':$('stage').classList.add('show-ece');$('closet').classList.add('open');motion('ece','emerge');sound('door');break;
-  case 'eceEnter':$('stage').classList.add('show-ece');motion('ece','emerge');walkSound();break;
-  case 'door':sound('door');camera('right');break;
-  case 'hide':motion('arda','hide');motion('ece','hide');camera('low');break;
-  case 'power':sound('power');break;
- }
+
+
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const { createAudioController } = (() => {
+const DEFAULTS = Object.freeze({
+  effectsEnabled: true,
+  voiceEnabled: true,
+  effectsVolume: 0.55,
+  voiceVolume: 0.8
+});
+
+function createAudioController() {
+  let context = null;
+  let effectsBus = null;
+  let unlockPromise = null;
+  let activeUtterance = null;
+  let activeSpeechFinish = null;
+  let speechWatchdog = null;
+  let fallbackSpeechTimer = null;
+  let voices = [];
+  let settings = { ...DEFAULTS };
+  const noiseBuffers = new Map();
+  const speech = typeof window !== 'undefined' ? window.speechSynthesis : null;
+
+  function loadVoices() {
+    voices = speech?.getVoices?.() ?? [];
+    return voices;
+  }
+  if (speech) {
+    loadVoices();
+    speech.addEventListener?.('voiceschanged', loadVoices);
+  }
+
+  async function unlock() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return false;
+    if (!context) {
+      context = new AudioContextClass();
+      effectsBus = context.createGain();
+      effectsBus.gain.value = settings.effectsEnabled ? settings.effectsVolume : 0;
+      effectsBus.connect(context.destination);
+    }
+    if (context.state === 'suspended') {
+      if (!unlockPromise) {
+        unlockPromise = context.resume().then(() => true).catch(() => false).finally(() => {
+          unlockPromise = null;
+        });
+      }
+      return unlockPromise;
+    }
+    return context.state === 'running';
+  }
+
+  function setEffectsEnabled(enabled) {
+    settings.effectsEnabled = Boolean(enabled);
+    updateEffectsBus();
+  }
+  function setEffectsVolume(value) {
+    settings.effectsVolume = clamp(value, 0, 1);
+    updateEffectsBus();
+  }
+  function setVoiceEnabled(enabled) {
+    settings.voiceEnabled = Boolean(enabled);
+    if (!settings.voiceEnabled) cancelSpeech();
+  }
+  function setVoiceVolume(value) {
+    settings.voiceVolume = clamp(value, 0, 1);
+  }
+  function updateEffectsBus() {
+    if (effectsBus && context) {
+      const target = settings.effectsEnabled ? settings.effectsVolume : 0;
+      effectsBus.gain.setTargetAtTime(target, context.currentTime, 0.025);
+    }
+  }
+
+  function cachedNoiseBuffer(duration) {
+    if (!context) return null;
+    const key = `${context.sampleRate}:${duration.toFixed(2)}`;
+    if (noiseBuffers.has(key)) return noiseBuffers.get(key);
+    const length = Math.max(1, Math.floor(context.sampleRate * duration));
+    const buffer = context.createBuffer(1, length, context.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i += 1) {
+      const fade = 1 - i / length;
+      data[i] = (Math.random() * 2 - 1) * fade * fade;
+    }
+    noiseBuffers.set(key, buffer);
+    return buffer;
+  }
+
+  function playTone(frequency, duration, type = 'sine', volume = 0.06, delay = 0, endFrequency = null) {
+    if (!context || !effectsBus || context.state !== 'running' || !settings.effectsEnabled) return;
+    const startAt = context.currentTime + delay;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, startAt);
+    if (endFrequency) {
+      oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), startAt + duration);
+    }
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), startAt + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+    oscillator.connect(gain);
+    gain.connect(effectsBus);
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+    };
+    oscillator.start(startAt);
+    oscillator.stop(startAt + duration + 0.04);
+  }
+
+  function playNoise(duration, filterType = 'lowpass', frequency = 220, volume = 0.06, delay = 0) {
+    if (!context || !effectsBus || context.state !== 'running' || !settings.effectsEnabled) return;
+    const buffer = cachedNoiseBuffer(duration);
+    if (!buffer) return;
+    const startAt = context.currentTime + delay;
+    const source = context.createBufferSource();
+    const filter = context.createBiquadFilter();
+    const gain = context.createGain();
+    source.buffer = buffer;
+    filter.type = filterType;
+    filter.frequency.setValueAtTime(frequency, startAt);
+    filter.Q.value = filterType === 'bandpass' ? 1.1 : 0.7;
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), startAt + 0.018);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(effectsBus);
+    source.onended = () => {
+      source.disconnect();
+      filter.disconnect();
+      gain.disconnect();
+    };
+    source.start(startAt);
+    source.stop(startAt + duration + 0.025);
+  }
+
+  const patterns = {
+    click: { tones: [[450, 0.055, 'sine', 0.055, 0]] },
+    notify: { tones: [[600, 0.12, 'sine', 0.08, 0], [840, 0.16, 'sine', 0.08, 0.17]] },
+    step: { noise: [0.11, 'lowpass', 190, 0.045, 0], tones: [[76, 0.09, 'triangle', 0.055, 0, 48]] },
+    pickup: { tones: [[392, 0.13, 'sine', 0.08, 0], [523, 0.15, 'sine', 0.075, 0.14], [784, 0.19, 'sine', 0.07, 0.3]] },
+    door: { noise: [0.34, 'lowpass', 380, 0.065, 0], tones: [[120, 0.32, 'triangle', 0.09, 0, 70], [78, 0.25, 'sine', 0.06, 0.15]] },
+    zombie: { noise: [0.48, 'bandpass', 520, 0.055, 0], tones: [[95, 0.42, 'sawtooth', 0.05, 0, 62], [68, 0.48, 'triangle', 0.05, 0.2, 48]] },
+    death: { noise: [0.72, 'lowpass', 125, 0.07, 0], tones: [[110, 0.65, 'triangle', 0.07, 0, 45], [65, 0.9, 'sine', 0.055, 0.25, 35]] },
+    power: { tones: [[240, 0.16, 'triangle', 0.07, 0], [480, 0.23, 'sine', 0.055, 0.17]] }
+  };
+
+  async function sound(name) {
+    if (!settings.effectsEnabled) return;
+    const ready = await unlock();
+    if (!ready) return;
+    const pattern = patterns[name];
+    if (!pattern) return;
+    if (pattern.noise) playNoise(...pattern.noise);
+    for (const tone of pattern.tones ?? []) playTone(...tone);
+  }
+
+  function selectVoice(speaker) {
+    const turkishVoices = voices.filter((voice) => (voice.lang || '').toLowerCase().startsWith('tr'));
+    if (!turkishVoices.length) return null;
+    const voiceName = (voice) => (voice.name || '').toLowerCase();
+    const female = turkishVoices.find((voice) => /emel|female|woman|kadın/i.test(voiceName(voice)));
+    const male = turkishVoices.find((voice) => /tolga|male|man|erkek/i.test(voiceName(voice)));
+    if (speaker === 'ECE') return female || turkishVoices.find((voice) => voice !== male) || turkishVoices[0];
+    if (speaker === 'ARDA') return male || turkishVoices.find((voice) => voice !== female) || turkishVoices[0];
+    return turkishVoices.find((voice) => voice !== male && voice !== female) || turkishVoices[0];
+  }
+
+  function cancelSpeech() {
+    if (speechWatchdog) {
+      clearTimeout(speechWatchdog);
+      speechWatchdog = null;
+    }
+    if (fallbackSpeechTimer) {
+      clearTimeout(fallbackSpeechTimer);
+      fallbackSpeechTimer = null;
+    }
+    const finish = activeSpeechFinish;
+    activeSpeechFinish = null;
+    activeUtterance = null;
+    try { speech?.cancel(); } catch { /* TTS unsupported by current browser. */ }
+    finish?.();
+  }
+
+  function say(text, speaker = 'ANLATICI') {
+    cancelSpeech();
+    const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+    const fallbackDelay = Math.max(900, Math.min(9000, wordCount * 250));
+    if (!settings.voiceEnabled || settings.voiceVolume <= 0 || !speech || typeof SpeechSynthesisUtterance === 'undefined') {
+      return new Promise((resolve) => {
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          fallbackSpeechTimer = null;
+          activeSpeechFinish = null;
+          resolve();
+        };
+        activeSpeechFinish = finish;
+        fallbackSpeechTimer = window.setTimeout(finish, fallbackDelay);
+      });
+    }
+    loadVoices();
+    return new Promise((resolve) => {
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (speechWatchdog) clearTimeout(speechWatchdog);
+        speechWatchdog = null;
+        activeSpeechFinish = null;
+        activeUtterance = null;
+        resolve();
+      };
+      const utterance = new SpeechSynthesisUtterance(text);
+      activeUtterance = utterance;
+      activeSpeechFinish = finish;
+      utterance.lang = 'tr-TR';
+      utterance.volume = settings.voiceVolume;
+      if (speaker === 'ANLATICI') { utterance.rate = 0.94; utterance.pitch = 0.96; }
+      else if (speaker === 'ECE') { utterance.rate = 1.02; utterance.pitch = 1.10; }
+      else if (speaker === 'ARDA') { utterance.rate = 0.98; utterance.pitch = 0.88; }
+      else { utterance.rate = 0.96; utterance.pitch = 0.95; }
+      const selectedVoice = selectVoice(speaker);
+      if (selectedVoice) utterance.voice = selectedVoice;
+      utterance.onend = finish;
+      utterance.onerror = finish;
+      speechWatchdog = window.setTimeout(finish, Math.max(18000, wordCount * 900));
+      try {
+        speech.resume();
+        speech.speak(utterance);
+      } catch {
+        window.setTimeout(finish, fallbackDelay);
+      }
+    });
+  }
+
+  function dispose() {
+    cancelSpeech();
+    if (context) {
+      try { context.close(); } catch { /* Ignore browser audio shutdown errors. */ }
+      context = null;
+      effectsBus = null;
+    }
+    noiseBuffers.clear();
+  }
+
+  return {
+    unlock,
+    sound,
+    say,
+    cancelSpeech,
+    setEffectsEnabled,
+    setEffectsVolume,
+    setVoiceEnabled,
+    setVoiceVolume,
+    dispose,
+    getSettings: () => ({ ...settings })
+  };
 }
 
-/* YEREL KAYIT + HESAP VARSA BULUT KAYDI */
-const SAVE_KEY='hikayeland_son_isik_save_v3';
-function readSave(){try{const v=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(v&&typeof v.scene==='string')return v}catch(e){}return null}
-function refreshContinue(){const save=readSave(),button=$('continuePlay');if(button)button.style.display=save?'inline-flex':'none'}
-function saveProgress(){
- const payload={scene:currentScene,lives:Math.max(1,Math.min(7,lives)),inventory:inventory.slice(0,12),savedAt:Date.now(),version:3};
- try{localStorage.setItem(SAVE_KEY,JSON.stringify(payload))}catch(e){console.warn('Yerel kayıt yapılamadı:',e)}
- refreshContinue();
- if(window.saveCloudProgress)window.saveCloudProgress(payload).catch(e=>console.warn('Bulut kaydı tamamlanamadı:',e));
+function clamp(value, min, max) {
+  const number = Number(value);
+  return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : min;
 }
-window.applyCloudSave=function(payload){if(!payload||!scenes[payload.scene])return;const local=readSave();if(!local||Number(payload.savedAt||0)>Number(local.savedAt||0)){try{localStorage.setItem(SAVE_KEY,JSON.stringify(payload))}catch(e){}refreshContinue()}};
-refreshContinue();
 
-/* OYUN BAŞLAT / ÇIK */
-function startGame(resume=false){
- const saved=resume?readSave():null;running=true;lives=saved?Math.max(1,Math.min(7,Number(saved.lives)||7)):7;inventory=saved&&Array.isArray(saved.inventory)?saved.inventory.slice(0,12):[];inventoryUI();livesUI();$('settingsModal').classList.remove('show');$('exitModal').hidden=true;closeMenu();$('deathOverlay').classList.remove('show');$('game').style.display='flex';document.body.style.overflow='hidden';
- // Audio starts only after this user action, respecting browser autoplay rules.
- audioReady().then(()=>{}).catch(()=>{});
- updateAudioBuses();
- if(game.requestFullscreen)game.requestFullscreen().catch(()=>{});play(saved&&scenes[saved.scene]?saved.scene:'intro');
-}
-function exitGame(){
- if(!running)return;
- closeMenu();$('settingsModal').classList.remove('show');$('exitModal').hidden=false;
-}
-function cancelExit(){ $('exitModal').hidden=true; }
-function finishExit(shouldSave){
- if(!running)return;
- if(shouldSave)saveProgress();
- $('exitModal').hidden=true;invalidateScene();running=false;$('game').style.display='none';$('phonePOV').classList.remove('show');$('settingsModal').classList.remove('show');closeMenu();document.body.style.overflow='';
- if(window.speechSynthesis)speechSynthesis.cancel();
- if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
- updateAudioBuses();
-}
-document.addEventListener('fullscreenchange',()=>{if(running&&!document.fullscreenElement)$('game').style.display='flex'});
+  return { createAudioController };
+})();
 
-/* HİKÂYE: 15 SAHNE + İKİ AYRI SON. DİYALOGLAR SES TAMAMLANINCA İLERLER. */
+const { isValidSave, createStorage } = (() => {
+const SAVE_KEY = 'hikayeland_son_isik_save_v3';
+const SAVE_VERSION = 3;
+
+// Firebase bilgilerini kendi Firebase Web uygulamanın bilgileriyle değiştirebilirsin.
+const firebaseConfig = Object.freeze({
+  apiKey: 'FIREBASE_API_KEY',
+  authDomain: 'FIREBASE_AUTH_DOMAIN',
+  projectId: 'FIREBASE_PROJECT_ID',
+  appId: 'FIREBASE_APP_ID'
+});
+
+function isValidSave(save, scenes) {
+  if (!save || typeof save !== 'object' || Array.isArray(save)) return false;
+  if (save.version !== SAVE_VERSION) return false;
+  if (typeof save.scene !== 'string' || !Object.prototype.hasOwnProperty.call(scenes, save.scene)) return false;
+  if (!Number.isInteger(save.lives) || save.lives < 1 || save.lives > 7) return false;
+  if (!Array.isArray(save.inventory) || save.inventory.length > 12) return false;
+  if (!save.inventory.every((item) => typeof item === 'string' && item.length > 0 && item.length <= 60)) return false;
+  if (!Number.isFinite(Number(save.savedAt)) || Number(save.savedAt) <= 0) return false;
+  return true;
+}
+
+function createStorage({ getScenes, onStatus, onAccount, onCloudSave } = {}) {
+  let auth = null;
+  let database = null;
+  let currentUser = null;
+  let firebaseReady = false;
+  let firebaseInitPromise = null;
+
+  const scenes = () => (typeof getScenes === 'function' ? getScenes() : {});
+  const status = (message, isError = false) => onStatus?.(message, isError);
+  const account = (user) => {
+    currentUser = user || null;
+    onAccount?.(currentUser);
+  };
+  const configured = Object.values(firebaseConfig).every((value) =>
+    typeof value === 'string' && value.length > 5 && !value.startsWith('FIREBASE_')
+  );
+
+  function readLocal() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const save = JSON.parse(raw);
+      return isValidSave(save, scenes()) ? save : null;
+    } catch (error) {
+      console.warn('Kayıt okunamadı:', error);
+      return null;
+    }
+  }
+
+  function clearLocal() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (error) { console.warn('Yerel kayıt silinemedi:', error); }
+  }
+
+  function writeLocal(payload) {
+    const save = {
+      version: SAVE_VERSION,
+      scene: payload.scene,
+      lives: payload.lives,
+      inventory: payload.inventory,
+      savedAt: Number(payload.savedAt) || Date.now()
+    };
+    if (!isValidSave(save, scenes())) return false;
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+      return true;
+    } catch (error) {
+      console.warn('Yerel kayıt yazılamadı:', error);
+      status('Bu cihazda kayıt alanı kullanılamıyor. Tarayıcı depolama iznini kontrol et.', true);
+      return false;
+    }
+  }
+
+  async function initializeFirebase() {
+    if (firebaseInitPromise) return firebaseInitPromise;
+    if (!configured) {
+      account(null);
+      status('Bulut kayıtları için Firebase ayarları gerekir. Cihazındaki yerel kayıt açık.');
+      return null;
+    }
+    firebaseInitPromise = (async () => {
+      try {
+        const [appSdk, authSdk, firestoreSdk] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+        ]);
+        const app = appSdk.initializeApp(firebaseConfig);
+        auth = authSdk.getAuth(app);
+        database = firestoreSdk.getFirestore(app);
+        firebaseReady = true;
+        authSdk.onAuthStateChanged(auth, async (user) => {
+          account(user);
+          if (!user) {
+            status('Misafir kayıtları bu cihazda saklanır.');
+            return;
+          }
+          status('Hesap bağlandı. Bulut kaydı etkin.');
+          try {
+            const reference = firestoreSdk.doc(database, 'players', user.uid, 'saves', 'son-isik');
+            const snapshot = await firestoreSdk.getDoc(reference);
+            if (snapshot.exists()) {
+              const cloudSave = snapshot.data();
+              if (isValidSave(cloudSave, scenes())) onCloudSave?.(cloudSave);
+            }
+          } catch (error) {
+            console.error('Bulut kaydı okunamadı:', error);
+            status('Hesap açık; bulut kaydı okunamadı. Firestore kurallarını kontrol et.', true);
+          }
+        });
+        return { authSdk, firestoreSdk };
+      } catch (error) {
+        console.error('Firebase başlatılamadı:', error);
+        account(null);
+        status('Firebase başlatılamadı. Yerel kayıt çalışmaya devam ediyor.', true);
+        return null;
+      }
+    })();
+    return firebaseInitPromise;
+  }
+
+  async function save(payload) {
+    const normalized = {
+      version: SAVE_VERSION,
+      scene: payload.scene,
+      lives: Math.max(1, Math.min(7, Math.trunc(Number(payload.lives) || 1))),
+      inventory: Array.isArray(payload.inventory) ? payload.inventory.slice(0, 12) : [],
+      savedAt: Date.now()
+    };
+    const localSaved = writeLocal(normalized);
+    if (localSaved) status('Oyun ilerlemesi bu cihaza kaydedildi.');
+    if (firebaseReady && currentUser && database) {
+      try {
+        const sdk = await initializeFirebase();
+        if (sdk) {
+          const reference = sdk.firestoreSdk.doc(database, 'players', currentUser.uid, 'saves', 'son-isik');
+          await sdk.firestoreSdk.setDoc(reference, normalized, { merge: true });
+          status('Oyun ilerlemesi cihazına ve hesabına kaydedildi.');
+        }
+      } catch (error) {
+        console.warn('Bulut kaydı tamamlanamadı:', error);
+        status('Cihaz kaydı tamamlandı; bulut kaydı başarısız oldu.', true);
+      }
+    }
+    return localSaved;
+  }
+
+  function applyCloudSave(payload) {
+    if (!isValidSave(payload, scenes())) return false;
+    const local = readLocal();
+    if (!local || Number(payload.savedAt) > Number(local.savedAt)) {
+      return writeLocal(payload);
+    }
+    return false;
+  }
+
+  async function authAction(type, email = '', password = '') {
+    if (!configured) {
+      status('Google/e-posta girişi için önce Firebase Web App ayarlarını eklemelisin. Yerel kayıt kullanılabilir.', true);
+      return false;
+    }
+    const modules = await initializeFirebase();
+    if (!modules || !auth) {
+      status('Hesap sistemi şu anda başlatılamadı. Yerel kayıt açık.', true);
+      return false;
+    }
+    try {
+      if (type === 'google') {
+        await modules.authSdk.signInWithPopup(auth, new modules.authSdk.GoogleAuthProvider());
+      } else if (type === 'login') {
+        if (!email.trim() || password.length < 6) throw authError('invalid-input');
+        await modules.authSdk.signInWithEmailAndPassword(auth, email.trim(), password);
+      } else if (type === 'register') {
+        if (!email.trim() || password.length < 6) throw authError('invalid-input');
+        await modules.authSdk.createUserWithEmailAndPassword(auth, email.trim(), password);
+      } else if (type === 'logout') {
+        if (!currentUser) {
+          status('Şu anda açık bir hesap yok.');
+          return true;
+        }
+        await modules.authSdk.signOut(auth);
+      }
+      return true;
+    } catch (error) {
+      const messages = {
+        'auth/invalid-email': 'E-posta adresini kontrol et.',
+        'auth/weak-password': 'Şifre en az 6 karakter olmalı.',
+        'auth/email-already-in-use': 'Bu e-posta ile zaten hesap var.',
+        'auth/invalid-credential': 'E-posta veya şifre hatalı.',
+        'auth/popup-closed-by-user': 'Giriş penceresi kapatıldı.',
+        'auth/unauthorized-domain': 'Bu site Firebase Authentication > Authorized domains listesine eklenmeli.',
+        'auth/operation-not-allowed': 'Firebase Console bölümünde bu giriş yöntemi açılmalı.',
+        'invalid-input': 'Geçerli bir e-posta ve en az 6 karakterli şifre gir.'
+      };
+      status(messages[error.code] || messages[error.message] || `İşlem tamamlanamadı: ${error.message || 'Bilinmeyen hata'}`, true);
+      return false;
+    }
+  }
+
+  function authError(code) {
+    const error = new Error(code);
+    error.code = code;
+    return error;
+  }
+
+  async function googleSignIn() { return authAction('google'); }
+  async function emailSignIn(email, password) { return authAction('login', email, password); }
+  async function emailRegister(email, password) { return authAction('register', email, password); }
+  async function signOut() { return authAction('logout'); }
+
+  return {
+    read: readLocal,
+    clear: clearLocal,
+    save,
+    isValid: (save) => isValidSave(save, scenes()),
+    applyCloudSave,
+    initializeFirebase,
+    googleSignIn,
+    emailSignIn,
+    emailRegister,
+    signOut,
+    isConfigured: () => configured
+  };
+}
+
+  return { isValidSave, createStorage };
+})();
+
+const { createThreeScene } = (() => {
+const ROOM_PALETTES = {
+  hall: ['#687785', '#766f65', '#d1bc91'],
+  library: ['#75604f', '#74624f', '#c69b66'],
+  lockers: ['#85898c', '#877b6b', '#c2ad88'],
+  security: ['#444957', '#55515a', '#9b9bad'],
+  archive: ['#65564e', '#625144', '#b38b61'],
+  basement: ['#393b49', '#45434b', '#7e7785'],
+  storage: ['#51515a', '#514840', '#8f846d'],
+  lab: ['#536977', '#697a79', '#b1c3c7'],
+  tunnel: ['#343e49', '#4c4948', '#7b8289'],
+  exit: ['#6c8590', '#847c6d', '#d4bd91']
+};
+
+function createThreeScene({ host, stage, game }) {
+  const models = new Map();
+  const materials = new Map();
+  const geometries = new Map();
+  let renderer = null;
+  let scene = null;
+  let camera = null;
+  let clock = null;
+  let observer = null;
+  let frameId = 0;
+  let active = false;
+  let disposed = false;
+  let quality = 'medium';
+  let mobileGeometry = false;
+  let animationsEnabled = true;
+  let currentBg = 'hall';
+  let currentSceneKey = 'intro';
+  let lookX = 0;
+  let lookY = 1.15;
+  const cameraGoal = { x: 0, y: 3.4, z: 12, lookX: 0, lookY: 1.2, lookZ: 0 };
+  const room = { floor: null, backWall: null, sideLeft: null, sideRight: null, trim: null, props: null, panels: [] };
+
+  function getMaterial(color, roughness = 0.82, metalness = 0) {
+    const key = `${color}:${roughness}:${metalness}`;
+    if (!materials.has(key)) {
+      materials.set(key, new THREE.MeshStandardMaterial({ color, roughness, metalness }));
+    }
+    return materials.get(key);
+  }
+
+  function getBox(width, height, depth) {
+    const key = `box:${width}:${height}:${depth}`;
+    if (!geometries.has(key)) geometries.set(key, new THREE.BoxGeometry(width, height, depth));
+    return geometries.get(key);
+  }
+
+  function getSphere(segments = 18) {
+    const key = `sphere:${segments}`;
+    if (!geometries.has(key)) geometries.set(key, new THREE.SphereGeometry(1, segments, Math.max(8, Math.floor(segments * 0.7))));
+    return geometries.get(key);
+  }
+
+  function getCapsule(radius, length, radial = 8) {
+    const key = `capsule:${radius}:${length}:${radial}`;
+    if (!geometries.has(key)) geometries.set(key, new THREE.CapsuleGeometry(radius, length, 4, radial));
+    return geometries.get(key);
+  }
+
+  function addMesh(parent, geometry, material, position = [0, 0, 0], options = {}) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(position[0], position[1], position[2]);
+    if (options.rotation) mesh.rotation.set(...options.rotation);
+    if (options.scale) mesh.scale.set(...options.scale);
+    mesh.castShadow = options.castShadow ?? true;
+    mesh.receiveShadow = options.receiveShadow ?? true;
+    if (options.renderOrder !== undefined) mesh.renderOrder = options.renderOrder;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function box(parent, color, size, position, options = {}) {
+    return addMesh(parent, getBox(...size), getMaterial(color, options.roughness ?? 0.84, options.metalness ?? 0), position, options);
+  }
+
+  function sphere(parent, color, position, scale, segments = 18) {
+    const segmentCount = mobileGeometry ? Math.max(8, Math.floor(segments * 0.72)) : segments;
+    return addMesh(parent, getSphere(segmentCount), getMaterial(color, 0.8), position, { scale });
+  }
+
+  function capsule(parent, color, radius, length, position, options = {}) {
+    const requestedRadial = options.radial ?? 8;
+    const radial = mobileGeometry ? Math.max(5, Math.floor(requestedRadial * 0.75)) : requestedRadial;
+    return addMesh(parent, getCapsule(radius, length, radial), getMaterial(color, 0.86), position, options);
+  }
+
+  function createRoom() {
+    room.props = new THREE.Group();
+    scene.add(room.props);
+
+    // Floor plane and floor seams establish a visible ground plane for every scene.
+    room.floor = addMesh(
+      scene,
+      new THREE.PlaneGeometry(34, 24),
+      getMaterial('#766f65', 0.96),
+      [0, 0, -1.2],
+      { rotation: [-Math.PI / 2, 0, 0], castShadow: false }
+    );
+    for (let z = -10; z <= 8; z += 2.5) {
+      box(scene, '#6c6258', [30, 0.008, 0.018], [0, 0.006, z], { castShadow: false, receiveShadow: false });
+    }
+    for (let x = -12; x <= 12; x += 3) {
+      box(scene, '#6c6258', [0.014, 0.008, 20], [x, 0.006, -1], { castShadow: false, receiveShadow: false });
+    }
+
+    room.backWall = box(scene, '#687785', [28, 6.2, 0.22], [0, 3.1, -5.8], { castShadow: false });
+    room.sideLeft = box(scene, '#56616d', [0.22, 6.2, 14], [-9.6, 3.1, 1.1], { castShadow: false });
+    room.sideRight = box(scene, '#56616d', [0.22, 6.2, 14], [9.6, 3.1, 1.1], { castShadow: false });
+    room.trim = box(scene, '#b7a17f', [28, 0.16, 0.27], [0, 0.09, -5.63], { castShadow: false });
+
+    // Door, window, lockers, shelves and a monitor form a restrained 2.5D room set.
+    const decor = room.props;
+    const doorFrame = box(decor, '#b6a17e', [1.72, 3.0, 0.18], [6.1, 1.52, -5.55]);
+    doorFrame.castShadow = false;
+    box(decor, '#4f3d32', [1.42, 2.72, 0.12], [6.1, 1.43, -5.42]);
+    box(decor, '#987251', [1.25, 2.56, 0.08], [6.1, 1.43, -5.32]);
+    sphere(decor, '#d6b879', [6.55, 1.35, -5.23], [0.045, 0.045, 0.045], 12);
+
+    box(decor, '#c8b69a', [2.5, 2.2, 0.18], [-5.4, 2.75, -5.55]);
+    box(decor, '#7798a4', [2.28, 1.98, 0.08], [-5.4, 2.75, -5.42]);
+    box(decor, '#d5c3a3', [0.09, 2.05, 0.07], [-5.4, 2.75, -5.31], { castShadow: false });
+    box(decor, '#d5c3a3', [2.25, 0.08, 0.07], [-5.4, 2.75, -5.31], { castShadow: false });
+
+    for (let i = 0; i < 5; i += 1) {
+      const x = -8.35 + i * 0.62;
+      box(decor, '#45616c', [0.56, 2.15, 0.42], [x, 1.14, -4.9]);
+      box(decor, '#b7b09c', [0.04, 2.08, 0.035], [x + 0.25, 1.14, -4.66], { castShadow: false });
+      sphere(decor, '#d7c9a8', [x + 0.18, 1.15, -4.63], [0.026, 0.026, 0.026], 10);
+    }
+
+    for (let i = 0; i < 3; i += 1) {
+      const x = -7.2 + i * 0.56;
+      box(decor, '#624a3a', [0.46, 2.1, 0.4], [x, 1.1, -4.75]);
+      for (let shelf = 0; shelf < 3; shelf += 1) {
+        box(decor, '#b18d62', [0.43, 0.04, 0.36], [x, 0.56 + shelf * 0.62, -4.5]);
+      }
+    }
+
+    box(decor, '#343744', [2.5, 1.55, 0.18], [4.25, 2.85, -5.35]);
+    box(decor, '#161d29', [2.3, 1.35, 0.08], [4.25, 2.85, -5.22]);
+    box(decor, '#42636b', [1.9, 0.93, 0.025], [4.25, 2.85, -5.16], { castShadow: false });
+
+    for (let x = -4.8; x <= 4.8; x += 3.2) {
+      box(scene, '#b9ac94', [1.1, 0.035, 0.32], [x, 5.85, -3.4], { castShadow: false });
+    }
+    box(scene, '#d9c7a0', [1.3, 0.04, 0.42], [-2.2, 5.83, -3.35], { castShadow: false });
+  }
+
+  function createShadow(parent) {
+    const shadowMaterial = new THREE.MeshBasicMaterial({
+      color: '#15131b', transparent: true, opacity: 0.23, depthWrite: false
+    });
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.52, 24), shadowMaterial);
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.set(0, 0.004, 0.02);
+    shadow.renderOrder = 2;
+    parent.add(shadow);
+    return shadow;
+  }
+
+  function createFace(head, kind, skinColor) {
+    const eyes = [];
+    const brows = [];
+    const eyeWhite = getMaterial('#f4f1e9', 0.45);
+    const iris = getMaterial(kind === 'zombie' ? '#b3ae83' : '#594338', 0.38);
+    const pupil = getMaterial('#17151a', 0.3);
+    const brow = getMaterial(kind === 'ece' ? '#38241c' : '#3d2b25', 0.8);
+    const mouthMaterial = getMaterial('#48252a', 0.72);
+    const skin = getMaterial(skinColor, 0.84);
+
+    for (const side of [-1, 1]) {
+      const eye = new THREE.Group();
+      eye.position.set(side * 0.145, 0.03, 0.316);
+      head.add(eye);
+      sphere(eye, '#f4f1e9', [0, 0, 0], [0.073, 0.088, 0.032], 14);
+      sphere(eye, kind === 'zombie' ? '#b3ae83' : '#594338', [side * -0.008, -0.002, 0.031], [0.034, 0.046, 0.017], 12);
+      sphere(eye, '#17151a', [side * -0.008, -0.002, 0.046], [0.017, 0.027, 0.009], 10);
+      eyes.push(eye);
+
+      const browGroup = new THREE.Group();
+      browGroup.position.set(side * 0.145, 0.148, 0.322);
+      head.add(browGroup);
+      capsule(browGroup, kind === 'ece' ? '#38241c' : '#3d2b25', 0.018, 0.08, [0, 0, 0], { rotation: [0, 0, Math.PI / 2 + side * 0.08] });
+      brows.push(browGroup);
+    }
+
+    sphere(head, skinColor, [0, -0.035, 0.326], [0.04, 0.06, 0.035], 12);
+    const mouth = new THREE.Group();
+    mouth.position.set(0, -0.17, 0.326);
+    head.add(mouth);
+    const mouthShape = sphere(mouth, '#48252a', [0, 0, 0], [0.072, 0.014, 0.018], 14);
+    const smile = sphere(mouth, '#a55e62', [0, -0.012, 0.002], [0.064, 0.009, 0.012], 12);
+    smile.visible = false;
+    return { eyes, brows, mouth: mouthShape, smile };
+  }
+
+  function createHair(head, kind) {
+    const hairColor = kind === 'ece' ? '#34211d' : kind === 'zombie' ? '#353532' : '#4a3025';
+    sphere(head, hairColor, [0, 0.18, -0.035], [0.39, 0.29, 0.34], 16);
+    if (kind === 'ece') {
+      // Ece'nin saçları iki yanda omuz hizasına iner; yüzü kapatmaz.
+      capsule(head, hairColor, 0.10, 0.60, [-0.29, -0.38, -0.08]);
+      capsule(head, hairColor, 0.10, 0.60, [0.29, -0.38, -0.08]);
+      sphere(head, '#493027', [-0.14, 0.34, 0.21], [0.19, 0.10, 0.10], 14);
+      sphere(head, '#493027', [0.12, 0.32, 0.21], [0.18, 0.10, 0.10], 14);
+    } else if (kind === 'arda') {
+      sphere(head, hairColor, [0, 0.28, 0.035], [0.40, 0.18, 0.35], 16);
+      for (let i = 0; i < 5; i += 1) {
+        sphere(head, '#57382b', [-0.24 + i * 0.12, 0.32 + (i % 2) * 0.035, 0.22], [0.10, 0.15, 0.09], 12);
+      }
+    } else {
+      sphere(head, hairColor, [0, 0.31, 0.02], [0.40, 0.20, 0.34], 14);
+    }
+  }
+
+  function createCharacter(kind) {
+    const root = new THREE.Group();
+    scene.add(root);
+    const skin = kind === 'ece' ? '#d9a688' : kind === 'zombie' ? '#92977b' : '#d3a07b';
+    const jacket = kind === 'arda' ? '#694fa1' : kind === 'ece' ? '#347f82' : '#4b4642';
+    const pants = kind === 'arda' ? '#34465f' : kind === 'ece' ? '#343a47' : '#343239';
+    const shoes = kind === 'zombie' ? '#514844' : '#e7e4dc';
+    const trim = kind === 'arda' ? '#baa8e8' : kind === 'ece' ? '#b9ddd2' : '#9a8b7b';
+
+    // Legs are static: both shoe soles are exactly on y=0 and are never animated.
+    for (const side of [-1, 1]) {
+      const x = side * 0.19;
+      capsule(root, pants, 0.145, 0.34, [x, 0.82, 0], { radial: 8 });
+      capsule(root, pants, 0.115, 0.30, [x + side * 0.015, 0.36, 0.015], { radial: 8 });
+      box(root, '#24232b', [0.33, 0.035, 0.47], [x, 0.0175, 0.09], { castShadow: false });
+      box(root, shoes, [0.31, 0.12, 0.43], [x, 0.095, 0.075]);
+      box(root, trim, [0.06, 0.012, 0.18], [x, 0.157, 0.19], { castShadow: false });
+    }
+
+    const torso = new THREE.Group();
+    torso.position.set(0, 1.55, 0);
+    root.add(torso);
+    capsule(torso, jacket, kind === 'zombie' ? 0.37 : 0.36, 0.50, [0, 0.02, 0], { radial: 12 });
+    box(torso, trim, [0.025, 0.72, 0.025], [0, 0.03, 0.36], { castShadow: false });
+    box(torso, '#24232b', [0.64, 0.065, 0.32], [0, -0.48, 0]);
+    for (const side of [-1, 1]) {
+      box(torso, trim, [0.035, 0.44, 0.015], [side * 0.23, -0.08, 0.355], { castShadow: false });
+      box(torso, kind === 'ece' ? '#286a6d' : jacket, [0.13, 0.26, 0.04], [side * 0.17, 0.20, 0.33]);
+    }
+    if (kind === 'ece') {
+      box(torso, '#e4dac8', [0.30, 0.44, 0.035], [0, 0.23, 0.35], { castShadow: false });
+      box(torso, '#b9ddd2', [0.022, 0.61, 0.025], [0, 0.02, 0.38], { castShadow: false });
+    } else if (kind === 'arda') {
+      sphere(torso, '#45346b', [0, 0.50, -0.10], [0.32, 0.26, 0.20], 14);
+    } else {
+      box(torso, '#594d43', [0.20, 0.16, 0.03], [0.19, 0.10, 0.35]);
+    }
+
+    // Arms rotate slightly at the shoulders, never at the feet or legs.
+    const arms = [];
+    for (const side of [-1, 1]) {
+      const arm = new THREE.Group();
+      arm.position.set(side * 0.40, 0.47, 0);
+      torso.add(arm);
+      capsule(arm, jacket, 0.12, 0.38, [0, -0.20, 0], { radial: 8 });
+      capsule(arm, jacket, 0.105, 0.28, [side * 0.015, -0.55, 0.015], { radial: 8 });
+      sphere(arm, skin, [side * 0.015, -0.78, 0.025], [0.10, 0.12, 0.09], 12);
+      box(arm, trim, [0.22, 0.06, 0.20], [0, -0.43, 0], { castShadow: false });
+      arm.rotation.z = side * 0.045;
+      arms.push(arm);
+    }
+
+    capsule(root, skin, 0.105, 0.17, [0, 2.29, 0]);
+    const head = new THREE.Group();
+    head.position.set(0, 2.52, 0);
+    root.add(head);
+    sphere(head, skin, [0, 0, 0], [0.365, 0.43, 0.33], 20);
+    for (const side of [-1, 1]) sphere(head, skin, [side * 0.35, -0.045, 0.01], [0.075, 0.11, 0.07], 12);
+    createHair(head, kind);
+    const face = createFace(head, kind, skin);
+    const shadow = createShadow(root);
+    const model = {
+      kind, root, torso, head, face, arms, shadow,
+      baseX: 0, depthZ: 1, talking: false, faceMode: 'normal', look: 0,
+      blinkAt: 2 + Math.random() * 2, blinkUntil: 0,
+      phase: kind === 'ece' ? 1.1 : kind === 'zombie' ? 2.0 : 0,
+      mode: 'idle'
+    };
+    root.position.set(0, 0, 1);
+    models.set(kind, model);
+    return model;
+  }
+
+  function createLighting() {
+    scene.add(new THREE.HemisphereLight(0xd4e3ee, 0x332a2d, 1.9));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.33));
+    const key = new THREE.DirectionalLight(0xffe4c3, 2.3);
+    key.position.set(-3.5, 7, 5);
+    key.castShadow = true;
+    key.shadow.mapSize.set(768, 768);
+    key.shadow.camera.left = -9;
+    key.shadow.camera.right = 9;
+    key.shadow.camera.top = 8;
+    key.shadow.camera.bottom = -3;
+    key.shadow.bias = -0.0004;
+    key.shadow.normalBias = 0.025;
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0x91a5c8, 1.1);
+    fill.position.set(4, 4, -4);
+    scene.add(fill);
+  }
+
+  function screenX(normalized, depthZ) {
+    const distance = Math.max(1, camera.position.distanceTo(new THREE.Vector3(cameraGoal.lookX, 0, depthZ)));
+    const halfWidth = distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+    return cameraGoal.lookX + (normalized - 0.5) * 2 * halfWidth * 0.82;
+  }
+
+  function layoutCharacters() {
+    if (!camera || !stage.clientWidth || !stage.clientHeight) return;
+    const mobile = stage.clientWidth < 560;
+    const security = stage.dataset.scene === 'security';
+    const positions = security
+      ? { arda: mobile ? 0.18 : 0.17, ece: mobile ? 0.48 : 0.43, zombie: 0.91 }
+      : { arda: mobile ? 0.30 : 0.34, ece: mobile ? 0.72 : 0.68, zombie: 0.91 };
+
+    for (const [id, model] of models) {
+      const isSecurityZombie = security && id === 'zombie';
+      const depth = id === 'zombie' ? (security ? -4.1 : -3.2) : 1.0;
+      model.depthZ = depth;
+      model.baseX = screenX(positions[id], depth);
+      model.root.position.set(model.baseX, 0, depth);
+      model.root.scale.setScalar(id === 'zombie' ? (isSecurityZombie ? 0.50 : 0.66) : 1);
+      model.root.rotation.set(0, 0, 0);
+    }
+  }
+
+  function setRoomPalette(bg) {
+    currentBg = ROOM_PALETTES[bg] ? bg : 'hall';
+    const [wall, floor, trim] = ROOM_PALETTES[currentBg];
+    scene.background = new THREE.Color(wall);
+    room.backWall.material.color.set(wall);
+    room.sideLeft.material.color.set(wall);
+    room.sideRight.material.color.set(wall);
+    room.floor.material.color.set(floor);
+    room.trim.material.color.set(trim);
+    room.props.visible = true;
+    const dark = ['security', 'basement', 'tunnel', 'storage'].includes(currentBg);
+    scene.fog.color.set(dark ? '#20222a' : '#30313b');
+    scene.fog.near = dark ? 13 : 17;
+    scene.fog.far = dark ? 29 : 36;
+  }
+
+  function setCamera(type = 'wide') {
+    const goals = {
+      wide: [0, 3.4, 12, 0, 1.2, 0],
+      left: [-0.42, 3.35, 11.4, -0.22, 1.18, 0],
+      right: [0.42, 3.35, 11.4, 0.22, 1.18, 0],
+      close: [0, 3.2, 10.2, 0, 1.2, 0],
+      follow: [-0.28, 3.35, 11.0, -0.15, 1.18, 0],
+      pickup: [-0.5, 3.05, 10.6, -0.35, 0.92, 0],
+      tension: [0.28, 3.3, 10.8, 0.16, 1.16, 0],
+      low: [0, 3.0, 11.2, 0, 0.98, 0]
+    };
+    const target = goals[type] || goals.wide;
+    [cameraGoal.x, cameraGoal.y, cameraGoal.z, cameraGoal.lookX, cameraGoal.lookY, cameraGoal.lookZ] = target;
+  }
+
+  function resize() {
+    if (!renderer || disposed) return;
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    if (!width || !height) return;
+    const mobile = width < 560;
+    const dpr = Math.min(window.devicePixelRatio || 1, quality === 'high' ? (mobile ? 1.15 : 1.4) : quality === 'medium' ? 1 : 0.78);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    layoutCharacters();
+    applyQuality();
+  }
+
+  function applyQuality() {
+    if (!renderer || !scene) return;
+    const mobile = stage.clientWidth < 560;
+    renderer.shadowMap.enabled = quality !== 'low' && !mobile;
+    const key = scene.children.find((child) => child.isDirectionalLight && child.castShadow);
+    if (key) {
+      const size = quality === 'high' && !mobile ? 1024 : 512;
+      if (key.shadow.mapSize.x !== size) {
+        key.shadow.mapSize.set(size, size);
+        if (key.shadow.map) key.shadow.map.dispose();
+        key.shadow.map = null;
+      }
+    }
+  }
+
+  function init() {
+    if (renderer && !disposed) return true;
+    disposed = false;
+    if (!host || !stage || !game || !('WebGLRenderingContext' in window)) return false;
+    try {
+      mobileGeometry = stage.clientWidth < 560;
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: stage.clientWidth > 560, powerPreference: 'low-power' });
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      renderer.domElement.setAttribute('aria-hidden', 'true');
+      host.replaceChildren(renderer.domElement);
+      scene = new THREE.Scene();
+      scene.fog = new THREE.Fog('#30313b', 17, 36);
+      camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
+      camera.position.set(cameraGoal.x, cameraGoal.y, cameraGoal.z);
+      camera.lookAt(0, cameraGoal.lookY, 0);
+      clock = new THREE.Clock();
+      createLighting();
+      createRoom();
+      createCharacter('arda');
+      createCharacter('ece');
+      createCharacter('zombie');
+      observer = new ResizeObserver(resize);
+      observer.observe(stage);
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      setRoomPalette(stage.dataset.scene || 'hall');
+      game.classList.add('three-ready');
+      return true;
+    } catch (error) {
+      console.error('2.5D katman başlatılamadı; SVG yedek görünümü kullanılacak.', error);
+      dispose();
+      return false;
+    }
+  }
+
+  function animate() {
+    if (!active || disposed || !renderer || !scene || !camera) return;
+    frameId = requestAnimationFrame(animate);
+    if (document.hidden || game.style.display === 'none') return;
+    const delta = Math.min(clock.getDelta(), 0.04);
+    const time = clock.elapsedTime;
+    for (const model of models.values()) {
+      if (!model.root.visible) continue;
+      // Root Y is locked at zero every frame. Static lower legs and soles never lift.
+      model.root.position.y = 0;
+      model.root.position.x = model.baseX;
+      model.torso.rotation.x = 0;
+      model.torso.rotation.z = THREE.MathUtils.damp(
+        model.torso.rotation.z,
+        animationsEnabled ? Math.sin(time * 0.65 + model.phase) * 0.006 : 0,
+        5,
+        delta
+      );
+      model.head.rotation.y = THREE.MathUtils.damp(
+        model.head.rotation.y,
+        model.look + (animationsEnabled ? Math.sin(time * 0.28 + model.phase) * 0.012 : 0),
+        4,
+        delta
+      );
+      const emotion = model.faceMode;
+      const browOffset = emotion === 'scared' ? 0.13 : emotion === 'worried' ? 0.08 : emotion === 'happy' ? -0.035 : 0;
+      model.face.brows[0].rotation.z = THREE.MathUtils.damp(model.face.brows[0].rotation.z, Math.PI / 2 + browOffset, 6, delta);
+      model.face.brows[1].rotation.z = THREE.MathUtils.damp(model.face.brows[1].rotation.z, Math.PI / 2 - browOffset, 6, delta);
+      const eyeScale = emotion === 'scared' ? 1.08 : 1;
+      for (const eye of model.face.eyes) {
+        eye.scale.y = THREE.MathUtils.damp(eye.scale.y, eyeScale, 8, delta);
+        if (time > model.blinkAt && time < model.blinkUntil) eye.scale.y = 0.08;
+      }
+      if (time > model.blinkAt && model.blinkUntil === 0) model.blinkUntil = time + 0.12;
+      if (model.blinkUntil && time >= model.blinkUntil) {
+        model.blinkUntil = 0;
+        model.blinkAt = time + 2.5 + Math.random() * 3;
+      }
+      const mouthOpen = model.talking ? (Math.sin(time * 15) + 1) * 0.5 : 0;
+      model.face.mouth.scale.y = THREE.MathUtils.damp(model.face.mouth.scale.y, 0.014 + mouthOpen * 0.06, 14, delta);
+      model.face.smile.visible = emotion === 'happy';
+    }
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, cameraGoal.x, 3, delta);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, cameraGoal.y, 3, delta);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, cameraGoal.z, 3, delta);
+    lookX = THREE.MathUtils.damp(lookX, cameraGoal.lookX, 3, delta);
+    lookY = THREE.MathUtils.damp(lookY, cameraGoal.lookY, 3, delta);
+    camera.lookAt(lookX, lookY, cameraGoal.lookZ);
+    renderer.render(scene, camera);
+  }
+
+  function start() {
+    if (!init()) return false;
+    if (active) return true;
+    active = true;
+    clock.start();
+    frameId = requestAnimationFrame(animate);
+    return true;
+  }
+
+  function stop() {
+    active = false;
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = 0;
+  }
+
+  function dispose() {
+    stop();
+    disposed = true;
+    observer?.disconnect();
+    observer = null;
+    window.removeEventListener('resize', resize);
+    if (scene) {
+      const seenGeometries = new Set();
+      const seenMaterials = new Set();
+      scene.traverse((object) => {
+        if (object.geometry && !seenGeometries.has(object.geometry)) {
+          seenGeometries.add(object.geometry);
+          object.geometry.dispose();
+        }
+        const objectMaterials = Array.isArray(object.material) ? object.material : [object.material];
+        for (const material of objectMaterials) {
+          if (material && !seenMaterials.has(material)) {
+            seenMaterials.add(material);
+            material.dispose();
+          }
+        }
+      });
+    }
+    renderer?.dispose();
+    renderer?.domElement?.remove();
+    renderer = null;
+    scene = null;
+    camera = null;
+    clock = null;
+    materials.clear();
+    geometries.clear();
+    models.clear();
+    host?.replaceChildren();
+    game?.classList.remove('three-ready');
+  }
+
+  function setScene(key, bg, eceVisible) {
+    if (!scene) return;
+    currentSceneKey = key;
+    setRoomPalette(bg);
+    const zombieVisible = stage.classList.contains('show-zombie');
+    const arda = models.get('arda');
+    const ece = models.get('ece');
+    const zombie = models.get('zombie');
+    if (arda) arda.root.visible = true;
+    if (ece) ece.root.visible = Boolean(eceVisible) || stage.classList.contains('show-ece');
+    if (zombie) zombie.root.visible = zombieVisible;
+    layoutCharacters();
+  }
+
+  function setMotion(id, type, enabled = true) {
+    const model = models.get(id);
+    if (!model) return;
+    model.mode = enabled ? type : 'idle';
+    if (type === 'look') model.look = id === 'ece' ? 0.12 : -0.12;
+    else if (type === 'hide') model.look = -0.08;
+    else model.look = 0;
+    if (id === 'zombie') model.root.visible = stage.classList.contains('show-zombie');
+    if (id === 'ece' && (stage.classList.contains('show-ece') || type === 'emerge')) model.root.visible = true;
+    if (!enabled) {
+      model.torso.rotation.set(0, 0, 0);
+      for (const arm of model.arms) arm.rotation.z = 0;
+    }
+    // Only arms can make small gestures; legs and root height are never animated.
+    if (enabled && type === 'reach') model.arms[1].rotation.z = -0.10;
+    else if (enabled && type === 'hide') model.arms[0].rotation.z = 0.08;
+    else if (enabled && type === 'emerge') model.arms[0].rotation.z = -0.06;
+    else model.arms.forEach((arm, index) => { arm.rotation.z = index === 0 ? -0.045 : 0.045; });
+  }
+
+  function setFace(id, type) {
+    const model = models.get(id);
+    if (model) model.faceMode = type || 'normal';
+  }
+
+  function setTalking(id) {
+    for (const [key, model] of models) model.talking = key === id;
+  }
+
+  function setQuality(value) {
+    quality = ['low', 'medium', 'high'].includes(value) ? value : 'medium';
+    resize();
+  }
+
+  function setAnimationsEnabled(enabled) {
+    animationsEnabled = Boolean(enabled);
+    if (!animationsEnabled) {
+      for (const model of models.values()) {
+        model.torso.rotation.z = 0;
+        model.head.rotation.y = model.look;
+      }
+    }
+  }
+
+  function setZombieVisible(visible) {
+    const zombie = models.get('zombie');
+    if (zombie) zombie.root.visible = Boolean(visible);
+  }
+
+  return {
+    start,
+    stop,
+    dispose,
+    setScene,
+    setMotion,
+    setFace,
+    setTalking,
+    setCamera,
+    setQuality,
+    setAnimationsEnabled,
+    setZombieVisible,
+    isReady: () => Boolean(renderer && !disposed),
+    getSceneKey: () => currentSceneKey
+  };
+}
+
+  return { createThreeScene };
+})();
+
 const scenes={
  intro:{title:'SON IŞIK • 01',place:'OKUL KORİDORU',bg:'hall',beats:[
   {s:'ANLATICI',t:'Saat 18.42. Son ders bitmişti. Okulun koridorları neredeyse tamamen boşalmıştı. Arda, çantasını omzuna takıp sınıfın kapısını kapattı.',cam:'wide'},
@@ -751,360 +1815,696 @@ const scenes={
  ],options:[{label:'Hikâyeyi yeniden başlat',next:'intro',restart:true}]}
 };
 
-async function play(key){
- const token=++sceneToken;stopChoiceTimer();if(window.speechSynthesis)speechSynthesis.cancel();
- const s=scenes[key];if(!s)return;currentScene=key;resolvingChoice=false;
- choicesBox.classList.remove('show');choicesBox.innerHTML='';$('choiceHeader').classList.remove('show');$('timerHud').style.display='none';
- phonePOV.classList.remove('show');$('deathOverlay').classList.remove('show');$('pickupPop').classList.remove('show');$('progress').style.width='0%';
- $('chapter').textContent=s.title;$('location').textContent=s.place;stage.dataset.scene=s.bg;if(key==='security'||key==='cameraZoom'||key==='gardenCam')stage.dataset.scene='security';stage.classList.toggle('show-ece',!!s.ece);stage.classList.remove('show-zombie');
- $('closet').classList.remove('open');$('ece').classList.remove('emerging');camera('wide');if(window.setThreeScene)window.setThreeScene(key,stage.dataset.scene,!!s.ece);face('arda','normal');face('ece','normal');
- ['arda','ece','zombie'].forEach(id=>motion(id,'idle'));
- $('keyItem').classList.remove('taken');$('keyItem').style.display=(key==='archive'&&inventory.includes('Arşiv anahtarı'))?'none':'';
- if(key==='archive'&&inventory.includes('Arşiv anahtarı')){
-  // Anahtar daha önce alındıysa tekrar alma hareketi oynatılmaz.
-  $('keyItem').style.display='none';
- }
- for(let i=0;i<s.beats.length;i++){
-  if(token!==sceneToken||!running)return;
-  const b=s.beats[i];if(b.cam)camera(b.cam);if(b.a)action(b.a);if(b.face&&b.actor)face(b.actor,b.face);
-  setLine(b.s,b.t,b.actor);
-  await voiceLine(b.t,b.s,token);
-  clearTalking();if(b.a==='walk'||b.a==='run')motion('arda','idle');if(token!==sceneToken||!running)return;
-  if(b.pause)await wait(b.pause);else await wait(450);
-  $('progress').style.width=Math.round((i+1)/s.beats.length*100)+'%';
- }
- if(token!==sceneToken||!running)return;
- camera('wide');setLine('ANLATICI','Şimdi ne yapmak istersin?',null);await voiceLine('Şimdi ne yapmak istersin?','ANLATICI',token);
- if(token!==sceneToken||!running)return;showChoices(s.options);
-}
-function showChoices(options){
- choicesBox.innerHTML='';options.forEach(option=>{const b=document.createElement('button');b.className='choice';b.textContent=option.label;b.addEventListener('click',()=>{
-  if(resolvingChoice||!choicesBox.classList.contains('show'))return;stopChoiceTimer();choicesBox.classList.remove('show');sound('click');
-  if(option.safe===false)handleDeath(option.fail||'Yanlış seçim yaptın. Zombi sana yaklaştı.');else if(option.restart){lives=7;inventory=[];inventoryUI();livesUI();play(option.next)}else play(option.next);
- });choicesBox.appendChild(b)});
- choicesBox.classList.add('show');startChoiceTimer();
-}
-function startChoiceTimer(){
- stopChoiceTimer();choiceRemaining=15;$('timerHud').textContent='15';$('choiceTimer').textContent='15';$('timerHud').classList.remove('warning');$('choiceTimer').classList.remove('warning');$('timerHud').style.display='inline-block';$('choiceHeader').classList.add('show');
- choiceInterval=setInterval(()=>{if($('settingsModal').classList.contains('show')||!$('exitModal').hidden)return;choiceRemaining--;const warning=choiceRemaining<=5;$('timerHud').textContent=String(choiceRemaining);$('choiceTimer').textContent=String(choiceRemaining);$('timerHud').classList.toggle('warning',warning);$('choiceTimer').classList.toggle('warning',warning);$('progress').style.width=((15-choiceRemaining)/15*100)+'%';if(choiceRemaining<=0){stopChoiceTimer();handleDeath('Karar vermek için süren doldu. Koridordaki zombi sana doğru yaklaştı.')}},1000);
-}
-function stopChoiceTimer(){if(choiceInterval){clearInterval(choiceInterval);choiceInterval=null}$('timerHud').style.display='none';$('choiceHeader').classList.remove('show')}
-async function handleDeath(reason){
- if(resolvingChoice||!running)return;resolvingChoice=true;stopChoiceTimer();const token=++sceneToken;if(window.speechSynthesis)speechSynthesis.cancel();
- choicesBox.classList.remove('show');stage.classList.add('show-zombie');motion('zombie','approach');camera('tension');sound('death');setLine('ANLATICI',reason,null);
- await voiceLine(reason,'ANLATICI',token);if(token!==sceneToken||!running)return;
- await wait(700);if(token!==sceneToken||!running)return;
- lives=Math.max(0,lives-1);livesUI();$('deathTitle').textContent=lives?'YAKALANDIN':'7 HAKKIN BİTTİ';$('deathText').textContent=lives?'Bir hakkını kaybettin. Aynı sahnede seçenekleri yeniden deneyebilirsin. Kalan hak: '+lives:'Yedi hakkın da bitti. Hikâye en baştan başlıyor.';$('deathOverlay').classList.add('show');
- await wait(1900);if(token!==sceneToken||!running)return;$('deathOverlay').classList.remove('show');
- if(lives===0){inventory=[];inventoryUI();lives=7;livesUI();resolvingChoice=false;play('intro');return}
- stage.classList.remove('show-zombie');motion('zombie','idle');motion('arda','idle');camera('wide');const retry='Aynı sahneye geri döndün. Bu kez başka bir seçim yap.';setLine('ANLATICI',retry,null);await voiceLine(retry,'ANLATICI',token);if(token!==sceneToken||!running)return;resolvingChoice=false;showChoices(scenes[currentScene].options);
-}
-</script>
+const $ = (id) => {
+  const element = document.getElementById(id);
+  if (!element) throw new Error(`Eksik HTML öğesi: #${id}`);
+  return element;
+};
+const optional = (id) => document.getElementById(id);
+const game = $('game');
+const stage = $('stage');
+const world = $('world');
+const choicesBox = $('choices');
+const phonePOV = $('phonePOV');
+const audio = createAudioController();
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+// Hikâyenin değişebilir tüm durumu tek bir yerde tutulur.
+const state = {
+  scene: 'intro',
+  lives: 7,
+  inventory: [],
+  quality: 'medium',
+  running: false,
+  resolvingChoice: false,
+  sceneToken: 0,
+  animationsEnabled: !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+  choiceRemaining: 15,
+  choiceInterval: null,
+  activeOptions: [],
+  currentActor: null,
+  threeAvailable: false,
+  scene3D: null,
+  pausedByDialog: false
+};
 
-/* THREE.JS 3D KARAKTERLER: EKLEMLİ İSKELET, YÜZ, SAÇ, KIYAFET VE GERÇEK GÖLGE */
-const host=document.getElementById('threeLayer');
-const game=document.getElementById('game');
-const stage=document.getElementById('stage');
-const models={};
-let renderer,scene,camera,clock;
-let lastW=0,lastH=0,lookCurrentX=0,lookCurrentY=1.35;
-const cameraGoal={x:0,y:3.35,z:10,lookX:0,lookY:1.15,lookZ:0};
-const tempColor=new THREE.Color();
-const mats={};
-function material(color,roughness=.78,metalness=0){const key=[color,roughness,metalness].join(':');return mats[key]||(mats[key]=new THREE.MeshStandardMaterial({color,roughness,metalness}));}
-function addMesh(parent,geometry,mat,position=[0,0,0],scale=null){const m=new THREE.Mesh(geometry,mat);m.position.set(...position);if(scale)m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
-function sphere(parent,mat,pos,scale,segments=20){return addMesh(parent,new THREE.SphereGeometry(1,segments,Math.max(12,Math.floor(segments*.7))),mat,pos,scale);}
-function capsule(parent,mat,r=.13,length=.42,pos=[0,0,0]){return addMesh(parent,new THREE.CapsuleGeometry(r,length,5,10),mat,pos);}
-function makeLimb(parent,cloth,skin,isArm=false){
- const pivot=new THREE.Group();parent.add(pivot);
- capsule(pivot,cloth,isArm?.125:.155,isArm?.40:.44,[0,-.24,0]);
- const elbow=new THREE.Group();elbow.position.y=-.49;pivot.add(elbow);
- sphere(elbow,cloth,[0,0,0],[isArm?.13:.15,isArm?.13:.15,isArm?.13:.15],16);
- capsule(elbow,cloth,isArm?.105:.125,isArm?.39:.43,[0,-.23,0]);
- if(isArm){sphere(elbow,skin,[0,-.47,.015],[.105,.12,.09],16);}
- else{
-  const foot=new THREE.Group();foot.position.set(0,-.47,.045);elbow.add(foot);
-  sphere(foot,material('#242532'),[0,-.015,.045],[.155,.10,.27],18);
-  sphere(foot,material('#d8d8df'),[0,-.055,.14],[.145,.055,.16],16);
- }
- return {pivot,elbow};
-}
-function addHairStrand(parent,mat,x,y,z,lean=0,len=.55,r=.09){
- const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=lean;parent.add(g);
- capsule(g,mat,r,len,[0,-len*.25,0]);
- sphere(g,mat,[0,-len*.5,0],[r*1.02,r*1.03,r*1.02],14);
- return g;
-}
-function makeHair(head,kind){
- const hair=material(kind==='ece'?'#342019':kind==='zombie'?'#292725':'#493024',.9);
- const cap=sphere(head,hair,[0,.18,-.035],[.405,.31,.385],24);
- if(kind==='ece'){
-  // Ece: katmanlı, omuz hizasına inen kestane rengi saç
-  capsule(head,hair,.31,.69,[0,-.28,-.20]);
-  addHairStrand(head,hair,-.33,-.02,.015,-.10,.72,.095);
-  addHairStrand(head,hair,.33,-.05,.015,.13,.68,.095);
-  addHairStrand(head,hair,-.29,-.37,-.015,.06,.34,.075);
-  addHairStrand(head,hair,.29,-.38,-.015,-.07,.32,.075);
-  sphere(head,material('#573528'),[-.13,.35,.22],[.20,.10,.12],18);
-  sphere(head,material('#573528'),[.11,.32,.22],[.19,.10,.12],18);
- }else if(kind==='arda'){
-  // Arda: kısa, hacimli ve ayrı tutamlı saç
-  sphere(head,hair,[0,.29,.02],[.42,.20,.38],22);
-  for(let i=0;i<5;i++){
-   const x=-.27+i*.13;
-   const lock=sphere(head,hair,[x,.31+(i%2)*.045,.25],[.11,.19,.10],14);
-   lock.rotation.z=(i-2)*-.12;
+class SceneRunner {
+  constructor(audioController) {
+    this.audio = audioController;
+    this.token = 0;
+    this.timeouts = new Map();
+    this.intervals = new Set();
   }
-  sphere(head,material('#6b4936'),[-.19,.37,.13],[.13,.065,.09],16);
- }else{
-  sphere(head,hair,[0,.33,.02],[.42,.22,.36],18);
-  for(let i=0;i<4;i++)sphere(head,material('#3c3935'),[-.25+i*.16,.43+(i%2)*.04,.12],[.11,.12,.12],12);
- }
-}
-function makeFace(head,kind,skin){
- const eyeWhite=material('#f4f0e9',.38),iris=material(kind==='zombie'?'#b8b48a':'#48352e',.32),pupil=material('#17151b',.25),brow=material(kind==='ece'?'#3b241b':'#38251e'),mouth=material('#572d35'),lip=material('#9b5961');
- const eyes=[];const brows=[];
- for(const side of [-1,1]){
-  const eye=new THREE.Group();eye.position.set(side*.145,.035,.321);head.add(eye);
-  sphere(eye,eyeWhite,[0,0,0],[.078,.092,.045],18);
-  sphere(eye,iris,[side*-.006,-.003,.038],[.039,.051,.022],16);
-  sphere(eye,pupil,[side*-.006,-.003,.054],[.019,.029,.012],12);
-  sphere(eye,material('#ffffff',.2),[-.014,.018,.066],[.009,.011,.006],10);
-  eyes.push(eye);
-  const browGroup=new THREE.Group();browGroup.position.set(side*.145,.16,.329);head.add(browGroup);
-  capsule(browGroup,brow,.022,.09,[0,0,0]);browGroup.rotation.z=Math.PI/2+side*.10;brows.push(browGroup);
- }
- sphere(head,skin,[0,-.035,.33],[.046,.068,.055],14);
- const mouthGroup=new THREE.Group();mouthGroup.position.set(0,-.185,.331);head.add(mouthGroup);
- const mouthMesh=sphere(mouthGroup,mouth,[0,0,0],[.082,.018,.025],16);
- const lowerLip=sphere(mouthGroup,lip,[0,-.026,.002],[.067,.009,.012],14);lowerLip.visible=false;
- const smile=sphere(mouthGroup,lip,[0,-.014,.002],[.073,.012,.018],14);smile.visible=false;
- return {eyes,brows,mouth:mouthMesh,lowerLip,smile};
-}
-function makeCharacter(kind){
- const root=new THREE.Group();scene.add(root);
- const skinColor=kind==='ece'?'#dba989':kind==='zombie'?'#969a79':'#d6a27e';
- const skin=material(skinColor,.8),jacket=material(kind==='arda'?'#674ca3':kind==='ece'?'#347d80':'#494640',.84),shirt=material(kind==='ece'?'#e0d7c7':kind==='arda'?'#33294d':'#6a5148');
- const pants=material(kind==='arda'?'#34445f':kind==='ece'?'#343947':'#343239',.9),sole=material('#252530'),shoe=material(kind==='zombie'?'#473d39':'#e6e2dc'),trim=material(kind==='arda'?'#bba7eb':kind==='ece'?'#b8ded4':'#8f8170',.67,.08);
- const torso=new THREE.Group();torso.position.y=1.63;root.add(torso);
- capsule(torso,jacket,kind==='zombie'?.39:.365,.66,[0,.12,0]);
- // Jacket lapels, seams, zip and pocket details
- const zipper=addMesh(torso,new THREE.BoxGeometry(.025,.76,.025),trim,[0,.12,.371]);
- for(const side of [-1,1]){
-  const lapel=addMesh(torso,new THREE.BoxGeometry(.12,.36,.035),kind==='arda'?material('#49366f'):kind==='ece'?material('#245e63'):material('#554a40'),[side*.115,.39,.34]);lapel.rotation.z=side*-.18;
-  const pocket=addMesh(torso,new THREE.BoxGeometry(.16,.12,.025),trim,[side*.19,-.12,.34]);
- }
- if(kind==='ece'){
-  addMesh(torso,new THREE.BoxGeometry(.32,.48,.022),shirt,[0,.32,.35]);
-  addMesh(torso,new THREE.BoxGeometry(.025,.64,.026),trim,[0,.08,.383]);
- }else if(kind==='arda'){
-  const hood=sphere(torso,material('#46356e'),[0,.55,-.10],[.33,.30,.20],18);
-  addMesh(torso,new THREE.BoxGeometry(.025,.52,.025),trim,[0,-.02,.375]);
- }
- // Belt, seams and cuffs
- addMesh(torso,new THREE.BoxGeometry(.62,.075,.35),material('#242331'),[0,-.34,.015]);
- for(const side of [-1,1])addMesh(torso,new THREE.BoxGeometry(.035,.48,.012),trim,[side*.23,-.04,.364]);
- // Legs with separate knees and feet
- const hip=new THREE.Group();hip.position.set(0,1.06,0);root.add(hip);
- const leftLeg=makeLimb(hip,pants,skin,false);leftLeg.pivot.position.x=-.19;
- const rightLeg=makeLimb(hip,pants,skin,false);rightLeg.pivot.position.x=.19;
- // Arms are attached to the shoulder line and pivot at the shoulder
- const armL=makeLimb(torso,jacket,skin,true);armL.pivot.position.set(-.43,.49,0);armL.pivot.rotation.z=-.07;
- const armR=makeLimb(torso,jacket,skin,true);armR.pivot.position.set(.43,.49,0);armR.pivot.rotation.z=.07;
- // Cuffs and hands add a clean joint transition
- for(const a of [armL,armR]){
-  capsule(a.pivot,trim,.126,.06,[0,-.46,0]);
- }
- const neck=capsule(root,skin,.12,.19,[0,2.36,0]);
- const headPivot=new THREE.Group();headPivot.position.set(0,2.60,0);root.add(headPivot);
- sphere(headPivot,skin,[0,0,0],[.38,.45,.35],26);
- for(const side of [-1,1])sphere(headPivot,skin,[side*.375,-.05,.015],[.085,.12,.075],16);
- makeHair(headPivot,kind);
- const face=makeFace(headPivot,kind,skin);
- // Soft clothing details: stitch rows, shoulder panels and jacket hem
- for(const side of [-1,1]){
-  const shoulder=sphere(torso,kind==='ece'?material('#3f8f91'):jacket,[side*.34,.47,.02],[.18,.18,.23],16);
-  addMesh(torso,new THREE.BoxGeometry(.12,.28,.025),trim,[side*.285,-.18,.33]);
- }
- if(kind==='zombie'){
-  const tear=addMesh(torso,new THREE.ConeGeometry(.07,.18,5),material('#29282a'),[.2,-.31,.34]);tear.rotation.z=Math.PI;
- }
- const shadow=sphere(root,material('#171520'),[0,-.015,-.02],[.52,.018,.34],24);shadow.material.transparent=true;shadow.material.opacity=.24;shadow.castShadow=false;
- root.scale.setScalar(kind==='zombie'?1.04:1);
- const model={kind,root,torso,headPivot,hip,leftLeg,rightLeg,armL,armR,face,shadow,mode:'idle',faceMode:'normal',talking:false,baseX:0,visible:kind==='arda',startX:0,startY:0,motionTime:0,blinkAt:1.8+Math.random()*2.8,blinkUntil:0,look:0};
- root.visible=kind==='arda';models[kind]=model;return model;
-}
-function init3D(){
- renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
- renderer.domElement.setAttribute('aria-hidden','true');host.appendChild(renderer.domElement);
- scene=new THREE.Scene();scene.fog=new THREE.Fog(0x171522,14,34);
- camera=new THREE.PerspectiveCamera(32,1,.1,70);camera.position.set(cameraGoal.x,cameraGoal.y,cameraGoal.z);camera.lookAt(0,cameraGoal.lookY,0);
- const hemi=new THREE.HemisphereLight(0xc7d9ff,0x302637,2.05);scene.add(hemi);
- const ambient=new THREE.AmbientLight(0xffffff,.30);scene.add(ambient);
- const key=new THREE.DirectionalLight(0xffe5c5,3.1);key.position.set(-3.5,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;key.shadow.normalBias=.025;key.shadow.radius=5;scene.add(key);
- const fill=new THREE.DirectionalLight(0x91aaff,1.3);fill.position.set(4,4,-4);scene.add(fill);
- const rim=new THREE.PointLight(0xa98aff,24,12,2);rim.position.set(0,3.4,-2);scene.add(rim);
- const floor=addMesh(scene,new THREE.PlaneGeometry(32,20),material('#5b5148',.96),[0,-.03,-1]);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.castShadow=false;
- // Hafif zemin derzleri: perspektifi belli eder, sahneyi kalabalıklaştırmaz.
- const seamMat=material('#716457',.98);for(let z=-7;z<=5;z+=3){const seam=addMesh(scene,new THREE.BoxGeometry(28,.008,.018),seamMat,[0,-.018,z]);seam.castShadow=false;seam.receiveShadow=false;}
- clock=new THREE.Clock();makeCharacter('arda');makeCharacter('ece');makeCharacter('zombie');
- const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const dpr=Math.min(window.devicePixelRatio||1,document.getElementById('game').dataset.quality==='high'?1.5:1.15);renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();lastW=w;lastH=h;layoutModels()};
- if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);window.addEventListener('resize',resize);resize();
- game.classList.add('three-ready');
- setScenePlacement(stage.dataset.scene||'intro',stage.dataset.scene||'hall',stage.classList.contains('show-ece'));
- for(const id of ['arda','ece','zombie']){const el=document.getElementById(id);if(el&&el.dataset.motion)models[id].mode=el.dataset.motion;}
- animate();
-}
-function screenX(normalized,groundZ=1){const eye=new THREE.Vector3(cameraGoal.x,cameraGoal.y,cameraGoal.z);const target=new THREE.Vector3(cameraGoal.lookX,cameraGoal.lookY,groundZ);const distance=eye.distanceTo(target);const halfWidth=distance*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect;return cameraGoal.lookX+(normalized-.5)*2*halfWidth*.92;}
-function layoutModels(){
- if(!camera||!lastW||!lastH)return;
- const security=stage.dataset.scene==='security',mobile=stage.clientWidth<560;
- const spots=security
-  ?(mobile?{arda:.12,ece:.40,zombie:.89}:{arda:.13,ece:.39,zombie:.90})
-  :(mobile?{arda:.25,ece:.75,zombie:.88}:{arda:.34,ece:.68,zombie:.84});
- for(const id of ['arda','ece','zombie']){
-  const m=models[id];if(!m)continue;
-  const z=security&&id==='zombie'?-1.65:(id==='zombie'?.95:1.05);
-  m.depthZ=z;m.baseX=screenX(spots[id],z);
-  m.root.position.set(m.baseX,0,z);
-  m.root.scale.setScalar(security&&id==='zombie'?.82:(id==='zombie'?1.04:1));
-  m.root.rotation.set(0,0,0);
- }
-}
-function setScenePlacement(key,bg,eceVisible){
- if(!scene)return;
- const showZ=document.getElementById('stage').classList.contains('show-zombie');
- models.arda.root.visible=true;
- models.ece.root.visible=!!eceVisible||document.getElementById('stage').classList.contains('show-ece');
- models.zombie.root.visible=showZ;
- layoutModels();
-}
-function smoothCamera(type){
- const goal={wide:[0,3.35,10,0,1.15,0],left:[-.65,3.35,9.6,-.35,1.15,0],right:[.68,3.35,9.6,.35,1.15,0],close:[0,3.15,8.25,0,1.12,0],follow:[-.5,3.35,9.1,-.25,1.12,0],pickup:[-.7,2.85,7.4,-.45,1.0,0],tension:[.45,3.25,8.6,.25,1.12,0],low:[0,2.95,9.0,0,1.0,0]};
- const a=goal[type]||goal.wide;[cameraGoal.x,cameraGoal.y,cameraGoal.z,cameraGoal.lookX,cameraGoal.lookY,cameraGoal.lookZ]=a;
-}
-function animate(){
- requestAnimationFrame(animate);if(!renderer||!scene)return;
- if(game.style.display==='none'){clock.getDelta();return;}
- const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
- for(const id of ['arda','ece','zombie']){
-  const m=models[id];if(!m||!m.root.visible)continue;
-  const phase=id==='ece'?1.1:id==='zombie'?2.0:0;
-  // Kök yüksekliği her karede sıfırlanır: ayaklar yerden kesilmez.
-  m.root.position.y=0;
-  m.root.position.x=m.baseX+Math.sin(t*.72+phase)*.012;
-  // Bacaklar ve kalça sabit kalır; yalnızca gövde çok hafif sağa-sola salınır.
-  m.hip.rotation.set(0,0,0);
-  m.leftLeg.pivot.rotation.set(0,0,0);m.leftLeg.elbow.rotation.set(0,0,0);
-  m.rightLeg.pivot.rotation.set(0,0,0);m.rightLeg.elbow.rotation.set(0,0,0);
-  m.torso.rotation.x=m.mode==='reach'?.045:0;
-  m.torso.rotation.z=THREE.MathUtils.damp(m.torso.rotation.z,Math.sin(t*.72+phase)*.009+(m.talking?Math.sin(t*4)*.002:0),5,dt);
-  m.armL.pivot.rotation.x=THREE.MathUtils.damp(m.armL.pivot.rotation.x,0,8,dt);
-  m.armR.pivot.rotation.x=THREE.MathUtils.damp(m.armR.pivot.rotation.x,m.mode==='reach'?-0.20:0,6,dt);
-  // Baş yönü küçük açılarda değişir; gövde/ayak konumu etkilenmez.
-  const lookTarget=m.look+Math.sin(t*.35+phase)*.012;
-  m.headPivot.rotation.y=THREE.MathUtils.damp(m.headPivot.rotation.y,lookTarget,4,dt);
-  m.headPivot.rotation.x=THREE.MathUtils.damp(m.headPivot.rotation.x,m.faceMode==='scared'?.045:m.faceMode==='worried'?.025:0,5,dt);
-  const emotion=m.faceMode;
-  const browRaise=emotion==='scared'?.18:emotion==='worried'?.12:emotion==='happy'?-.045:0;
-  m.face.brows[0].rotation.z=THREE.MathUtils.damp(m.face.brows[0].rotation.z,Math.PI/2+browRaise,6,dt);
-  m.face.brows[1].rotation.z=THREE.MathUtils.damp(m.face.brows[1].rotation.z,Math.PI/2-browRaise,6,dt);
-  const wide=emotion==='scared'?1.12:emotion==='worried'?1.05:1;
-  for(const eye of m.face.eyes){eye.scale.y=THREE.MathUtils.damp(eye.scale.y,wide,8,dt);if(t>m.blinkAt&&t<m.blinkUntil)eye.scale.y=.08;}
-  if(t>m.blinkAt&&m.blinkUntil===0)m.blinkUntil=t+.12;
-  if(m.blinkUntil&&t>=m.blinkUntil){m.blinkUntil=0;m.blinkAt=t+2.4+Math.random()*3.1;}
-  const mouthOpen=m.talking?(Math.sin(t*16)+1)*.5:0;
-  m.face.mouth.scale.y=THREE.MathUtils.damp(m.face.mouth.scale.y,.018+mouthOpen*.085,15,dt);
-  m.face.lowerLip.visible=emotion==='happy';m.face.smile.visible=emotion==='happy';
-  m.shadow.position.y=-.015;m.shadow.scale.x=.52;
- }
- camera.position.x=THREE.MathUtils.damp(camera.position.x,cameraGoal.x,3.2,dt);
- camera.position.y=THREE.MathUtils.damp(camera.position.y,cameraGoal.y,3.2,dt);
- camera.position.z=THREE.MathUtils.damp(camera.position.z,cameraGoal.z,3.2,dt);
- lookCurrentX=THREE.MathUtils.damp(lookCurrentX,cameraGoal.lookX,3.2,dt);
- lookCurrentY=THREE.MathUtils.damp(lookCurrentY,cameraGoal.lookY,3.2,dt);
- camera.lookAt(lookCurrentX,lookCurrentY,cameraGoal.lookZ);
- renderer.render(scene,camera);
-}
-window.setThreeMotion=function(id,type,enabled=true){
- const m=models[id];if(!m)return;
- const requested=enabled?type:'idle';
- // Yürüme/koşma/ yaklaşma komutları ayak animasyonu üretmez; karakter zeminde sabit kalır.
- m.mode=requested;
- if(type==='idle'||type==='walk'||type==='run'||type==='approach'||!enabled){
-  m.root.position.y=0;m.root.position.x=m.baseX;m.root.scale.setScalar(id==='zombie'?(stage.dataset.scene==='security'?.82:1.04):1);
-  m.hip.rotation.set(0,0,0);m.leftLeg.pivot.rotation.set(0,0,0);m.leftLeg.elbow.rotation.set(0,0,0);m.rightLeg.pivot.rotation.set(0,0,0);m.rightLeg.elbow.rotation.set(0,0,0);
- }
- if(id==='zombie')m.root.visible=document.getElementById('stage').classList.contains('show-zombie');
- if(id==='ece'&&document.getElementById('stage').classList.contains('show-ece'))m.root.visible=true;
- if(id==='ece'&&type==='emerge')m.root.visible=true;
- if(type==='idle'){m.torso.rotation.set(0,0,0);m.armL.pivot.rotation.set(0,0,0);m.armR.pivot.rotation.set(0,0,0);}
- if(type==='look')m.look=id==='ece'?.24:-.24;else if(type==='hide')m.look=-.18;else if(type==='walk'||type==='run'||type==='idle'||type==='approach')m.look=0;
-};
-window.setThreeQuality=function(value){if(!renderer)return;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,value==='high'?1.5:value==='medium'?1.15:1));renderer.shadowMap.enabled=value!=='low';const light=scene.children.find(o=>o.isDirectionalLight&&o.castShadow);if(light){const size=value==='high'?1024:512;light.shadow.mapSize.set(size,size);light.shadow.map?.dispose();light.shadow.map=null;}const w=stage.clientWidth,h=stage.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}};
-window.setThreeFace=function(id,type){const m=models[id];if(m)m.faceMode=type||'normal';};
-window.setThreeTalking=function(id){for(const [key,m] of Object.entries(models))m.talking=key===id;};
-window.setThreeCamera=function(type){if(camera)smoothCamera(type);};
-window.setThreeScene=function(key,bg,eceVisible){if(!scene)return;const show=!!document.getElementById('stage').classList.contains('show-zombie');setScenePlacement(key,bg,eceVisible);models.zombie.root.visible=show;models.zombie.root.position.x=models.zombie.baseX;models.zombie.root.position.y=0;models.zombie.root.scale.setScalar(bg==='security'?.82:1.04);};
-try{init3D();}catch(error){console.error('3D sahne başlatılamadı, 2D yedek görünüm kullanılacak:',error);host.hidden=true;game.classList.remove('three-ready');}
-</script>
 
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+  begin() {
+    this.cancel();
+    this.token += 1;
+    return this.token;
+  }
 
-/* FIREBASE AYARI: kendi Firebase projenin Web App bilgilerini aşağıya ekle */
-const firebaseConfig={apiKey:'FIREBASE_API_KEY',authDomain:'FIREBASE_AUTH_DOMAIN',projectId:'FIREBASE_PROJECT_ID',appId:'FIREBASE_APP_ID'};
-const configured=Object.values(firebaseConfig).every(v=>typeof v==='string'&&v.length>5&&!v.startsWith('FIREBASE_'));
-let auth=null,db=null,currentUser=null;
-const status=document.getElementById('authStatus');
-function setStatus(message,isError=false){if(status){status.textContent=message;status.style.color=isError?'#ff9da9':'#bca8ed';}}
-function showError(error){const messages={ 'auth/invalid-email':'E-posta adresini kontrol et.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/email-already-in-use':'Bu e-posta ile zaten hesap var.','auth/invalid-credential':'E-posta veya şifre hatalı.','auth/popup-closed-by-user':'Giriş penceresi kapatıldı.','auth/unauthorized-domain':'Bu site Firebase Authentication > Authorized domains listesine eklenmeli.','auth/operation-not-allowed':'Firebase Console bölümünde bu giriş yöntemi açılmalı.'};setStatus(messages[error.code]||('Giriş yapılamadı: '+(error.message||error.code||'Bilinmeyen hata')),true);}
-function updateAccount(user){currentUser=user;const name=user?(user.displayName||user.email||'Hesap'):'Misafir';document.getElementById('accountStatus').textContent=name.length>18?name.slice(0,16)+'…':name;document.getElementById('authButton').textContent=user?'Hesabım':'Giriş yap';document.getElementById('signoutButton').style.display=user?'block':'none';}
-if(configured){
- try{
-  const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
-  onAuthStateChanged(auth,async user=>{
-   updateAccount(user);
-   if(user){
-    setStatus('Hesap bağlandı. Bulut kaydı etkin.');
-    try{const snap=await getDoc(doc(db,'players',user.uid,'saves','son-isik'));if(snap.exists()&&window.applyCloudSave)window.applyCloudSave(snap.data());}
-    catch(error){setStatus('Hesap açık; bulut kaydı okunamadı. Firestore kurallarını kontrol et.',true);}
-   }else setStatus('Misafir kayıtları bu cihazda saklanır.');
+  cancel() {
+    this.token += 1;
+    for (const [timer, resolve] of this.timeouts) {
+      clearTimeout(timer);
+      resolve(false);
+    }
+    for (const timer of this.intervals) clearInterval(timer);
+    this.timeouts.clear();
+    this.intervals.clear();
+    state.choiceInterval = null;
+    this.audio.cancelSpeech();
+  }
+
+  sleep(milliseconds, token = this.token) {
+    return new Promise((resolve) => {
+      if (token !== this.token) {
+        resolve(false);
+        return;
+      }
+      const timer = window.setTimeout(() => {
+        this.timeouts.delete(timer);
+        resolve(token === this.token);
+      }, milliseconds);
+      this.timeouts.set(timer, resolve);
+    });
+  }
+
+  interval(callback, milliseconds) {
+    const timer = window.setInterval(callback, milliseconds);
+    this.intervals.add(timer);
+    return timer;
+  }
+
+  clearInterval(timer) {
+    if (timer) clearInterval(timer);
+    this.intervals.delete(timer);
+  }
+}
+
+const runner = new SceneRunner(audio);
+let storage;
+
+function updateAccount(user) {
+  const name = user ? (user.displayName || user.email || 'Hesap') : 'Misafir';
+  $('accountStatus').textContent = name.length > 18 ? `${name.slice(0, 16)}…` : name;
+  $('authButton').textContent = user ? 'Hesabım' : 'Giriş yap';
+  $('signoutButton').classList.toggle('is-hidden', !user);
+}
+
+function setAuthStatus(message, isError = false) {
+  const status = optional('authStatus');
+  if (!status) return;
+  status.textContent = message;
+  status.classList.toggle('is-error', Boolean(isError));
+}
+
+function refreshContinue() {
+  const button = optional('continuePlay');
+  if (!button || !storage) return;
+  button.classList.toggle('is-hidden', !storage.read());
+}
+
+function createSavePayload() {
+  return {
+    version: 3,
+    scene: state.scene,
+    lives: Math.max(1, Math.min(7, state.lives)),
+    inventory: state.inventory.slice(0, 12),
+    savedAt: Date.now()
+  };
+}
+
+async function saveProgress() {
+  if (!storage) return false;
+  const result = await storage.save(createSavePayload());
+  refreshContinue();
+  return result;
+}
+
+storage = createStorage({
+  getScenes: () => scenes,
+  onStatus: setAuthStatus,
+  onAccount: updateAccount,
+  onCloudSave: (payload) => {
+    if (storage.applyCloudSave(payload)) refreshContinue();
+  }
+});
+void storage.initializeFirebase();
+refreshContinue();
+
+function pauseChoiceTimer() {
+  if (state.choiceInterval) {
+    runner.clearInterval(state.choiceInterval);
+    state.choiceInterval = null;
+  }
+}
+
+function resumeChoiceTimer() {
+  const hasChoices = state.activeOptions.length > 0 && choicesBox.classList.contains('show');
+  const dialogOpen = $('settingsModal').open || $('exitModal').open || $('authModal').open;
+  if (!state.running || !hasChoices || dialogOpen || state.choiceInterval) return;
+  state.choiceInterval = runner.interval(() => {
+    if (!state.running || state.resolvingChoice || document.hidden) return;
+    state.choiceRemaining = Math.max(0, state.choiceRemaining - 1);
+    $('timerHud').textContent = String(state.choiceRemaining);
+    $('choiceTimer').textContent = String(state.choiceRemaining);
+    const warning = state.choiceRemaining <= 5;
+    $('timerHud').classList.toggle('warning', warning);
+    $('choiceTimer').classList.toggle('warning', warning);
+    $('progress').style.width = `${((15 - state.choiceRemaining) / 15) * 100}%`;
+    if (state.choiceRemaining <= 0) {
+      stopChoiceTimer();
+      void handleDeath('Karar vermek için süren doldu. Koridordaki zombi sana doğru yaklaştı.');
+    }
+  }, 1000);
+}
+
+function stopChoiceTimer() {
+  pauseChoiceTimer();
+  $('timerHud').style.display = 'none';
+  $('choiceHeader').classList.remove('show');
+}
+
+function startChoiceTimer() {
+  stopChoiceTimer();
+  state.choiceRemaining = 15;
+  $('timerHud').textContent = '15';
+  $('choiceTimer').textContent = '15';
+  $('timerHud').classList.remove('warning');
+  $('choiceTimer').classList.remove('warning');
+  $('timerHud').style.display = 'inline-block';
+  $('choiceHeader').classList.add('show');
+  resumeChoiceTimer();
+}
+
+function openDialog(dialog) {
+  if (!dialog.open) dialog.showModal();
+  state.pausedByDialog = true;
+  pauseChoiceTimer();
+}
+
+function closeDialog(dialog) {
+  if (dialog.open) dialog.close();
+  state.pausedByDialog = false;
+  resumeChoiceTimer();
+}
+
+function openAuth() { openDialog($('authModal')); }
+function closeAuth() { closeDialog($('authModal')); }
+function toggleMenu() { $('menuPopup').classList.toggle('show'); }
+function closeMenu() { $('menuPopup').classList.remove('show'); }
+function openSettings() { closeMenu(); openDialog($('settingsModal')); }
+function closeSettings() { closeDialog($('settingsModal')); }
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    game.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+}
+
+function setQuality(value) {
+  if (!['low', 'medium', 'high'].includes(value)) return;
+  state.quality = value;
+  game.dataset.quality = value;
+  document.querySelectorAll('[data-quality-button]').forEach((button) => {
+    button.classList.toggle('selected', button.dataset.qualityButton === value);
   });
- }catch(error){console.error(error);setStatus('Firebase başlatılamadı. Ayar bilgilerini kontrol et.',true);}
-}else{
- updateAccount(null);setStatus('Bulut hesabı için Firebase ayarları gerekli. Yerel kayıt açık; oyun ilerlemen bu cihazda saklanır.');
+  state.scene3D?.setQuality(value);
 }
-window.authGoogle=async()=>{
- if(!configured||!auth){setStatus('Önce Firebase Web App bilgilerini koddaki firebaseConfig alanına ekle ve Google girişini Firebase Console’da etkinleştir.',true);return;}
- try{await signInWithPopup(auth,new GoogleAuthProvider());setStatus('Google hesabıyla giriş yapıldı.');closeAuth();}catch(error){showError(error);}
-};
-window.authLogin=async()=>{
- if(!configured||!auth){setStatus('E-posta hesabı için önce Firebase ayarları gerekli. Yerel kayıt kullanabilirsin.',true);return;}
- const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
- if(!email||password.length<6){setStatus('Geçerli e-posta ve en az 6 karakterli şifre gir.',true);return;}
- try{await signInWithEmailAndPassword(auth,email,password);setStatus('Giriş başarılı.');closeAuth();}catch(error){showError(error);}
-};
-window.authRegister=async()=>{
- if(!configured||!auth){setStatus('Hesap oluşturmak için önce Firebase ayarları gerekli. Yerel kayıt kullanabilirsin.',true);return;}
- const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
- if(!email||password.length<6){setStatus('Geçerli e-posta ve en az 6 karakterli şifre gir.',true);return;}
- try{await createUserWithEmailAndPassword(auth,email,password);setStatus('Hesap oluşturuldu.');closeAuth();}catch(error){showError(error);}
-};
-window.authLogout=async()=>{if(!auth||!currentUser){setStatus('Şu anda açık bir hesap yok.');return;}try{await signOut(auth);setStatus('Hesaptan çıkış yapıldı. Bu cihazdaki misafir kaydı silinmedi.');}catch(error){showError(error);}};
-window.saveCloudProgress=async payload=>{
- if(!currentUser||!db)return;
- await setDoc(doc(db,'players',currentUser.uid,'saves','son-isik'),{...payload,updatedAt:serverTimestamp()},{merge:true});
-};
-</script>
 
+function camera(type = 'wide') {
+  world.className = `world cam-${type}`;
+  state.scene3D?.setCamera(type);
+}
+
+function motion(id, type = 'idle') {
+  const element = optional(id);
+  if (element) {
+    element.dataset.motion = state.animationsEnabled ? type : 'idle';
+  }
+  state.scene3D?.setMotion(id, type, state.animationsEnabled);
+}
+
+function face(id, type = 'normal') {
+  const element = optional(id);
+  if (element) element.dataset.face = type;
+  state.scene3D?.setFace(id, type);
+}
+
+function clearTalking() {
+  $('arda').classList.remove('talking');
+  $('ece').classList.remove('talking');
+  state.currentActor = null;
+  state.scene3D?.setTalking(null);
+}
+
+function setLine(speaker, text, actor = null) {
+  $('speaker').textContent = speaker;
+  $('text').textContent = text;
+  clearTalking();
+  if (actor && state.animationsEnabled) {
+    optional(actor)?.classList.add('talking');
+    state.currentActor = actor;
+  }
+  state.scene3D?.setTalking(state.currentActor);
+}
+
+function livesUI() {
+  $('lives').textContent = '♥ '.repeat(state.lives) + '♡ '.repeat(7 - state.lives);
+}
+
+function inventoryUI() {
+  $('items').textContent = state.inventory.length ? state.inventory.join(' • ') : 'Boş';
+  $('inventory').classList.toggle('show', state.inventory.length > 0);
+}
+
+function pop(message) {
+  $('pickupPop').textContent = message;
+  $('pickupPop').classList.add('show');
+  const token = runner.token;
+  void runner.sleep(2100, token).then((valid) => {
+    if (valid) $('pickupPop').classList.remove('show');
+  });
+}
+
+async function walkSound() {
+  void audio.sound('step');
+  const token = runner.token;
+  if (await runner.sleep(380, token) && state.running) void audio.sound('step');
+}
+
+function phoneOpen() {
+  camera('wide');
+  $('phonePOV').classList.add('show');
+  void audio.sound('notify');
+}
+function phoneClose() {
+  $('phonePOV').classList.remove('show');
+  camera('close');
+  motion('arda', 'look');
+}
+function keyStart() {
+  camera('pickup');
+  motion('arda', 'reach');
+  void audio.sound('step');
+}
+function keyFinish() {
+  $('keyItem').classList.add('taken');
+  if (!state.inventory.includes('Arşiv anahtarı')) {
+    state.inventory.push('Arşiv anahtarı');
+    inventoryUI();
+  }
+  void audio.sound('pickup');
+  pop('🔑 ARŞİV ANAHTARI ALINDI');
+}
+function keyEnd() {
+  camera('wide');
+  motion('arda', 'idle');
+}
+
+function action(name) {
+  switch (name) {
+    case 'phoneOpen': phoneOpen(); break;
+    case 'phoneClose': phoneClose(); break;
+    case 'walk': motion('arda', 'walk'); void walkSound(); camera('follow'); break;
+    case 'look': motion('arda', 'look'); camera('right'); break;
+    case 'run': motion('arda', 'run'); void walkSound(); camera('follow'); break;
+    case 'zombie':
+      stage.classList.add('show-zombie');
+      state.scene3D?.setZombieVisible(true);
+      motion('zombie', 'approach');
+      void audio.sound('zombie');
+      camera('tension');
+      break;
+    case 'keyStart': keyStart(); break;
+    case 'keyFinish': keyFinish(); break;
+    case 'keyEnd': keyEnd(); break;
+    case 'eceReveal':
+      stage.classList.add('show-ece');
+      $('closet').classList.add('open');
+      motion('ece', 'emerge');
+      void audio.sound('door');
+      break;
+    case 'eceEnter':
+      stage.classList.add('show-ece');
+      motion('ece', 'emerge');
+      void walkSound();
+      break;
+    case 'door': void audio.sound('door'); camera('right'); break;
+    case 'hide': motion('arda', 'hide'); motion('ece', 'hide'); camera('low'); break;
+    case 'power': void audio.sound('power'); break;
+    default: console.warn(`Bilinmeyen sahne komutu: ${name}`);
+  }
+}
+
+function invalidateScene() {
+  runner.cancel();
+  stopChoiceTimer();
+  return runner.token;
+}
+
+async function initialize3D() {
+  if (state.scene3D?.isReady()) {
+    state.scene3D.start();
+    return true;
+  }
+  try {
+    if (!THREE) THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    state.scene3D = createThreeScene({ host: $('threeLayer'), stage, game });
+    const started = state.scene3D.start();
+    if (!started) throw new Error('WebGL kullanılamıyor. 2D yedek görünüm açıldı.');
+    state.scene3D.setQuality(state.quality);
+    state.scene3D.setAnimationsEnabled(state.animationsEnabled);
+    state.threeAvailable = true;
+    return true;
+  } catch (error) {
+    console.warn('3D sahne yüklenemedi; SVG yedek görünümü kullanılacak:', error);
+    optional('threeLayer').hidden = true;
+    game.classList.remove('three-ready');
+    state.scene3D?.dispose();
+    state.scene3D = null;
+    state.threeAvailable = false;
+    return false;
+  }
+}
+
+async function startGame(resume = false) {
+  const saved = resume ? storage.read() : null;
+  if (!resume) storage.clear();
+  state.running = true;
+  state.lives = saved?.lives ?? 7;
+  state.inventory = Array.isArray(saved?.inventory) ? saved.inventory.slice(0, 12) : [];
+  state.resolvingChoice = false;
+  state.activeOptions = [];
+  inventoryUI();
+  livesUI();
+  closeMenu();
+  if ($('settingsModal').open) $('settingsModal').close();
+  if ($('exitModal').open) $('exitModal').close();
+  $('deathOverlay').classList.remove('show');
+  $('game').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  // These calls happen directly after the user's click so the browser accepts audio/fullscreen.
+  void audio.unlock();
+  if (game.requestFullscreen) game.requestFullscreen().catch(() => {});
+  await initialize3D();
+  if (!state.running) return;
+  refreshContinue();
+  await play(saved && scenes[saved.scene] ? saved.scene : 'intro');
+}
+
+function exitGame() {
+  if (!state.running) return;
+  closeMenu();
+  openDialog($('exitModal'));
+}
+function cancelExit() { closeDialog($('exitModal')); }
+
+async function finishExit(shouldSave) {
+  if (!state.running) return;
+  if (shouldSave) await saveProgress();
+  $('exitModal').close();
+  invalidateScene();
+  state.running = false;
+  state.activeOptions = [];
+  $('game').style.display = 'none';
+  phonePOV.classList.remove('show');
+  if ($('settingsModal').open) $('settingsModal').close();
+  closeMenu();
+  document.body.style.overflow = '';
+  state.scene3D?.dispose();
+  state.scene3D = null;
+  state.threeAvailable = false;
+  optional('threeLayer').hidden = false;
+  audio.dispose();
+  refreshContinue();
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+}
+
+function applyAnimations(enabled) {
+  state.animationsEnabled = Boolean(enabled) && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  game.classList.toggle('animations-off', !state.animationsEnabled);
+  state.scene3D?.setAnimationsEnabled(state.animationsEnabled);
+  if (!state.animationsEnabled) {
+    for (const id of ['arda', 'ece', 'zombie']) motion(id, 'idle');
+  }
+}
+
+const actionHandlers = {
+  openAuth,
+  closeAuth,
+  startGame: (value) => startGame(value === 'true'),
+  authGoogle: async () => { if (await storage.googleSignIn()) closeAuth(); },
+  authLogin: async () => {
+    const success = await storage.emailSignIn($('authEmail').value, $('authPassword').value);
+    if (success) closeAuth();
+  },
+  authRegister: async () => {
+    const success = await storage.emailRegister($('authEmail').value, $('authPassword').value);
+    if (success) closeAuth();
+  },
+  authLogout: async () => { await storage.signOut(); },
+  toggleMenu,
+  closeMenu,
+  openSettings,
+  closeSettings,
+  setQuality,
+  toggleFullscreen,
+  exitGame,
+  cancelExit,
+  finishExit: (value) => finishExit(value === 'true')
+};
+
+document.addEventListener('click', (event) => {
+  const actionButton = event.target.closest('[data-action]');
+  if (!actionButton) return;
+  const handler = actionHandlers[actionButton.dataset.action];
+  if (typeof handler !== 'function') {
+    console.error(`Bilinmeyen buton komutu: ${actionButton.dataset.action}`);
+    return;
+  }
+  const value = actionButton.dataset.value;
+  void handler(value);
+});
+
+choicesBox.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-choice-index]');
+  if (!button) return;
+  const option = state.activeOptions[Number(button.dataset.choiceIndex)];
+  if (option) chooseOption(option);
+});
+choicesBox.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  const button = event.target.closest('[data-choice-index]');
+  if (!button) return;
+  event.preventDefault();
+  const option = state.activeOptions[Number(button.dataset.choiceIndex)];
+  if (option) chooseOption(option);
+});
+
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.topbar') && !event.target.closest('.menu-popup')) closeMenu();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if ($('exitModal').open) { cancelExit(); return; }
+  if ($('settingsModal').open) { closeSettings(); return; }
+  if ($('authModal').open) { closeAuth(); return; }
+  if (state.running && !document.fullscreenElement && $('menuPopup').classList.contains('show')) closeMenu();
+});
+
+$('sfxEnabled').addEventListener('change', (event) => {
+  audio.setEffectsEnabled(event.target.checked);
+  if (event.target.checked) void audio.sound('click');
+});
+$('voiceEnabled').addEventListener('change', (event) => audio.setVoiceEnabled(event.target.checked));
+$('animationEnabled').addEventListener('change', (event) => applyAnimations(event.target.checked));
+$('sfxVolume').addEventListener('input', (event) => {
+  audio.setEffectsVolume(Number(event.target.value) / 100);
+  $('sfxValue').textContent = `%${event.target.value}`;
+});
+$('voiceVolume').addEventListener('input', (event) => {
+  audio.setVoiceVolume(Number(event.target.value) / 100);
+  $('voiceValue').textContent = `%${event.target.value}`;
+});
+
+$('settingsModal').addEventListener('cancel', (event) => { event.preventDefault(); closeSettings(); });
+$('exitModal').addEventListener('cancel', (event) => { event.preventDefault(); cancelExit(); });
+$('authModal').addEventListener('cancel', (event) => { event.preventDefault(); closeAuth(); });
+$('settingsModal').addEventListener('close', resumeChoiceTimer);
+$('exitModal').addEventListener('close', resumeChoiceTimer);
+$('authModal').addEventListener('close', resumeChoiceTimer);
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    pauseChoiceTimer();
+    state.scene3D?.stop();
+  } else if (state.running) {
+    state.scene3D?.start();
+    resumeChoiceTimer();
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  if (state.running) void storage.save(createSavePayload());
+  runner.cancel();
+  state.scene3D?.dispose();
+  audio.dispose();
+});
+
+// Geliştirme sırasında konsoldan okunabilir; hikâye verisini tek bir nesnede tutar.
+window.hikayeLandDebug = Object.freeze({
+  getState: () => ({ scene: state.scene, lives: state.lives, inventory: [...state.inventory], running: state.running }),
+  getSceneNames: () => Object.keys(scenes),
+  validateSave: (save) => storage.isValid(save)
+});
+
+
+
+
+async function play(key) {
+  const scene = scenes[key];
+  if (!scene) throw new Error(`Sahne bulunamadı: ${key}`);
+  const token = runner.begin();
+  state.sceneToken = token;
+  state.scene = key;
+  state.resolvingChoice = false;
+  state.activeOptions = [];
+  choicesBox.classList.remove('show');
+  choicesBox.replaceChildren();
+  stopChoiceTimer();
+  phonePOV.classList.remove('show');
+  $('deathOverlay').classList.remove('show');
+  $('pickupPop').classList.remove('show');
+  $('progress').style.width = '0%';
+  $('chapter').textContent = scene.title;
+  $('location').textContent = scene.place;
+  stage.dataset.scene = scene.bg;
+  stage.classList.toggle('show-ece', Boolean(scene.ece));
+  stage.classList.remove('show-zombie');
+  $('closet').classList.remove('open');
+  $('ece').classList.remove('emerging');
+  camera('wide');
+  state.scene3D?.setScene(key, scene.bg, Boolean(scene.ece));
+  state.scene3D?.setZombieVisible(false);
+  face('arda', 'normal');
+  face('ece', 'normal');
+  for (const id of ['arda', 'ece', 'zombie']) motion(id, 'idle');
+  $('keyItem').classList.remove('taken');
+  $('keyItem').style.display = key === 'archive' && state.inventory.includes('Arşiv anahtarı') ? 'none' : '';
+
+  for (let index = 0; index < scene.beats.length; index += 1) {
+    if (token !== runner.token || !state.running) return;
+    const beat = scene.beats[index];
+    if (beat.cam) camera(beat.cam);
+    if (beat.a) action(beat.a);
+    if (beat.face && beat.actor) face(beat.actor, beat.face);
+    setLine(beat.s, beat.t, beat.actor);
+    await audio.say(beat.t, beat.s);
+    clearTalking();
+    if (beat.a === 'walk' || beat.a === 'run') motion('arda', 'idle');
+    if (token !== runner.token || !state.running) return;
+    const pause = beat.pause ?? 420;
+    if (!(await runner.sleep(pause, token))) return;
+    $('progress').style.width = `${Math.round(((index + 1) / scene.beats.length) * 100)}%`;
+  }
+
+  if (token !== runner.token || !state.running) return;
+  camera('wide');
+  setLine('ANLATICI', 'Şimdi ne yapmak istersin?');
+  await audio.say('Şimdi ne yapmak istersin?', 'ANLATICI');
+  if (token !== runner.token || !state.running) return;
+  showChoices(scene.options);
+  void saveProgress();
+}
+
+function chooseOption(option) {
+  if (state.resolvingChoice || !choicesBox.classList.contains('show')) return;
+  state.resolvingChoice = true;
+  stopChoiceTimer();
+  choicesBox.classList.remove('show');
+  void audio.sound('click');
+  if (option.safe === false) {
+    state.resolvingChoice = false;
+    void handleDeath(option.fail || 'Yanlış seçim yaptın. Koridordaki zombi sana yaklaştı.');
+    return;
+  }
+  if (option.restart) {
+    state.lives = 7;
+    state.inventory = [];
+    inventoryUI();
+    livesUI();
+  }
+  state.resolvingChoice = false;
+  void play(option.next);
+}
+
+function showChoices(options) {
+  state.activeOptions = Array.isArray(options) ? options : [];
+  choicesBox.replaceChildren();
+  state.activeOptions.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'choice';
+    button.textContent = option.label;
+    button.dataset.choiceIndex = String(index);
+    button.setAttribute('aria-label', `Seçenek ${index + 1}: ${option.label}`);
+    choicesBox.appendChild(button);
+  });
+  choicesBox.classList.add('show');
+  startChoiceTimer();
+  choicesBox.querySelector('.choice')?.focus({ preventScroll: true });
+}
+
+async function handleDeath(reason) {
+  if (state.resolvingChoice || !state.running) return;
+  state.resolvingChoice = true;
+  const token = runner.begin();
+  state.sceneToken = token;
+  state.activeOptions = [];
+  choicesBox.classList.remove('show');
+  stage.classList.add('show-zombie');
+  state.scene3D?.setZombieVisible(true);
+  motion('zombie', 'approach');
+  camera('tension');
+  void audio.sound('death');
+  setLine('ANLATICI', reason);
+  await audio.say(reason, 'ANLATICI');
+  if (token !== runner.token || !state.running) return;
+  if (!(await runner.sleep(650, token))) return;
+  state.lives = Math.max(0, state.lives - 1);
+  livesUI();
+  void saveProgress();
+  $('deathTitle').textContent = state.lives ? 'YAKALANDIN' : '7 HAKKIN BİTTİ';
+  $('deathText').textContent = state.lives
+    ? `Bir hakkını kaybettin. Aynı sahneyi yeniden deneyebilirsin. Kalan hak: ${state.lives}`
+    : 'Yedi hakkın da bitti. Hikâye en baştan başlıyor.';
+  $('deathOverlay').classList.add('show');
+  if (!(await runner.sleep(1700, token))) return;
+  $('deathOverlay').classList.remove('show');
+  if (state.lives === 0) {
+    state.inventory = [];
+    inventoryUI();
+    state.lives = 7;
+    livesUI();
+    state.resolvingChoice = false;
+    void play('intro');
+    return;
+  }
+  stage.classList.remove('show-zombie');
+  state.scene3D?.setZombieVisible(false);
+  motion('zombie', 'idle');
+  motion('arda', 'idle');
+  camera('wide');
+  state.resolvingChoice = false;
+  setLine('ANLATICI', 'Aynı sahneye geri döndün. Bu kez başka bir seçim yap.');
+  await audio.say('Aynı sahneye geri döndün. Bu kez başka bir seçim yap.', 'ANLATICI');
+  if (token !== runner.token || !state.running) return;
+  showChoices(scenes[state.scene].options);
+}
+
+
+</script>
 </body>
 </html>
