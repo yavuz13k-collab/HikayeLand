@@ -3,101 +3,170 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HikâyeLand - Gizemli Okul</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HikâyeLand - SON IŞIK</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0b16;color:white;font-family:Arial,sans-serif}
-button{cursor:pointer;border:0;font-weight:bold}
-header{height:68px;background:#171529;border-bottom:1px solid #393250;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
-.logo{font-size:24px;font-weight:900;color:#b6a0ff}
+body{margin:0;background:#0c0b16;color:white;font-family:Arial,sans-serif}
+button{cursor:pointer;font-family:inherit}
+header{height:70px;background:#171529;display:flex;justify-content:space-between;align-items:center;padding:0 7%;border-bottom:1px solid #39324e}
+.logo{font-size:25px;color:#b49aff;font-weight:900}
 nav a{color:#ddd;text-decoration:none;margin-left:20px}
-.hero{padding:65px 8%;background:radial-gradient(ellipse at 80% 20%,#493579,#17152b 55%,#0b0b16)}
-.hero h1{font-size:44px;max-width:620px;margin:0}
-.hero h1 span{color:#ad91ff}
-.hero p{color:#c7bfd8;line-height:1.7;max-width:490px}
-.main-button{background:#7958ef;color:white;border-radius:9px;padding:14px 24px}
-.main-button:hover{background:#987bff}
-.container{max-width:1150px;margin:auto;padding:35px 22px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#19192d;border:1px solid #35304d;border-radius:15px;overflow:hidden}
-.card-cover{height:155px;display:grid;place-items:center;font-size:65px;background:linear-gradient(135deg,#55418b,#24223e)}
-.card-info{padding:18px}
-.card-info p{color:#aaa;line-height:1.5}
-.card-info button{width:100%;padding:13px;background:#7958ef;color:white;border-radius:8px}
-#game{display:none;max-width:1100px;margin:20px auto;padding:0 15px}
-.game-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.game-top span{color:#b8a5ff;font-weight:bold}
-.exit{background:#333047;color:white;padding:10px 15px;border-radius:8px}
-.scene{
- position:relative;height:440px;overflow:hidden;
- border-radius:16px;border:2px solid #67568a;
- background:#b8cbd0;isolation:isolate;
-}
-.scene:before{
- content:"";position:absolute;inset:0;z-index:-3;
- background:linear-gradient(#93bfd0 0 57%,#b6a08a 57%);
-}
-.scene:after{
- content:"";position:absolute;bottom:0;left:0;width:100%;height:20%;
- z-index:-1;background:repeating-linear-gradient(90deg,#806c5c 0 3px,#b29a7e 3px 90px);
- border-top:7px solid #e3d0ad;
-}
-.scene.basement:before{background:linear-gradient(#333347 0 57%,#594d50 57%)}
-.scene.office:before{background:linear-gradient(#a9bdc9 0 57%,#b9a18a 57%)}
-.scene.library:before{background:linear-gradient(#ab946f 0 57%,#9b795b 57%)}
-.scene.secret:before{background:linear-gradient(#51436e 0 57%,#40344e 57%)}
-.scene.secret{border-color:#a387e7}
-.sunlight{position:absolute;z-index:-2;top:0;left:25%;width:50%;height:90%;background:linear-gradient(180deg,#fff9d044,transparent);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
-.window{position:absolute;top:9%;left:7%;width:20%;height:34%;background:#bce4ef;border:9px solid #f0e5d0;box-shadow:inset 0 0 0 3px #83afc0}
-.window:before{content:"";position:absolute;left:48%;width:5px;height:100%;background:#eee1c9}
-.window:after{content:"";position:absolute;left:0;top:48%;width:100%;height:5px;background:#eee1c9}
-.scene.basement .window,.scene.secret .window{display:none}
-.board{position:absolute;top:10%;right:7%;width:27%;height:30%;background:#376558;border:9px solid #af9471;box-shadow:0 8px 13px #25253544}
-.board:before{content:"";position:absolute;left:15%;top:25%;width:65%;height:3px;background:#e6e2c6}
-.board:after{content:"";position:absolute;left:15%;top:48%;width:40%;height:3px;background:#e6e2c6}
-.scene.basement .board{background:#28283d}
-.scene.secret .board{background:#45345e}
-.door{position:absolute;right:6%;bottom:19%;height:58%;width:15%;background:#79573f;border:8px solid #d4b895;border-radius:5px 5px 0 0}
-.door:after{content:"";position:absolute;right:12%;top:52%;width:10px;height:10px;background:#e9cf7a;border-radius:50%}
-.locker{position:absolute;left:3%;bottom:19%;width:14%;height:43%;background:#527d89;border:5px solid #e2d6c1;box-shadow:inset 0 0 0 2px #345462}
-.locker:after{content:"";position:absolute;left:48%;top:0;height:100%;width:3px;background:#b7d0cf}
-.scene.basement .locker{background:#514756}
-.scene.library .locker{background:#795b43}
-.desk{position:absolute;bottom:19%;left:38%;width:28%;height:10%;background:#8b6047;border:5px solid #68452f;border-radius:5px;z-index:0}
-.desk:after{content:"";position:absolute;top:90%;left:10%;width:8px;height:65px;background:#68452f;box-shadow:120px 0 #68452f}
-.desk.second{left:70%;width:18%;transform:scale(.8)}
-.scene.basement .desk{background:#574452}
-.scene.library .desk{background:#916843}
-.scene.secret .desk{background:#54416b}
-.bookshelf{position:absolute;left:3%;top:8%;height:65%;width:22%;background:#77543e;border:7px solid #553a32}
-.bookshelf:before{content:"";position:absolute;top:32%;width:100%;height:7px;background:#49372e;box-shadow:0 75px #49372e}
-.bookshelf:after{content:"";position:absolute;left:12%;top:5%;width:16px;height:48px;background:#ce785b;box-shadow:30px 0 #d4b76b,60px 0 #6c92a2,90px 0 #b38bc0,10px 88px #b38bc0,45px 88px #d4b76b}
-.scene:not(.library) .bookshelf{display:none}
-.location{position:absolute;top:12px;left:13px;background:#17152dc9;padding:9px 12px;border-radius:7px;font-size:12px;font-weight:bold;z-index:5}
-.character{
- position:absolute;bottom:8%;height:84%;width:205px;left:52%;
- animation:bob 2.5s ease-in-out infinite;
- transform-origin:bottom center;z-index:3;
-}
-.character.friend{left:22%;display:none;animation-delay:.5s}
-.scene.with-friend .friend{display:block}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.character svg{height:100%;width:100%;overflow:visible}
-.speech{margin-top:14px;padding:20px;background:#19192d;border:1px solid #40375b;border-radius:14px}
-.speaker{font-size:13px;color:#b9a4ff;font-weight:bold;margin-bottom:8px}
-#storyText{line-height:1.8;color:#eee;min-height:55px}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:15px}
-.choice{padding:14px;text-align:left;background:#2b2643;color:white;border:1px solid #52456f;border-radius:9px}
-.choice:hover{background:#58448d}
+.hero{padding:65px 8%;background:radial-gradient(ellipse at 75% 20%,#493579,#17152b 55%,#0b0b16)}
+.hero h1{font-size:46px;max-width:650px;margin:0}
+.hero h1 span{color:#ac91ff}
+.hero p{color:#c5bfd7;line-height:1.8;max-width:500px}
+.btn{background:#7958ef;border:0;color:white;padding:14px 24px;border-radius:9px;font-weight:bold}
+.btn:hover{background:#987aff}
+.container{max-width:1100px;margin:auto;padding:35px 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#1a192c;border:1px solid #37304f;border-radius:15px;overflow:hidden}
+.cover{height:160px;display:grid;place-items:center;font-size:70px;background:linear-gradient(135deg,#574484,#202039)}
+.info{padding:18px}
+.info p{color:#aaa;line-height:1.6}
+.info button{width:100%}
 footer{text-align:center;color:#777;padding:30px}
-@media(max-width:600px){
- header{padding:12px;height:auto}nav a{font-size:12px;margin-left:8px}
- .hero{padding:45px 7%}.hero h1{font-size:34px}
- .scene{height:350px}
- .character{width:150px;height:75%;left:52%}
- .character.friend{left:5%}
- .speech{padding:14px}
+
+/* TAM EKRAN OYUN */
+#game{
+display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
+z-index:1000;background:#10101c;
+flex-direction:column;overflow:hidden;
+}
+#game:fullscreen{width:100%;height:100%;background:#10101c}
+.topline{height:38px;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;background:#11111d;border-bottom:1px solid #39334c}
+.exit{
+position:absolute;left:9px;top:5px;background:#302b3c;color:#ddd;
+font-size:11px;padding:7px 12px;border-radius:6px;border:1px solid #554b68;
+}
+.exit:hover{background:#624044;color:white}
+.chapter{font-size:12px;color:#b9a6ff;letter-spacing:2px;font-weight:bold}
+.stage{flex:1;min-height:0;position:relative;overflow:hidden;background:#27303a}
+.world{position:absolute;inset:0;overflow:hidden;transform:scale(1);transition:transform 3.5s cubic-bezier(.2,.7,.2,1)}
+.world.wide{transform:scale(1)}
+.world.close{transform:scale(1.19) translate(-3%,1%)}
+.world.left{transform:scale(1.15) translate(5%,0)}
+.world.right{transform:scale(1.15) translate(-5%,0)}
+.world.follow{transform:scale(1.2) translate(-8%,0)}
+.world.tension{transform:scale(1.27) translate(3%,0)}
+.backdrop{position:absolute;inset:0;background:linear-gradient(#a8bfca 0%,#c4c4b4 64%,#817969 65%,#4b4847 100%)}
+.backdrop:after{
+content:"";position:absolute;bottom:0;height:21%;width:100%;
+background:repeating-linear-gradient(90deg,#635b55 0 3px,#a18b76 3px 100px);
+border-top:8px solid #d2c1a5;
+}
+.lightbeam{position:absolute;left:20%;top:0;width:38%;height:85%;background:linear-gradient(180deg,#fff9d044,transparent);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.ceiling{position:absolute;top:0;width:100%;height:13%;background:#6b6a6c}
+.ceiling:after{content:"";position:absolute;bottom:0;width:100%;height:6px;background:#d6c9ab}
+.lamp{position:absolute;top:8%;left:20%;width:12%;height:9px;background:#fff5ce;box-shadow:0 0 22px 8px #fff5ce55;z-index:1}
+.lamp.two{left:67%}
+.win{
+position:absolute;top:17%;left:7%;width:21%;height:37%;
+background:linear-gradient(135deg,#8ac1d4,#d5e3dc);
+border:10px solid #e5d8c1;box-shadow:inset 0 0 0 3px #87aab1;
+}
+.win:before{content:"";position:absolute;left:48%;height:100%;width:5px;background:#e5d8c1}
+.win:after{content:"";position:absolute;top:48%;height:5px;width:100%;background:#e5d8c1}
+.board{position:absolute;top:17%;right:8%;width:26%;height:28%;background:#416c60;border:10px solid #a78a68;box-shadow:0 8px 12px #2225}
+.board:before{content:"";position:absolute;top:25%;left:12%;width:72%;height:3px;background:#eee4c9;box-shadow:0 30px #eee4c9,0 60px #eee4c9}
+.lockers{position:absolute;left:3%;bottom:20%;height:42%;width:14%;display:flex;gap:3px}
+.lockers span{height:100%;flex:1;background:#567d88;border:4px solid #d2d1c4;position:relative}
+.lockers span:after{content:"";position:absolute;right:3px;top:48%;width:3px;height:17px;background:#ddd}
+.door{position:absolute;right:6%;bottom:20%;height:65%;width:15%;background:#77553c;border:9px solid #d7bd94;border-radius:4px 4px 0 0}
+.door:after{content:"";position:absolute;right:12%;top:52%;width:9px;height:9px;border-radius:50%;background:#eed187}
+.desk{position:absolute;bottom:20%;left:34%;width:26%;height:9%;background:#8a6248;border:5px solid #65442f;border-radius:4px}
+.desk:after{content:"";position:absolute;left:10%;top:90%;width:8px;height:70px;background:#65442f;box-shadow:150px 0 #65442f}
+.bookshelf{display:none;position:absolute;left:4%;top:10%;width:24%;height:68%;background:#79533d;border:9px solid #513c32}
+.bookshelf:before{content:"";position:absolute;top:30%;left:0;width:100%;height:8px;background:#4b362b;box-shadow:0 85px #4b362b}
+.bookshelf:after{content:"";position:absolute;left:12%;top:5%;width:17px;height:50px;background:#d28b60;box-shadow:30px 0 #d8b66e,60px 0 #6688a5,90px 0 #9a7cba,15px 90px #719b87,50px 90px #c57c5a}
+.monitor{display:none;position:absolute;right:7%;top:17%;width:47%;height:35%;background:#20283a;border:12px solid #565363}
+.monitor:before{content:"";position:absolute;left:5%;top:10%;height:70%;width:41%;background:linear-gradient(135deg,#405d6a,#152b38);border:3px solid #9093a0;box-shadow:110% 0 #333}
+.monitor:after{content:"CAM 01     CAM 02";position:absolute;bottom:5%;left:10%;color:#b8cecd;font-size:10px;letter-spacing:3px}
+#stage[data-scene="library"] .backdrop{background:linear-gradient(#9b806b 0%,#c0a68a 64%,#927457 65%,#50453d 100%)}
+#stage[data-scene="library"] .bookshelf{display:block}
+#stage[data-scene="library"] .win{left:43%;width:20%}
+#stage[data-scene="library"] .board,#stage[data-scene="library"] .lockers{display:none}
+#stage[data-scene="security"] .backdrop{background:linear-gradient(#434451 0%,#646071 64%,#62534b 65%,#3a3438 100%)}
+#stage[data-scene="security"] .monitor{display:block}
+#stage[data-scene="security"] .win,#stage[data-scene="security"] .board{display:none}
+#stage[data-scene="security"] .lockers{display:none}
+#stage[data-scene="exit"] .backdrop{background:linear-gradient(#657a87 0%,#a5aaa7 64%,#756c60 65%,#34353a 100%)}
+#stage[data-scene="exit"] .win{width:40%;height:50%;left:30%;background:linear-gradient(135deg,#263b50,#1d2636)}
+#stage[data-scene="exit"] .board,#stage[data-scene="exit"] .lockers{display:none}
+#stage[data-scene="storage"] .backdrop{background:linear-gradient(#4b494b 0%,#76665a 64%,#5c4b41 65%,#302b2d 100%)}
+#stage[data-scene="storage"] .win{display:none}
+#stage[data-scene="storage"] .board{background:#393b3e}
+#stage[data-scene="storage"] .lockers{display:none}
+#stage[data-scene="storage"] .door{background:#51483f}
+
+/* Karakterler */
+.character{
+position:absolute;bottom:5%;width:190px;height:88%;max-height:360px;
+transform-origin:bottom center;animation:idle 2.8s ease-in-out infinite;
+z-index:4;
+}
+#arda{left:37%}
+#ece{left:65%;display:none;animation-delay:.4s}
+#stage.show-ece #ece{display:block}
+#zombie{display:none;left:73%;width:150px;opacity:.9;filter:brightness(.78);z-index:2}
+#stage.show-zombie #zombie{display:block}
+.character svg{width:100%;height:100%;overflow:visible}
+@keyframes idle{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.character[data-motion="walk"]{animation:walk 2.5s ease-in-out forwards}
+.character[data-motion="run"]{animation:run 1.5s ease-in-out forwards}
+.character[data-motion="hide"]{animation:hide 1.5s forwards}
+@keyframes walk{0%{translate:0 0}35%{translate:65px 0}70%{translate:125px 0}100%{translate:160px 0}}
+@keyframes run{0%{translate:0 0}100%{translate:230px 0}}
+@keyframes hide{0%{translate:0 0}100%{translate:0 100px;scale:.8}}
+.leg-a,.leg-b,.arm-a,.arm-b{transform-box:fill-box;transform-origin:top center}
+.character[data-motion="walk"] .leg-a,.character[data-motion="run"] .leg-a{animation:legs .35s infinite alternate}
+.character[data-motion="walk"] .leg-b,.character[data-motion="run"] .leg-b{animation:legs .35s infinite alternate-reverse}
+.character[data-motion="walk"] .arm-a,.character[data-motion="run"] .arm-a{animation:arms .35s infinite alternate}
+.character[data-motion="walk"] .arm-b,.character[data-motion="run"] .arm-b{animation:arms .35s infinite alternate-reverse}
+@keyframes legs{to{transform:rotate(22deg)}}
+@keyframes arms{to{transform:rotate(-24deg)}}
+.talking .mouth{animation:talk .25s infinite alternate}
+@keyframes talk{to{transform:scaleY(2)}}
+.phone{
+display:none;position:absolute;right:5%;top:8%;z-index:8;
+background:#212438eF;border:1px solid #a18bff;border-radius:12px;
+padding:13px 16px;max-width:280px;box-shadow:0 10px 40px #0008;
+animation:pop .4s ease-out;
+}
+.phone b{color:#b59fff;font-size:12px}
+.phone p{margin:7px 0 0;font-size:12px;line-height:1.5}
+.phone.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.shadow{display:none;position:absolute;right:5%;bottom:13%;height:65%;width:90px;background:#14141e;border-radius:45% 45% 10% 10%;opacity:.65;filter:blur(7px);z-index:1}
+#stage.show-shadow .shadow{display:block}
+.location{position:absolute;top:16px;left:18px;background:#151522aa;padding:8px 12px;border-radius:6px;font-size:11px;letter-spacing:1px;z-index:9}
+
+/* Diyalog en alt bölümde */
+.dialogue{
+flex-shrink:0;min-height:155px;background:linear-gradient(135deg,#171526,#222037);
+border-top:2px solid #62518a;padding:13px 5% 15px;
+display:flex;flex-direction:column;justify-content:center;
+position:relative;z-index:10;
+}
+.speaker{color:#b5a0ff;font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:7px}
+#text{font-size:15px;line-height:1.65;color:#f2eff9;max-width:1100px;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.choices{display:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;margin-top:11px;max-width:1100px}
+.choices.show{display:grid}
+.choice{background:#302947;color:#eee;border:1px solid #63527e;border-radius:8px;text-align:left;padding:12px;font-size:13px;transition:.2s}
+.choice:hover{background:#57437e;border-color:#b49aff;transform:translateY(-2px)}
+.waiting{height:3px;background:#ffffff17;margin-top:10px;overflow:hidden;border-radius:5px}
+.waiting span{display:block;height:100%;width:0;background:#9c82ff;transition:width .4s linear}
+@media(max-width:650px){
+header{padding:12px;height:auto}nav a{font-size:12px;margin-left:8px}
+.hero{padding:45px 7%}.hero h1{font-size:34px}
+.character{width:130px;height:70%;bottom:6%}
+#arda{left:27%}#ece{left:58%}#zombie{width:100px;left:70%}
+.stage{min-height:0}
+.dialogue{min-height:180px;padding:12px}
+#text{font-size:13px}
+.choices{grid-template-columns:1fr}
+.choice{padding:10px}
 }
 </style>
 </head>
@@ -110,181 +179,579 @@ footer{text-align:center;color:#777;padding:30px}
 
 <section class="hero">
  <h1>Hikâyenin <span>kahramanı</span> sen ol!</h1>
- <p>Farklı dünyalara gir, karakterlerle tanış, kararlarını kendin ver. Her seçim başka bir maceraya dönüşsün.</p>
- <a href="#games"><button class="main-button">OYUNLARI KEŞFET →</button></a>
+ <p>Kararlarını ver. Yeni karakterlerle tanış. Her seçimin başka bir macera başlatsın.</p>
+ <a href="#games"><button class="btn">OYUNLARI KEŞFET →</button></a>
 </section>
 
 <main class="container" id="games">
- <h2>✦ Oyun koleksiyonu</h2>
- <div class="games">
+ <h2>✦ Hikâyeli Oyunlar</h2>
+ <div class="cards">
   <div class="card">
-   <div class="card-cover">🏫</div>
-   <div class="card-info">
-    <h3>Gizemli Okul</h3>
-    <p>Bir zarf, eski bir okul ve çözülmesi gereken büyük bir sır.</p>
-    <button onclick="startGame()">OYNA →</button>
-   </div>
-  </div>
-  <div class="card">
-   <div class="card-cover">🌲</div>
-   <div class="card-info">
-    <h3>Kayıp Orman</h3>
-    <p>Gizemli bir ormanda kaybolan yolu bul.</p>
-    <button onclick="alert('Bu oyun yakında!')">YAKINDA</button>
+   <div class="cover">🧟</div>
+   <div class="info">
+    <h3>SON IŞIK</h3>
+    <p>Okulda başlayan gizemli zombi salgınında arkadaşlarını bul ve doğru kararları ver.</p>
+    <button class="btn" onclick="startGame()">OYNA →</button>
    </div>
   </div>
  </div>
 </main>
+<footer>© 2026 HikâyeLand</footer>
 
-<section id="game">
- <div class="game-top">
-  <span id="chapter">GİZEMLİ OKUL</span>
-  <button class="exit" onclick="exitGame()">✕ ÇIKIŞ</button>
+<div id="game">
+ <div class="topline">
+  <button class="exit" onclick="exitGame()">← ÇIKIŞ</button>
+  <span class="chapter" id="chapter">SON IŞIK</span>
  </div>
 
- <div class="scene classroom" id="scene">
-  <div class="sunlight"></div>
-  <div class="location" id="location">SINIF</div>
-  <div class="window"></div>
-  <div class="board"></div>
-  <div class="locker"></div>
-  <div class="bookshelf"></div>
-  <div class="desk"></div>
-  <div class="desk second"></div>
+ <div class="stage" id="stage" data-scene="hall">
+  <div class="world wide" id="world">
+   <div class="backdrop"></div>
+   <div class="ceiling"></div>
+   <div class="lamp"></div><div class="lamp two"></div>
+   <div class="lightbeam"></div>
+   <div class="win"></div>
+   <div class="board"></div>
+   <div class="lockers"><span></span><span></span><span></span><span></span></div>
+   <div class="door"></div>
+   <div class="desk"></div>
+   <div class="bookshelf"></div>
+   <div class="monitor"></div>
+   <div class="shadow"></div>
+   <div class="location" id="location">OKUL KORİDORU</div>
 
-  <!-- Ana karakter -->
-  <div class="character">
-   <svg viewBox="0 0 180 340" aria-label="Ana karakter">
-    <ellipse cx="90" cy="327" rx="42" ry="8" fill="#24202d55"/>
-    <!-- Legs -->
-    <path d="M70 235 L64 292 L57 316 M110 235 L116 292 L124 316" fill="none" stroke="#292631" stroke-width="18" stroke-linecap="round"/>
-    <path d="M70 235 L64 292 L57 316 M110 235 L116 292 L124 316" fill="none" stroke="#33435e" stroke-width="13" stroke-linecap="round"/>
-    <!-- Shoes -->
-    <path d="M45 315 Q60 308 70 320 L72 328 L43 328 Q39 323 45 315Z M111 320 Q124 309 136 318 L140 328 L111 328Z" fill="#e8e4df" stroke="#292631" stroke-width="4"/>
-    <!-- Arms -->
-    <path d="M65 143 L45 193 L49 231 M115 143 L135 193 L131 231" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/>
-    <path d="M65 143 L45 193 L49 231 M115 143 L135 193 L131 231" fill="none" stroke="#edb58e" stroke-width="13" stroke-linecap="round"/>
-    <!-- Neck -->
-    <rect x="79" y="111" width="22" height="36" rx="8" fill="#edb58e" stroke="#292631" stroke-width="3"/>
-    <!-- Shirt -->
-    <path d="M75 136 L61 145 L49 170 L65 181 L73 174 L69 249 L111 249 L107 174 L115 181 L131 170 L119 145 L105 136 Q90 151 75 136Z" fill="#5282ca" stroke="#292631" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M89 155 L89 237" stroke="#ffffff55" stroke-width="3"/>
-    <path d="M77 143 L90 157 L103 143" fill="none" stroke="#d7e6ff" stroke-width="2"/>
-    <!-- Head and ears -->
-    <circle cx="90" cy="76" r="43" fill="#edb58e" stroke="#292631" stroke-width="4"/>
-    <circle cx="47" cy="83" r="8" fill="#edb58e" stroke="#292631" stroke-width="3"/>
-    <circle cx="133" cy="83" r="8" fill="#edb58e" stroke="#292631" stroke-width="3"/>
-    <!-- Hair -->
-    <path d="M48 76 Q42 35 69 25 Q98 8 121 30 Q139 44 132 78 L119 62 Q107 63 99 48 Q82 67 55 61Z" fill="#493126" stroke="#292631" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M58 44 Q63 24 83 22" fill="none" stroke="#75503a" stroke-width="4" stroke-linecap="round"/>
-    <!-- Eyebrows and eyes -->
-    <path d="M70 77 Q78 71 84 77 M98 77 Q105 71 112 77" fill="none" stroke="#493126" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="78" cy="88" rx="3.5" ry="5" fill="#292631"/>
-    <ellipse cx="104" cy="88" rx="3.5" ry="5" fill="#292631"/>
-    <!-- Nose and smile -->
-    <path d="M90 91 L87 103 L93 104" fill="none" stroke="#c78969" stroke-width="2" stroke-linecap="round"/>
-    <path d="M79 113 Q90 121 102 113" fill="none" stroke="#9a554d" stroke-width="3" stroke-linecap="round"/>
-   </svg>
-  </div>
+   <div class="phone" id="phone">
+    <b>⚠ ACİL DURUM BİLDİRİMİ</b>
+    <p>Şehir merkezinde açıklanamayan olaylar yaşanıyor. Güvenli bir yerde kalın.</p>
+   </div>
 
-  <!-- Arkadaş karakter -->
-  <div class="character friend">
-   <svg viewBox="0 0 180 340" aria-label="Arkadaş karakter">
-    <ellipse cx="90" cy="327" rx="42" ry="8" fill="#24202d55"/>
-    <path d="M70 235 L64 292 L57 316 M110 235 L116 292 L124 316" fill="none" stroke="#292631" stroke-width="18" stroke-linecap="round"/>
-    <path d="M70 235 L64 292 L57 316 M110 235 L116 292 L124 316" fill="none" stroke="#394b58" stroke-width="13" stroke-linecap="round"/>
-    <path d="M45 315 Q60 308 70 320 L72 328 L43 328Z M111 320 Q124 309 136 318 L140 328 L111 328Z" fill="#e8e4df" stroke="#292631" stroke-width="4"/>
-    <path d="M65 143 L45 193 L49 231 M115 143 L135 193 L131 231" fill="none" stroke="#292631" stroke-width="19" stroke-linecap="round"/>
-    <path d="M65 143 L45 193 L49 231 M115 143 L135 193 L131 231" fill="none" stroke="#e9b28a" stroke-width="13" stroke-linecap="round"/>
-    <rect x="79" y="111" width="22" height="36" rx="8" fill="#e9b28a" stroke="#292631" stroke-width="3"/>
-    <path d="M75 136 L61 145 L49 170 L65 181 L73 174 L69 249 L111 249 L107 174 L115 181 L131 170 L119 145 L105 136 Q90 151 75 136Z" fill="#4aa18b" stroke="#292631" stroke-width="4"/>
-    <path d="M90 155 L90 237" stroke="#ffffff55" stroke-width="3"/>
-    <circle cx="90" cy="76" r="43" fill="#e9b28a" stroke="#292631" stroke-width="4"/>
-    <circle cx="47" cy="83" r="8" fill="#e9b28a" stroke="#292631" stroke-width="3"/>
-    <circle cx="133" cy="83" r="8" fill="#e9b28a" stroke="#292631" stroke-width="3"/>
-    <path d="M48 78 Q43 28 88 22 Q128 14 134 76 L121 61 Q103 70 91 48 Q73 67 54 65Z" fill="#302c2b" stroke="#292631" stroke-width="4"/>
-    <path d="M70 77 Q78 71 84 77 M98 77 Q105 71 112 77" fill="none" stroke="#493126" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="78" cy="88" rx="3.5" ry="5" fill="#292631"/>
-    <ellipse cx="104" cy="88" rx="3.5" ry="5" fill="#292631"/>
-    <path d="M90 91 L87 103 L93 104 M79 113 Q90 121 102 113" fill="none" stroke="#9a554d" stroke-width="3" stroke-linecap="round"/>
-   </svg>
+   <!-- ARDA -->
+   <div class="character" id="arda">
+    <svg viewBox="0 0 180 340" aria-label="Arda">
+     <ellipse cx="90" cy="327" rx="43" ry="8" fill="#17152355"/>
+     <g class="leg-a">
+      <path d="M76 225 L68 290 L58 315" fill="none" stroke="#292631" stroke-width="18" stroke-linecap="round"/>
+      <path d="M76 225 L68 290 L58 315" fill="none" stroke="#35435b" stroke-width="13" stroke-linecap="round"/>
+      <path d="M47 314 Q64 305 72 320 L73 329 L44 329 Q40 322 47 314Z" fill="#ece9e4" stroke="#292631" stroke-width="4"/>
+     </g>
+     <g class="leg-b">
+      <path d="M106 225 L115 290 L125 315" fill="none" stroke="#292631" stroke-width="18" stroke-linecap="round"/>
+      <path d="M106 225 L115 290 L125 315" fill="none" stroke="#35435b" stroke-width="13" stroke-linecap="round"/>
+      <path d="M111 320 Q125 306 136 316 L141 329 L112 329Z" fill="#ece9e4" stroke="#292631" stroke-width="4"/>
+     </g>
+     <g class="arm-a">
+      <path d="M66 140 L47 190 L49 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/>
+      <path d="M66 140 L47 190 L49 228" fill="none" stroke="#e9b18b" stroke-width="14" stroke-linecap="round"/>
+     </g>
+     <g class="arm-b">
+      <path d="M114 140 L133 190 L131 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/>
+      <path d="M114 140 L133 190 L131 228" fill="none" stroke="#e9b18b" stroke-width="14" stroke-linecap="round"/>
+     </g>
+     <path d="M75 127 Q90 143 105 127 L119 143 L134 172 L117 184 L112 175 L114 247 L66 247 L68 175 L62 184 L46 172 L62 143Z" fill="#7254b9" stroke="#292631" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M78 136 Q90 165 102 136 L108 144 Q90 177 72 144Z" fill="#49377e"/>
+     <path d="M90 158 L90 236" stroke="#d8cbef" stroke-width="2" opacity=".5"/>
+     <path d="M78 190 L102 190" stroke="#d8cbef" stroke-width="2" opacity=".35"/>
+     <rect x="80" y="107" width="20" height="33" rx="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
+     <circle cx="90" cy="77" r="43" fill="#e9b18b" stroke="#292631" stroke-width="4"/>
+     <circle cx="47" cy="84" r="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
+     <circle cx="133" cy="84" r="8" fill="#e9b18b" stroke="#292631" stroke-width="3"/>
+     <path d="M47 75 Q39 35 70 22 Q85 14 103 21 L112 12 L120 29 Q143 42 132 79 L121 66 L112 45 Q95 69 65 62 L56 80Z" fill="#493024" stroke="#292631" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M62 38 Q72 24 91 27" fill="none" stroke="#79533b" stroke-width="4" stroke-linecap="round"/>
+     <path d="M70 76 Q79 71 85 77 M98 77 Q107 71 114 77" fill="none" stroke="#493024" stroke-width="3" stroke-linecap="round"/>
+     <ellipse cx="78" cy="88" rx="3.7" ry="5.3" fill="#27242d"/>
+     <ellipse cx="105" cy="88" rx="3.7" ry="5.3" fill="#27242d"/>
+     <path d="M90 92 L87 103 L93 105" fill="none" stroke="#c88a6c" stroke-width="2"/>
+     <path class="mouth" d="M79 115 Q90 123 102 115" fill="none" stroke="#974e4a" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+   </div>
+
+   <!-- ECE -->
+   <div class="character" id="ece">
+    <svg viewBox="0 0 180 340" aria-label="Ece">
+     <ellipse cx="90" cy="327" rx="43" ry="8" fill="#17152355"/>
+     <g class="leg-a">
+      <path d="M76 225 L67 290 L58 315" fill="none" stroke="#292631" stroke-width="18" stroke-linecap="round"/>
+      <path d="M76 225 L67 290 L58 315" fill="none" stroke="#354052" stroke-width="13" stroke-linecap="round"/>
+      <path d="M47 314 Q64 305 72 320 L73 329 L44 329Z" fill="#e9e7e4" stroke="#292631" stroke-width="4"/>
+     </g>
+     <g class="leg-b">
+      <path d="M106 225 L115 290 L125 315" fill="none" stroke="#292631" stroke-width="18" stroke-linecap="round"/>
+      <path d="M106 225 L115 290 L125 315" fill="none" stroke="#354052" stroke-width="13" stroke-linecap="round"/>
+      <path d="M111 320 Q125 306 136 316 L141 329 L112 329Z" fill="#e9e7e4" stroke="#292631" stroke-width="4"/>
+     </g>
+     <g class="arm-a">
+      <path d="M66 140 L47 190 L49 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/>
+      <path d="M66 140 L47 190 L49 228" fill="none" stroke="#efb99a" stroke-width="14" stroke-linecap="round"/>
+     </g>
+     <g class="arm-b">
+      <path d="M114 140 L133 190 L131 228" fill="none" stroke="#292631" stroke-width="20" stroke-linecap="round"/>
+      <path d="M114 140 L133 190 L131 228" fill="none" stroke="#efb99a" stroke-width="14" stroke-linecap="round"/>
+     </g>
+     <path d="M75 127 Q90 143 105 127 L119 143 L134 172 L117 184 L112 175 L114 247 L66 247 L68 175 L62 184 L46 172 L62 143Z" fill="#398e94" stroke="#292631" stroke-width="4"/>
+     <path d="M90 151 L90 238" stroke="#b4e3d9" stroke-width="3" opacity=".7"/>
+     <path d="M74 146 L90 162 L106 146" fill="none" stroke="#c3ede0" stroke-width="3"/>
+     <rect x="80" y="107" width="20" height="33" rx="8" fill="#efb99a" stroke="#292631" stroke-width="3"/>
+     <circle cx="90" cy="77" r="43" fill="#efb99a" stroke="#292631" stroke-width="4"/>
+     <circle cx="47" cy="84" r="8" fill="#efb99a" stroke="#292631" stroke-width="3"/>
+     <circle cx="133" cy="84" r="8" fill="#efb99a" stroke="#292631" stroke-width="3"/>
+     <path d="M49 76 Q36 38 67 23 Q94 4 120 29 Q145 46 131 100 Q124 76 118 68 Q99 73 75 66 L60 88Z" fill="#58362c" stroke="#292631" stroke-width="4"/>
+     <path d="M124 45 Q154 49 149 84 Q146 111 125 109" fill="none" stroke="#58362c" stroke-width="13" stroke-linecap="round"/>
+     <path d="M70 76 Q79 71 85 77 M98 77 Q107 71 114 77" fill="none" stroke="#58362c" stroke-width="3" stroke-linecap="round"/>
+     <ellipse cx="78" cy="88" rx="3.7" ry="5.3" fill="#27242d"/>
+     <ellipse cx="105" cy="88" rx="3.7" ry="5.3" fill="#27242d"/>
+     <path d="M90 92 L87 103 L93 105" fill="none" stroke="#c88a6c" stroke-width="2"/>
+     <path class="mouth" d="M79 115 Q90 123 102 115" fill="none" stroke="#974e4a" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+   </div>
+
+   <!-- ZOMBİ -->
+   <div class="character" id="zombie">
+    <svg viewBox="0 0 180 340" aria-label="Zombi">
+     <ellipse cx="90" cy="327" rx="45" ry="9" fill="#11182099"/>
+     <path d="M70 231 L61 292 L55 316 M110 231 L121 292 L127 316" fill="none" stroke="#302f37" stroke-width="20" stroke-linecap="round"/>
+     <path d="M70 231 L61 292 L55 316 M110 231 L121 292 L127 316" fill="none" stroke="#555e4b" stroke-width="14" stroke-linecap="round"/>
+     <path d="M66 128 L50 173 L35 210 M114 128 L132 174 L147 209" fill="none" stroke="#555e4b" stroke-width="19" stroke-linecap="round"/>
+     <path d="M65 126 L115 126 L130 239 L50 239Z" fill="#666b53" stroke="#292b31" stroke-width="4"/>
+     <path d="M90 140 L90 228 M64 176 L114 176" stroke="#a5a287" stroke-width="3" opacity=".5"/>
+     <rect x="80" y="105" width="20" height="34" rx="8" fill="#9ba47b"/>
+     <circle cx="90" cy="75" r="42" fill="#9ba47b" stroke="#34373a" stroke-width="4"/>
+     <path d="M49 69 Q42 32 72 23 Q111 11 133 51 L127 78 L111 52 L94 68 L66 55Z" fill="#44443d" stroke="#34373a" stroke-width="4"/>
+     <ellipse cx="76" cy="88" rx="5" ry="7" fill="#29332a"/>
+     <ellipse cx="107" cy="88" rx="5" ry="7" fill="#29332a"/>
+     <path d="M65 78 L84 74 M98 74 L118 78" stroke="#45473b" stroke-width="4"/>
+     <path d="M74 117 Q90 108 107 117" stroke="#4e3935" stroke-width="4" fill="none"/>
+     <path d="M65 47 L52 36 M121 40 L132 27" stroke="#555449" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+   </div>
   </div>
  </div>
 
- <div class="speech">
+ <div class="dialogue">
   <div class="speaker" id="speaker">ANLATICI</div>
-  <p id="storyText"></p>
+  <div id="text">Hikâye başlıyor...</div>
   <div class="choices" id="choices"></div>
+  <div class="waiting"><span id="progress"></span></div>
  </div>
-</section>
-
-<footer>© 2026 HikâyeLand • Kendi hikâyeni seç.</footer>
+</div>
 
 <script>
-const scenes=[
-{
-place:"SINIF",bg:"classroom",speaker:"ANLATICI",friend:false,
-text:"Pazartesi sabahı. Sınıfa girdiğinde sıranın üzerinde isminin yazdığı gizemli bir zarf görüyorsun. İçinde şöyle yazıyor: 'Gerçeği öğrenmek istiyorsan eski bodruma gel.' Ne yapacaksın?",
-choices:[["Bodruma git.",1],["Arkadaşın Mert'i bul.",2]]
-},
-{
-place:"OKUL KORİDORU",bg:"",speaker:"ANLATICI",friend:false,
-text:"Uzun koridorda ilerliyorsun. Lambalardan biri aralıklarla yanıp sönüyor. Bodrum kapısının önündesin. Kapı hafifçe aralık.",
-choices:[["Kapıyı açıp içeri gir.",3],["Önce sınıfa geri dön.",0]]
-},
-{
-place:"SINIF",bg:"classroom",speaker:"MERT",friend:true,
-text:"Mert: 'Bu zarfı daha önce görmüştüm! Geçen yıl okulda kaybolan eski bir öğrenciye ait olabilir. Bence birlikte araştırmalıyız.'",
-choices:[["Mert ile bodruma git.",3],["Kütüphaneye gidip araştır.",4]]
-},
-{
-place:"ESKİ BODRUM",bg:"basement",speaker:"ANLATICI",friend:false,
-text:"Bodrum karanlık ve sessiz. Eski bir masanın üzerinde kilitli kutu, yanında da tozlu bir defter var. Kutunun üzerinde küçük bir yıldız işareti bulunuyor.",
-choices:[["Defteri incele.",5],["Kutuyu açmayı dene.",6]]
-},
-{
-place:"KÜTÜPHANE",bg:"library",speaker:"MERT",friend:true,
-text:"Mert: 'Şu eski gazetelere bak! Geçen yıl bodrumun kapatıldığı yazıyor. Haberin altında da yıldız şeklinde bir işaret var.'",
-choices:[["Gazeteyi yanına al ve bodruma git.",3],["Arşivdeki fotoğrafı incele.",5]]
-},
-{
-place:"GİZEMLİ DEFTER",bg:"basement",speaker:"ANLATICI",friend:false,
-text:"Defterin içinden sararmış bir fotoğraf çıkıyor. Fotoğrafta bodrumdaki masanın arkasında gizli bir kapı var. Arka tarafta küçük bir anahtar çizilmiş.",
-choices:[["Masayı araştır.",6],["Fotoğrafı Mert'e göster.",4]]
-},
-{
-place:"GİZLİ ODA",bg:"secret",speaker:"ANLATICI",friend:true,
-text:"Kutunun içinden eski bir anahtar çıktı! Yıldız işaretli kapıyı açtığında okulun geçmişine ait gizli bir oda buluyorsun. Duvarlarda yıllardır kayıp olan okul kupasının fotoğrafları var. Büyük gizem henüz bitmedi!",
-choices:[["Hikâyeyi baştan oyna.",0]]
+const game=document.getElementById("game");
+const stage=document.getElementById("stage");
+const world=document.getElementById("world");
+const choicesBox=document.getElementById("choices");
+const phone=document.getElementById("phone");
+const arda=document.getElementById("arda");
+const ece=document.getElementById("ece");
+const zombie=document.getElementById("zombie");
+
+let timers=[];
+let currentScene="";
+let opened=false;
+
+function clearTimers(){
+ timers.forEach(clearTimeout);
+ timers=[];
 }
-];
+function later(fn,ms){
+ timers.push(setTimeout(fn,ms));
+}
 
 function startGame(){
- document.getElementById("game").style.display="block";
- document.getElementById("game").scrollIntoView({behavior:"smooth"});
- showScene(0);
+ game.style.display="flex";
+ document.body.style.overflow="hidden";
+ opened=true;
+ if(game.requestFullscreen){
+  game.requestFullscreen().catch(()=>{});
+ }
+ play("intro");
 }
+
 function exitGame(){
- document.getElementById("game").style.display="none";
- document.getElementById("games").scrollIntoView({behavior:"smooth"});
+ clearTimers();
+ opened=false;
+ choicesBox.classList.remove("show");
+ game.style.display="none";
+ document.body.style.overflow="";
+ if(document.fullscreenElement){
+  document.exitFullscreen().catch(()=>{});
+ }
 }
-function showScene(n){
- const s=scenes[n];
- const scene=document.getElementById("scene");
- scene.className="scene "+s.bg+(s.friend?" with-friend":"");
- document.getElementById("location").innerText=s.place;
- document.getElementById("speaker").innerText=s.speaker;
- document.getElementById("chapter").innerText="GİZEMLİ OKUL • SAHNE "+(n+1);
- document.getElementById("storyText").innerText=s.text;
- const area=document.getElementById("choices");
- area.innerHTML="";
- s.choices.forEach(c=>{
-  const button=document.createElement("button");
-  button.className="choice";
-  button.innerText=c[0];
-  button.onclick=()=>showScene(c[1]);
-  area.appendChild(button);
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape" && opened && document.fullscreenElement){
+  exitGame();
+ }
+});
+
+function setCharacter(id,motion){
+ const el=document.getElementById(id);
+ el.dataset.motion="";
+ void el.offsetWidth;
+ el.dataset.motion=motion||"idle";
+}
+function camera(type){
+ world.className="world "+(type||"wide");
+}
+function say(speaker,text){
+ document.getElementById("speaker").innerText=speaker;
+ const t=document.getElementById("text");
+ t.style.animation="none";
+ void t.offsetWidth;
+ t.style.animation="fade .35s";
+ t.innerText=text;
+}
+
+function showChoices(list){
+ choicesBox.innerHTML="";
+ list.forEach(item=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  b.innerText=item.label;
+  b.onclick=()=>{
+   if(!choicesBox.classList.contains("show"))return;
+   choicesBox.classList.remove("show");
+   clearTimers();
+   document.getElementById("progress").style.width="0%";
+   play(item.next);
+  };
+  choicesBox.appendChild(b);
  });
+ choicesBox.classList.add("show");
+}
+
+const stories={
+
+intro:{
+ title:"SON IŞIK • 01",
+ location:"OKUL KORİDORU",
+ scene:"hall",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Saat 18.42. Okulda son ders biteli birkaç dakika olmuştu. Arda, çantasını omzuna takıp koridorda ilerliyordu.",cam:"wide",motion:"walk"},
+  {at:3800,s:"ARDA",t:"Ece yine ortadan kayboldu. Bir dakika bekleyeyim, belki sınıftadır.",cam:"follow",motion:"idle",talk:"arda"},
+  {at:7500,s:"TELEFON",t:"Telefonuna acil bir bildirim geldi: Şehir merkezinde açıklanamayan olaylar yaşanıyor. Vatandaşların güvenli bir yerde kalması isteniyor.",cam:"close",phone:true},
+  {at:10800,s:"ARDA",t:"Ne oluyor ya? Bir de Ece hâlâ cevap vermiyor... Şu koridordan gelen ses de ne?",cam:"right",zombie:true,shadow:true}
+ ],
+ options:[
+  {label:"📚 Ece'yi bulmak için kütüphaneye git",next:"library"},
+  {label:"📹 Güvenlik odasındaki kameralara bak",next:"security"},
+  {label:"🚪 Okulun ana çıkışına git",next:"exit"}
+ ]
+},
+
+library:{
+ title:"SON IŞIK • KÜTÜPHANE",
+ location:"OKUL KÜTÜPHANESİ",
+ scene:"library",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Arda, kütüphaneye doğru hızlı adımlarla ilerledi. Koridorun sonundaki kapı tam kapanmamıştı.",cam:"left",motion:"walk"},
+  {at:4000,s:"ARDA",t:"Ece? Burada mısın? Şaka yapıyorsan hiç komik değil!",cam:"follow",motion:"idle"},
+  {at:8000,s:"ECE",t:"Arda? Sesini duydum! Buradayım, şu kitaplıkların arkasındayım. Ama hemen gelme...",cam:"close",friend:true,shadow:true}
+ ],
+ options:[
+  {label:"Ece'nin yanına git",next:"meet"},
+  {label:"Önce kitaplığın arkasındaki gölgeyi incele",next:"shelf"},
+  {label:"Kütüphane kapısını kapat",next:"lock"}
+ ]
+},
+
+meet:{
+ title:"SON IŞIK • BULUŞMA",
+ location:"KÜTÜPHANE",
+ scene:"library",
+ actors:["arda","ece"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Arda kitaplıkların arasından geçti. Ece'yi bir masanın yanında buldu. İkisi de oldukça şaşkındı.",cam:"wide"},
+  {at:4000,s:"ARDA",t:"Ece! İyi misin? Telefonuma bakıyorum, hiçbir şeye cevap vermiyorsun.",cam:"close",talk:"arda"},
+  {at:8000,s:"ECE",t:"Telefonum çekmiyor. Koridorda biri vardı. Normal bir insan gibi yürümüyordu... Sonra birden ortadan kayboldu.",cam:"right",talk:"ece"}
+ ],
+ options:[
+  {label:"Ece'ye gördüğü kişiyi ayrıntılı sor",next:"question"},
+  {label:"İkiniz birlikte güvenlik odasına gidin",next:"security"},
+  {label:"Kütüphanede saklanacak bir yer ara",next:"hide"}
+ ]
+},
+
+shelf:{
+ title:"SON IŞIK • GÖLGE",
+ location:"KÜTÜPHANE",
+ scene:"library",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Arda, kitaplığın arkasından gelen sesi dinledi. Bir kitap yere düştü. Ardından yavaş adımlar duyuldu.",cam:"tension"},
+  {at:4000,s:"ARDA",t:"Kim var orada? Ece, sen misin?",cam:"close",motion:"idle"},
+  {at:8000,s:"ANLATICI",t:"Kitaplığın arkasından bir zombi belirdi. Arda hemen geriye çekildi. Zombi ona doğru ilerlemeye başladı.",cam:"left",zombie:true,shadow:false,motion:"run"}
+ ],
+ options:[
+  {label:"Ece'ye doğru koş",next:"meet"},
+  {label:"Kütüphanenin arka kapısından çık",next:"escape"},
+  {label:"Masaların arkasına saklan",next:"hide"}
+ ]
+},
+
+question:{
+ title:"SON IŞIK • ŞÜPHE",
+ location:"KÜTÜPHANE",
+ scene:"library",
+ actors:["arda","ece"],
+ beats:[
+  {at:0,s:"ARDA",t:"Arda: 'O kişinin üzerinde ne vardı? Onu daha önce gördün mü?'",cam:"close",talk:"arda"},
+  {at:4200,s:"ECE",t:"Ece: 'Üzerinde eski bir okul kıyafeti vardı. Yüzünü tam göremedim. Ama gözleri... gerçekten tuhaftı.'",cam:"right",talk:"ece"},
+  {at:8500,s:"ANLATICI",t:"Koridordan bir kapının sertçe kapandığı duyuldu. İkisi de aynı anda kapıya baktı.",cam:"tension"}
+ ],
+ options:[
+  {label:"Güvenlik odasına git",next:"security"},
+  {label:"Kütüphaneden arka kapıyla çık",next:"escape"},
+  {label:"Kapının arkasını kontrol et",next:"shelf"}
+ ]
+},
+
+security:{
+ title:"SON IŞIK • GÜVENLİK",
+ location:"GÜVENLİK ODASI",
+ scene:"security",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Güvenlik odasına girdin. Duvarın karşısında okulun koridorlarını gösteren monitörler bulunuyor. Bazı kameralar çalışmıyor.",cam:"left",motion:"walk"},
+  {at:4000,s:"ARDA",t:"Tamam... Şu kamerayı açabilirsem Ece'nin nerede olduğunu görebilirim.",cam:"close"},
+  {at:8000,s:"ANLATICI",t:"Ekranlardan birinde koridorda dolaşan birini gördün. Diğer ekranda ise kütüphanenin kapısı yavaşça açılıyordu.",cam:"right",shadow:true}
+ ],
+ options:[
+  {label:"Kütüphane kamerasını büyüt",next:"cameras"},
+  {label:"Okulun anons sistemini kullan",next:"announcement"},
+  {label:"Hemen Ece'yi aramaya git",next:"meet"}
+ ]
+},
+
+cameras:{
+ title:"SON IŞIK • KAMERA KAYDI",
+ location:"GÜVENLİK ODASI",
+ scene:"security",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Kamerayı büyüttün. Görüntüde Ece'ye benzeyen biri kitaplıkların arasında duruyor.",cam:"close"},
+  {at:4200,s:"ARDA",t:"Bu kesin Ece! Ama arkasında duran şey de ne?",cam:"tension",zombie:true},
+  {at:8500,s:"ANLATICI",t:"Kamera bir anda karardı. Monitör yeniden açıldığında koridor tamamen boştu.",cam:"wide"}
+ ],
+ options:[
+  {label:"Kütüphaneye git",next:"meet"},
+  {label:"Önce elektrik odasını kontrol et",next:"electric"},
+  {label:"Ana çıkışa doğru ilerle",next:"exit"}
+ ]
+},
+
+announcement:{
+ title:"SON IŞIK • ANONS",
+ location:"GÜVENLİK ODASI",
+ scene:"security",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Arda mikrofonun düğmesine bastı. Hoparlörlerden kısa bir cızırtı geldi.",cam:"close"},
+  {at:4000,s:"ARDA",t:"Ece! Beni duyabiliyorsan kütüphanede bekle. Sana geliyorum!",cam:"right"},
+  {at:8200,s:"ANLATICI",t:"Yanıt olarak başka bir ses duyuldu: 'Buradan... çıkmayın...' Ses bir anda kesildi.",cam:"tension"}
+ ],
+ options:[
+  {label:"Kütüphaneye git",next:"meet"},
+  {label:"Elektrik odasına git",next:"electric"}
+ ]
+},
+
+exit:{
+ title:"SON IŞIK • ANA ÇIKIŞ",
+ location:"OKULUN ANA GİRİŞİ",
+ scene:"exit",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Arda ana girişe doğru ilerledi. Dışarıdaki sokak alışılmışın aksine bomboştu.",cam:"follow",motion:"walk"},
+  {at:4000,s:"ARDA",t:"Bu kadar sessiz olması hiç normal değil...",cam:"close"},
+  {at:8300,s:"ANLATICI",t:"Camın diğer tarafında birkaç zombi yavaşça ilerliyordu. Ana kapının kilitlendiğini fark ettin.",cam:"tension",zombie:true}
+ ],
+ options:[
+  {label:"Yakındaki malzeme deposuna saklan",next:"storage"},
+  {label:"Güvenlik odasına geri dön",next:"security"},
+  {label:"Arka çıkışa giden koridoru ara",next:"escape"}
+ ]
+},
+
+storage:{
+ title:"SON IŞIK • DEPO",
+ location:"MALZEME DEPOSU",
+ scene:"storage",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Arda hızla malzeme deposuna girdi ve kapıyı sessizce kapattı.",cam:"follow",motion:"run"},
+  {at:4200,s:"ARDA",t:"Bir dakika... Biraz burada beklemeliyim. Telefonumun ışığını da açmamam lazım.",cam:"close"},
+  {at:8500,s:"ANLATICI",t:"Rafların arkasından hafif bir hareket sesi geldi. Depoda yalnız değildin.",cam:"tension",shadow:true}
+ ],
+ options:[
+  {label:"Rafların arkasına bak",next:"mystery"},
+  {label:"Sessizce kapıya yaklaş",next:"escape"},
+  {label:"Bir süre daha bekle",next:"wait"}
+ ]
+},
+
+escape:{
+ title:"SON IŞIK • ARKA KORİDOR",
+ location:"ARKA KORİDOR",
+ scene:"hall",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Arda arka koridora doğru ilerledi. Burada eski bir çıkış kapısı bulunuyordu.",cam:"follow",motion:"run"},
+  {at:4200,s:"ARDA",t:"Umarım bu kapı açılıyordur. Başka seçeneğim yok gibi.",cam:"close"},
+  {at:8500,s:"ANLATICI",t:"Kapı açıldı ama içeride birinin bıraktığı çanta duruyordu. Üzerinde Ece'nin ismi yazıyordu.",cam:"right",shadow:true}
+ ],
+ options:[
+  {label:"Çantayı incele",next:"mystery"},
+  {label:"Ece'yi aramaya geri dön",next:"meet"},
+  {label:"Depoya saklan",next:"storage"}
+ ]
+},
+
+lock:{
+ title:"SON IŞIK • KAPI",
+ location:"KÜTÜPHANE",
+ scene:"library",
+ actors:["arda","ece"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Arda ağır kütüphane kapısını kapattı. İçerisi biraz daha sessizleşti.",cam:"wide"},
+  {at:4200,s:"ECE",t:"Bence burada uzun süre kalamayız. Başka bir çıkış bulmamız gerek.",cam:"close"},
+  {at:8500,s:"ARDA",t:"Haklısın. Önce okulun planını bulalım, sonra bir yol belirleriz.",cam:"right"}
+ ],
+ options:[
+  {label:"Güvenlik odasına gidin",next:"security"},
+  {label:"Arşiv odasına gidin",next:"mystery"}
+ ]
+},
+
+hide:{
+ title:"SON IŞIK • SAKLANMA",
+ location:"KÜTÜPHANE",
+ scene:"library",
+ actors:["arda","ece"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"İkiniz de büyük masanın arkasına geçtiniz. Koridordan yavaş adımlar geliyor.",cam:"low",motion:"hide"},
+  {at:4200,s:"ECE",t:"Ece fısıldadı: 'Arda, sakın ses çıkarma. Bizi duymasın.'",cam:"close",talk:"ece"},
+  {at:8500,s:"ANLATICI",t:"Adımlar durdu. Kapının altında bir gölge belirdi ve birkaç saniye sonra uzaklaştı.",cam:"tension"}
+ ],
+ options:[
+  {label:"Sessizce güvenlik odasına git",next:"security"},
+  {label:"Kütüphanenin arka çıkışını dene",next:"escape"},
+  {label:"Biraz daha bekle",next:"wait"}
+ ]
+},
+
+electric:{
+ title:"SON IŞIK • ELEKTRİK ODASI",
+ location:"ELEKTRİK ODASI",
+ scene:"storage",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Elektrik odasına girdin. Duvarlarda eski kablolar ve sigorta kutuları var. Bir lamba düzenli aralıklarla yanıp sönüyor.",cam:"left"},
+  {at:4300,s:"ARDA",t:"Burada bir şeyler ters gitmiş. Belki güvenlik kameralarının elektriği kesildi.",cam:"close"},
+  {at:8500,s:"ANLATICI",t:"Masada okulun kat planı ve ana girişin yedek anahtarının nerede olduğunu gösteren bir not buldun.",cam:"right"}
+ ],
+ options:[
+  {label:"Kat planını alıp kütüphaneye git",next:"meet"},
+  {label:"Yedek anahtarın peşine düş",next:"mystery"}
+ ]
+},
+
+wait:{
+ title:"SON IŞIK • BEKLEYİŞ",
+ location:"OKUL DEPOSU",
+ scene:"storage",
+ actors:["arda"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Arda bir süre kıpırdamadan bekledi. Dışarıdaki sesler giderek azalıyordu.",cam:"wide"},
+  {at:4200,s:"ARDA",t:"Sanırım uzaklaştı... Ama Ece'yi bulmadan buradan gitmeyeceğim.",cam:"close"},
+  {at:8500,s:"ANLATICI",t:"Kapının altından küçük bir kâğıt içeri itildi. Üzerinde tek bir cümle yazıyor: 'Beni bul.'",cam:"tension"}
+ ],
+ options:[
+  {label:"Kâğıdın geldiği yöne bak",next:"mystery"},
+  {label:"Kütüphaneye git",next:"meet"}
+ ]
+},
+
+mystery:{
+ title:"SON IŞIK • YENİ İPUCU",
+ location:"OKULUN GİZLİ ODASI",
+ scene:"storage",
+ actors:["arda","ece"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"İpuçlarını takip ederek okulun eski arşiv odasını buldunuz. İçeride okulun geçmişine ait belgeler var.",cam:"wide"},
+  {at:4300,s:"ECE",t:"Şurada bir dosya var. Üzerinde 'Karantina Projesi' yazıyor. Bu da ne demek?",cam:"close",talk:"ece"},
+  {at:8500,s:"ARDA",t:"Bunu okumamız gerekiyor. Belki yaşananların nedenini öğrenebiliriz.",cam:"right",talk:"arda"}
+ ],
+ options:[
+  {label:"Dosyayı aç ve okumaya başla",next:"ending"},
+  {label:"Önce odanın çevresini kontrol et",next:"storage"}
+ ]
+},
+
+ending:{
+ title:"SON IŞIK • BÖLÜM 1 SONU",
+ location:"GİZLİ ARŞİV",
+ scene:"storage",
+ actors:["arda","ece"],
+ beats:[
+  {at:0,s:"ANLATICI",t:"Dosyayı açtınız. İçinde okulun yıllar önce yürüttüğü gizli bir araştırmaya ait belgeler bulunuyor.",cam:"wide"},
+  {at:4500,s:"ECE",t:"Bunlar... Bu olaylar bugün başlamamış. Okulda çok uzun zamandır bir şeyler saklanmış!",cam:"close",talk:"ece"},
+  {at:9000,s:"ANLATICI",t:"Dosyanın son sayfasında bir harita var. Haritada okulun altında başka bir bölüm işaretlenmiş. Bu sadece başlangıç.",cam:"tension"}
+ ],
+ options:[
+  {label:"Bölüm 1'i yeniden oyna",next:"intro"}
+ ]
+}
+};
+
+function play(key){
+ clearTimers();
+ currentScene=key;
+ choicesBox.classList.remove("show");
+ choicesBox.innerHTML="";
+ phone.classList.remove("show");
+ document.getElementById("progress").style.width="0%";
+
+ const s=stories[key];
+ if(!s)return;
+ document.getElementById("chapter").innerText=s.title;
+ document.getElementById("location").innerText=s.location;
+ stage.dataset.scene=s.scene;
+ stage.classList.toggle("show-ece",s.actors.includes("ece"));
+ stage.classList.toggle("show-zombie",false);
+ stage.classList.toggle("show-shadow",false);
+
+ arda.style.left=s.scene==="library"?"33%":s.scene==="security"?"24%":"37%";
+ ece.style.left=s.scene==="library"?"65%":"61%";
+ zombie.style.left="76%";
+ setCharacter("arda","idle");
+ setCharacter("ece","idle");
+ setCharacter("zombie","idle");
+ camera("wide");
+
+ s.beats.forEach(b=>{
+  later(()=>{
+   say(b.s,b.t);
+   camera(b.cam||"wide");
+   if(b.motion)setCharacter("arda",b.motion);
+   if(b.talk==="arda")arda.classList.add("talking");
+   else arda.classList.remove("talking");
+   if(b.talk==="ece")ece.classList.add("talking");
+   else ece.classList.remove("talking");
+   if(b.phone)phone.classList.add("show");
+   if(b.zombie)stage.classList.add("show-zombie");
+   if(b.shadow)stage.classList.add("show-shadow");
+   document.getElementById("progress").style.width=(b.at/12000*100)+"%";
+  },b.at);
+ });
+
+ // Seçimler her sahnenin yaklaşık 12 saniye sonrasında açılır.
+ later(()=>{
+  document.getElementById("progress").style.width="100%";
+  say("ANLATICI","Ne yapacaksın?");
+  showChoices(s.options);
+ },12000);
 }
 </script>
 </body>
