@@ -375,6 +375,57 @@ button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.5)}
 @media(max-width:700px){
  .menu-popup button,.choice,.exit-actions button,.settings-footer{min-height:46px}
 }
+
+/* SES DENEME DÜĞMELERİ + YEREL PROFİL */
+.voice-preview-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.voice-preview-row button,.local-profile-btn{min-height:44px;padding:9px 8px;border:1px solid #66577e;border-radius:8px;background:#29243a;color:#eee7ff;font-size:11px;font-weight:700;cursor:pointer}
+.voice-preview-row button:active,.local-profile-btn:active{transform:translateY(1px)}
+.local-profile-box{padding:13px;border:1px solid #514663;border-radius:11px;background:#151321;margin:14px 0 12px}
+.local-profile-box strong{display:block;color:#eee5ff;font-size:12px;margin-bottom:8px}
+.local-profile-box label{display:block;font-size:11px;color:#c7bdd9;margin:8px 0 6px}
+.local-profile-box input{width:100%;min-height:44px;padding:11px 12px;border-radius:8px;border:1px solid #4f4764;background:#100f19;color:#fff}
+.local-profile-btn{width:100%;margin-top:9px;background:#5e478f;border-color:#8d74c0}
+
+/* DAHA BELİRGİN, GRAFİKSİZ ÖLÜM GERİ BİLDİRİMİ */
+.death-overlay{overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 42%,#52222cdd 0%,#160e18f5 42%,#06070df5 100%);backdrop-filter:blur(5px)}
+.death-overlay.show{display:flex;animation:deathFadeIn .34s ease-out both}
+.death-vignette{position:absolute;inset:-15%;pointer-events:none;background:radial-gradient(ellipse at center,transparent 28%,#05040bdc 78%);animation:deathVignette 1.8s ease-out both}
+.death-emblem{position:relative;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:37px;font-weight:900;border:2px solid #ff8d98;background:linear-gradient(145deg,#9e3546,#351724);box-shadow:0 0 0 9px #ff70801a,0 0 42px #ff53654e;animation:deathPulse .9s ease-in-out infinite alternate}
+.death-kicker{position:relative;margin-top:18px;color:#ffb1b8;font-size:10px;font-weight:800;letter-spacing:2.5px}
+.death-overlay h2{position:relative;margin:9px 0 8px;color:#fff0f1;letter-spacing:3px;font-size:clamp(25px,5vw,38px);text-shadow:0 3px 25px #ff5c6d55}
+.death-overlay p{position:relative;max-width:420px;margin:0;color:#e3d9e2;line-height:1.65;font-size:13px}
+.death-lives{position:relative;margin-top:20px;color:#ff7f8d;font-size:18px;letter-spacing:4px;text-shadow:0 0 16px #ff536577}
+.death-progress{position:relative;width:min(230px,70%);height:4px;margin-top:18px;border-radius:99px;overflow:hidden;background:#ffffff22}
+.death-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#ff586b,#ffb0a4);transform-origin:left;animation:deathProgress 2.4s linear both}
+.death-overlay small{position:relative;margin-top:9px;color:#b7a9b8;font-size:9px;letter-spacing:2px}
+.stage.death-impact .world{animation:deathWorldShake .46s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes deathFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes deathPulse{from{transform:scale(.96);box-shadow:0 0 0 7px #ff708014,0 0 22px #ff536533}to{transform:scale(1.04);box-shadow:0 0 0 13px #ff70801c,0 0 48px #ff536577}}
+@keyframes deathVignette{from{opacity:.35}to{opacity:1}}
+@keyframes deathProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes deathWorldShake{0%,100%{transform:translate3d(0,0,0)}18%{transform:translate3d(-5px,1px,0)}36%{transform:translate3d(5px,-1px,0)}54%{transform:translate3d(-3px,0,0)}72%{transform:translate3d(2px,0,0)}}
+
+/* FİNAL SAHNESİ */
+.ending-overlay{display:none;position:absolute;inset:0;z-index:65;overflow:hidden;isolation:isolate;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:26px 20px;background:radial-gradient(ellipse at 50% 42%,#4a3d69ed 0%,#191627f4 47%,#070810fa 100%);backdrop-filter:blur(8px)}
+.ending-overlay.show{display:flex;animation:endingReveal .9s cubic-bezier(.2,.8,.2,1) both}
+.ending-glow{position:absolute;width:min(70vw,430px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d8c3ff28 0%,#9c79e41a 38%,transparent 70%);filter:blur(5px);animation:endingGlow 4s ease-in-out infinite alternate}
+.ending-kicker,.ending-label,.ending-overlay h2,.ending-overlay p,.ending-symbol,.ending-rule,.ending-actions{position:relative;z-index:1}
+.ending-kicker{color:#c7b6ef;font-size:10px;font-weight:800;letter-spacing:3px}
+.ending-symbol{margin:22px 0 9px;color:#f4dc9f;font-size:48px;text-shadow:0 0 30px #e7c87588;animation:endingSymbol 2.6s ease-in-out infinite}
+.ending-label{color:#f4dca9;font-size:10px;font-weight:800;letter-spacing:4px}
+.ending-overlay h2{margin:10px 0 9px;color:#fff;font-size:clamp(30px,6vw,48px);letter-spacing:2px;text-shadow:0 5px 30px #0008}
+.ending-overlay p{max-width:450px;margin:0;color:#ded8eb;font-size:14px;line-height:1.75}
+.ending-rule{width:min(180px,55%);height:1px;margin:24px 0;background:linear-gradient(90deg,transparent,#d9c08c,transparent)}
+.ending-actions{display:grid;gap:9px;width:min(290px,90%)}
+.ending-actions button{min-height:46px;border-radius:9px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.ending-primary{border:1px solid #e4ca8e;background:linear-gradient(135deg,#e4cb91,#b89256);color:#211a24;box-shadow:0 8px 25px #c69e5633}
+.ending-secondary{border:1px solid #84769d;background:#211e31;color:#e9e1f4}
+@keyframes endingReveal{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+@keyframes endingGlow{from{transform:scale(.9);opacity:.45}to{transform:scale(1.1);opacity:.9}}
+@keyframes endingSymbol{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@media(max-width:560px){.voice-preview-row{grid-template-columns:1fr}.voice-preview-row button{min-height:44px}.ending-overlay{padding:20px 16px}.death-emblem{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){.death-overlay.show,.death-emblem,.death-vignette,.death-progress span,.stage.death-impact .world,.ending-overlay.show,.ending-glow,.ending-symbol{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -384,7 +435,7 @@ button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.5)}
 <main class="container game-library" id="games"><div class="section-heading"><div><div class="eyebrow">HİKÂYENİ SEÇ</div><h2>Oyun kütüphanesi</h2><p>Yeni maceralar burada başlıyor.</p></div><div class="library-count">01 <span>OYUN</span></div></div><div class="library-grid"><div class="cards"><article class="card featured-card"><div class="cover"><div class="cover-grain"></div><div class="cover-moon"></div><div class="cover-building"></div><div class="cover-title"><small>HİKÂYELAND ORIGINAL</small><strong>SON<br>IŞIK</strong><span>GERİLİM • GİZEM • SEÇİM</span></div><div class="cover-rating">✦ HİKÂYE OYUNU</div></div><div class="info"><div class="game-kicker">1. SEZON · 2 FARKLI SON</div><h3>SON IŞIK</h3><p>Okulda başlayan gizemli olayların ardındaki sırrı keşfet. Her kararın seni farklı bir sona götürebilir.</p><div class="game-actions"><button type="button" class="btn" data-action="startGame" data-value="false">YENİ OYUN <span>→</span></button><button type="button" class="continue-btn is-hidden" id="continuePlay" data-action="startGame" data-value="true">KALDIĞIN YERDEN <span>↗</span></button></div><div class="game-tags"><span>2.5D SVG KARAKTERLER</span><span>SES EFEKTLERİ</span><span>7 HAK</span></div></div></article></div><aside class="editorial-rail" aria-label="Öne çıkan hikâye bilgileri"><div class="rail-heading">HİKÂYE DOSYASI</div><article class="rail-item"><span>01 · BAŞLANGIÇ</span><strong>Son ders bitince</strong><p>Okulun sessiz koridorlarında başlayan gizem.</p></article><article class="rail-item"><span>02 · KEŞİF</span><strong>Gizli kayıtlar</strong><p>Güvenlik odası ve arşivdeki ipuçları.</p></article><article class="rail-item"><span>03 · FİNAL</span><strong>İki farklı son</strong><p>Seçimlerin kaçışı veya kurtuluşu belirler.</p></article><div class="rail-footer">HİKÂYELAND ORIGINAL <span>✦</span></div></aside></div><div class="library-note"><span>✦</span> Yeni hikâyeler hazırlanıyor. Bu kütüphaneye yakında daha fazla oyun eklenecek.</div></main>
 <footer>© 2026 HikâyeLand</footer>
 <dialog class="auth-modal" id="authModal" aria-labelledby="authTitle">
- <div class="auth-card"><button type="button" class="auth-close" data-action="closeAuth" aria-label="Giriş penceresini kapat">✕</button><div class="auth-mark">✦</div><div class="eyebrow">HİKÂYELAND HESABI</div><h2 id="authTitle">Hikâyene kaldığın yerden devam et.</h2><p class="auth-desc">Hesap açmadan da oynayabilirsin. Misafir kayıtları bu cihazda saklanır. Hesapla giriş yaparsan kayıtların buluta da gönderilir.</p><button type="button" class="google-btn" data-action="authGoogle"><span class="google-g">G</span> Google ile devam et</button><div class="auth-divider"><span>veya e-posta ile</span></div><label for="authEmail">E-posta</label><input id="authEmail" type="email" autocomplete="email" placeholder="ornek@mail.com"><label for="authPassword">Şifre</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="En az 6 karakter"><div class="auth-actions"><button type="button" class="btn" data-action="authLogin">Giriş yap</button><button type="button" class="register-btn" data-action="authRegister">Hesap oluştur</button></div><div class="auth-status" id="authStatus" role="status" aria-live="polite">Bulut hesabı ayarlanmamışsa yerel kayıt yine çalışır.</div><button type="button" class="guest-btn" data-action="closeAuth">Şimdilik misafir olarak devam et</button><button type="button" class="signout-btn is-hidden" id="signoutButton" data-action="authLogout">Hesaptan çıkış yap</button></div>
+ <div class="auth-card"><button type="button" class="auth-close" data-action="closeAuth" aria-label="Giriş penceresini kapat">✕</button><div class="auth-mark">✦</div><div class="eyebrow">HİKÂYELAND HESABI</div><h2 id="authTitle">Hikâyene kaldığın yerden devam et.</h2><p class="auth-desc">Bu cihazda bir oyuncu profili oluşturup yerel kayıtlarını kullanabilirsin. Google ve e-posta ile bulut girişi için Firebase proje bilgileri gerekir.</p><div class="local-profile-box"><strong>Bu cihazda oyuncu profili</strong><label for="guestName">Oyuncu adı</label><input id="guestName" type="text" maxlength="20" autocomplete="nickname" placeholder="Örn. Arda" aria-label="Oyuncu adını yaz"><button type="button" class="local-profile-btn" data-action="guestProfile">Profili oluştur / kaydet</button></div><div class="auth-divider"><span>bulut hesabı</span></div><button type="button" class="google-btn" data-action="authGoogle"><span class="google-g">G</span> Google ile devam et</button><label for="authEmail">E-posta</label><input id="authEmail" type="email" autocomplete="email" placeholder="ornek@mail.com"><label for="authPassword">Şifre</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="En az 6 karakter"><div class="auth-actions"><button type="button" class="btn" data-action="authLogin">Giriş yap</button><button type="button" class="register-btn" data-action="authRegister">Hesap oluştur</button></div><div class="auth-status" id="authStatus" role="status" aria-live="polite">Bulut girişi yapılandırılmamışsa bu cihazdaki profil ve kayıtlar kullanılabilir.</div><button type="button" class="guest-btn" data-action="closeAuth">Profil oluşturmadan misafir devam et</button><button type="button" class="signout-btn is-hidden" id="signoutButton" data-action="authLogout">Profilden çıkış yap</button></div>
 </dialog>
 
 <div id="game" data-quality="medium">
@@ -402,7 +453,7 @@ button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.5)}
    <div class="settings-head"><h2 id="settingsTitle">⚙ Oyun ayarları</h2><button type="button" class="close-settings" data-action="closeSettings" aria-label="Ayarları kapat">✕</button></div>
    <div class="setting-section"><div class="setting-title">🎨 Grafik kalitesi</div><div class="quality-options"><button type="button" class="quality-button" data-quality-button="low" data-action="setQuality" data-value="low">Düşük</button><button type="button" class="quality-button selected" data-quality-button="medium" data-action="setQuality" data-value="medium">Orta</button><button type="button" class="quality-button" data-quality-button="high" data-action="setQuality" data-value="high">Yüksek</button></div><div class="setting-description">Düşük: daha hafif gölgeler. Orta: dengeli görünüm. Yüksek: belirgin SVG gölgeleri ve derinlik.</div></div>
    <div class="setting-section"><div class="setting-title">🔊 Ses efektleri</div><label class="range-row" for="sfxVolume">Efekt seviyesi <span class="range-value" id="sfxValue">%55</span></label><input id="sfxVolume" aria-label="Ses efektlerinin seviyesi" type="range" min="0" max="100" value="55"><label class="check-row">Ses efektleri <input id="sfxEnabled" type="checkbox" aria-label="Ses efektlerini aç veya kapat" checked></label></div>
-   <div class="setting-section"><div class="setting-title">🗣 Karakter ve anlatıcı sesleri</div><label class="range-row" for="voiceVolume">Konuşma seviyesi <span class="range-value" id="voiceValue">%80</span></label><input id="voiceVolume" aria-label="Konuşma seslerinin seviyesi" type="range" min="0" max="100" value="80"><label class="check-row">Sesli konuşma <input id="voiceEnabled" type="checkbox" aria-label="Konuşma seslerini aç veya kapat" checked></label><div class="setting-description" id="voiceStatus">Arda, Ece ve anlatıcı için farklı Türkçe sesler seçilir. Seslerin doğallığı cihazındaki Türkçe konuşma paketlerine bağlıdır.</div></div>
+   <div class="setting-section"><div class="setting-title">🗣 Karakter ve anlatıcı sesleri</div><label class="range-row" for="voiceVolume">Konuşma seviyesi <span class="range-value" id="voiceValue">%80</span></label><input id="voiceVolume" aria-label="Konuşma seslerinin seviyesi" type="range" min="0" max="100" value="80"><label class="check-row">Sesli konuşma <input id="voiceEnabled" type="checkbox" aria-label="Konuşma seslerini aç veya kapat" checked></label><div class="voice-preview-row" aria-label="Sesleri dene"><button type="button" data-action="previewVoice" data-value="ANLATICI">Anlatıcıyı dene</button><button type="button" data-action="previewVoice" data-value="ARDA">Arda'yı dene</button><button type="button" data-action="previewVoice" data-value="ECE">Ece'yi dene</button></div><div class="setting-description" id="voiceStatus">Anlatıcı, Arda ve Ece için farklı ses profilleri kullanılır. Ayrı ses seçeneklerinin sayısı cihazındaki Türkçe ses paketlerine bağlıdır.</div></div>
    <div class="setting-section"><div class="setting-title">🎞 Animasyonlar</div><label class="check-row">Karakter ve kamera animasyonları <input id="animationEnabled" type="checkbox" aria-label="Karakter animasyonlarını aç veya kapat" checked></label></div>
    <button type="button" class="settings-footer" data-action="closeSettings">UYGULA VE OYUNA DÖN</button>
   </div>
@@ -495,7 +546,8 @@ button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.5)}
 
   <div class="phone-pov" id="phonePOV"><div class="phone-title">ARDA'NIN GÖZÜNDEN • TELEFON</div><div class="phone-device"><div class="phone-screen"><div class="phone-status"><span>18:42</span><span>●●● ▰</span></div><div class="phone-clock">18:42</div><div class="phone-date">Cumartesi • 28 Kasım</div><div class="notification"><small>🔴 ACİL DURUM UYARISI · ŞİMDİ</small><h3>Şehir genelinde uyarı</h3><p>Şehir merkezinde açıklanamayan olaylar yaşanıyor. Güvenli bir yerde kalın. Dışarı çıkmayın ve resmî duyuruları takip edin.</p></div></div></div><div class="phone-hint">BİLDİRİMİ OKUYORSUN</div></div>
   <div class="pickup-pop" id="pickupPop">🔑 Eski anahtar alındı</div>
-  <div class="death-overlay" id="deathOverlay"><h2 id="deathTitle">YAKALANDIN</h2><p id="deathText">Zombi seni yakaladı.</p></div>
+  <div class="death-overlay" id="deathOverlay" role="alertdialog" aria-modal="true" aria-labelledby="deathTitle" aria-describedby="deathText" aria-live="assertive"><div class="death-vignette"></div><div class="death-emblem" aria-hidden="true">!</div><div class="death-kicker" id="deathKicker">DİKKAT • BİR HAK AZALDI</div><h2 id="deathTitle">YAKALANDIN</h2><p id="deathText">Zombi seni yakaladı.</p><div class="death-lives" id="deathLives">♥ ♥ ♥ ♥ ♥ ♥</div><div class="death-progress"><span></span></div><small id="deathStatus">SAHNE YENİDEN BAŞLATILIYOR</small></div>
+  <div class="ending-overlay" id="endingOverlay" role="dialog" aria-modal="true" aria-labelledby="endingTitle" aria-describedby="endingText"><div class="ending-glow"></div><div class="ending-kicker">HİKÂYELAND ORIGINAL • SON IŞIK</div><div class="ending-symbol" aria-hidden="true">✦</div><div class="ending-label" id="endingLabel">HİKÂYE TAMAMLANDI</div><h2 id="endingTitle">KAÇIŞ SONU</h2><p id="endingText">Bu hikâyenin sonuna ulaştın.</p><div class="ending-rule"></div><div class="ending-actions"><button type="button" class="ending-primary" data-action="replayEnding">YENİDEN OYNA</button><button type="button" class="ending-secondary" data-action="returnHome">ANA SAYFAYA DÖN</button></div></div>
  </div>
  <div class="dialogue"><div class="speaker" id="speaker">ANLATICI</div><div id="text" aria-live="polite" aria-atomic="true">Hikâye başlıyor...</div><div class="choice-header" id="choiceHeader"><span>Kararını vermek için kalan süre</span><span id="choiceTimer">15</span></div><div class="choices" id="choices" role="group" aria-label="Hikâye seçenekleri"></div><div class="waitbar"><span id="progress"></span></div></div>
 </div>
@@ -646,14 +698,15 @@ function createAudioController() {
   }
 
   const patterns = {
-    click: { tones: [[450, 0.055, 'sine', 0.055, 0]] },
-    notify: { tones: [[600, 0.12, 'sine', 0.08, 0], [840, 0.16, 'sine', 0.08, 0.17]] },
-    step: { noise: [0.11, 'lowpass', 190, 0.045, 0], tones: [[76, 0.09, 'triangle', 0.055, 0, 48]] },
-    pickup: { tones: [[392, 0.13, 'sine', 0.08, 0], [523, 0.15, 'sine', 0.075, 0.14], [784, 0.19, 'sine', 0.07, 0.3]] },
-    door: { noise: [0.34, 'lowpass', 380, 0.065, 0], tones: [[120, 0.32, 'triangle', 0.09, 0, 70], [78, 0.25, 'sine', 0.06, 0.15]] },
-    zombie: { noise: [0.48, 'bandpass', 520, 0.055, 0], tones: [[95, 0.42, 'sawtooth', 0.05, 0, 62], [68, 0.48, 'triangle', 0.05, 0.2, 48]] },
-    death: { noise: [0.72, 'lowpass', 125, 0.07, 0], tones: [[110, 0.65, 'triangle', 0.07, 0, 45], [65, 0.9, 'sine', 0.055, 0.25, 35]] },
-    power: { tones: [[240, 0.16, 'triangle', 0.07, 0], [480, 0.23, 'sine', 0.055, 0.17]] }
+    click: { tones: [[660, 0.045, 'sine', 0.035, 0]] },
+    notify: { tones: [[520, 0.10, 'sine', 0.055, 0], [760, 0.14, 'sine', 0.06, 0.13], [930, 0.10, 'sine', 0.035, 0.3]] },
+    step: { noises: [[0.13, 'lowpass', 155, 0.075, 0], [0.075, 'highpass', 950, 0.018, 0.015]], tones: [[68, 0.12, 'triangle', 0.045, 0, 42]] },
+    pickup: { tones: [[392, 0.16, 'sine', 0.07, 0], [494, 0.16, 'sine', 0.065, 0.12], [587, 0.18, 'sine', 0.06, 0.24], [784, 0.26, 'sine', 0.065, 0.38]] },
+    door: { noises: [[0.38, 'bandpass', 420, 0.055, 0], [0.24, 'lowpass', 115, 0.08, 0.22]], tones: [[145, 0.34, 'triangle', 0.07, 0, 62], [92, 0.28, 'sine', 0.045, 0.16, 48]] },
+    zombie: { noises: [[0.64, 'bandpass', 460, 0.075, 0], [0.82, 'lowpass', 105, 0.09, 0.08], [0.38, 'highpass', 1400, 0.025, 0.03]], tones: [[118, 0.58, 'sawtooth', 0.035, 0, 54], [72, 0.7, 'triangle', 0.07, 0.16, 36]] },
+    death: { noises: [[1.25, 'lowpass', 88, 0.17, 0], [0.72, 'bandpass', 720, 0.055, 0.035], [0.42, 'highpass', 1750, 0.022, 0.08]], tones: [[58, 1.05, 'sine', 0.15, 0, 25], [96, 0.62, 'triangle', 0.075, 0.025, 38], [164, 0.22, 'sawtooth', 0.035, 0.02, 48]] },
+    power: { tones: [[220, 0.14, 'triangle', 0.065, 0], [330, 0.17, 'sine', 0.055, 0.12], [660, 0.23, 'sine', 0.05, 0.25]] },
+    ending: { tones: [[392, 0.28, 'sine', 0.065, 0], [494, 0.34, 'sine', 0.06, 0.12], [587, 0.4, 'sine', 0.06, 0.25], [784, 0.58, 'sine', 0.07, 0.42]] }
   };
 
   async function sound(name) {
@@ -663,18 +716,31 @@ function createAudioController() {
     const pattern = patterns[name];
     if (!pattern) return;
     if (pattern.noise) playNoise(...pattern.noise);
+    for (const noise of pattern.noises ?? []) playNoise(...noise);
     for (const tone of pattern.tones ?? []) playTone(...tone);
   }
 
   function selectVoice(speaker) {
     const turkishVoices = voices.filter((voice) => (voice.lang || '').toLowerCase().startsWith('tr'));
     if (!turkishVoices.length) return null;
-    const voiceName = (voice) => (voice.name || '').toLowerCase();
-    const female = turkishVoices.find((voice) => /emel|female|woman|kadın/i.test(voiceName(voice)));
-    const male = turkishVoices.find((voice) => /tolga|male|man|erkek/i.test(voiceName(voice)));
-    if (speaker === 'ECE') return female || turkishVoices.find((voice) => voice !== male) || turkishVoices[0];
-    if (speaker === 'ARDA') return male || turkishVoices.find((voice) => voice !== female) || turkishVoices[0];
-    return turkishVoices.find((voice) => voice !== male && voice !== female) || turkishVoices[0];
+    const voiceName = (voice) => (voice.name || '').toLocaleLowerCase('tr-TR');
+    const natural = turkishVoices.filter((voice) => /natural|online|neural|google/i.test(voiceName(voice)));
+    const female = turkishVoices.find((voice) => /emel|ayşe|ayse|zeynep|elif|female|woman|kadın/i.test(voiceName(voice)));
+    const male = turkishVoices.find((voice) => /tolga|ahmet|mehmet| erkek|male|man/i.test(voiceName(voice)));
+    if (speaker === 'ECE') return female || natural.find((voice) => voice !== male) || turkishVoices[turkishVoices.length - 1];
+    if (speaker === 'ARDA') return male || natural.find((voice) => voice !== female) || turkishVoices[0];
+    return turkishVoices.find((voice) => voice !== female && voice !== male) || natural[0] || turkishVoices[0];
+  }
+
+  const voiceProfiles = Object.freeze({
+    ANLATICI: { rate: 0.90, pitch: 0.86 },
+    ARDA: { rate: 0.98, pitch: 0.68 },
+    ECE: { rate: 1.05, pitch: 1.28 }
+  });
+
+  function getVoiceInfo() {
+    const turkish = voices.filter((voice) => (voice.lang || '').toLowerCase().startsWith('tr'));
+    return { turkishCount: turkish.length, names: turkish.map((voice) => voice.name) };
   }
 
   function cancelSpeech() {
@@ -728,10 +794,9 @@ function createAudioController() {
       activeSpeechFinish = finish;
       utterance.lang = 'tr-TR';
       utterance.volume = settings.voiceVolume;
-      if (speaker === 'ANLATICI') { utterance.rate = 0.94; utterance.pitch = 0.96; }
-      else if (speaker === 'ECE') { utterance.rate = 1.02; utterance.pitch = 1.10; }
-      else if (speaker === 'ARDA') { utterance.rate = 0.98; utterance.pitch = 0.88; }
-      else { utterance.rate = 0.96; utterance.pitch = 0.95; }
+      const profile = voiceProfiles[speaker] || voiceProfiles.ANLATICI;
+      utterance.rate = profile.rate;
+      utterance.pitch = profile.pitch;
       const selectedVoice = selectVoice(speaker);
       if (selectedVoice) utterance.voice = selectedVoice;
       utterance.onend = finish;
@@ -766,7 +831,8 @@ function createAudioController() {
     setVoiceEnabled,
     setVoiceVolume,
     dispose,
-    getSettings: () => ({ ...settings })
+    getSettings: () => ({ ...settings }),
+    getVoiceInfo
   };
 }
 
@@ -781,6 +847,7 @@ function clamp(value, min, max) {
 const { isValidSave, createStorage } = (() => {
 const SAVE_KEY = 'hikayeland_son_isik_save_v3';
 const SAVE_VERSION = 3;
+const LOCAL_PROFILE_KEY = 'hikayeland_local_profile_v1';
 
 // Firebase bilgilerini kendi Firebase Web uygulamanın bilgileriyle değiştirebilirsin.
 const firebaseConfig = Object.freeze({
@@ -810,9 +877,40 @@ function createStorage({ getScenes, onStatus, onAccount, onCloudSave } = {}) {
 
   const scenes = () => (typeof getScenes === 'function' ? getScenes() : {});
   const status = (message, isError = false) => onStatus?.(message, isError);
+  function readGuestProfile() {
+    try {
+      const value = JSON.parse(localStorage.getItem(LOCAL_PROFILE_KEY) || 'null');
+      if (value && typeof value.name === 'string' && value.name.trim()) {
+        return { displayName: value.name.trim().slice(0, 20), isGuest: true };
+      }
+    } catch (error) {
+      console.warn('Yerel profil okunamadı:', error);
+    }
+    return null;
+  }
+  function setGuestProfile(name) {
+    const cleanName = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+    if (cleanName.length < 2) {
+      status('Oyuncu adı en az 2 karakter olmalı.', true);
+      return false;
+    }
+    try {
+      localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify({ name: cleanName, createdAt: Date.now() }));
+      account(null);
+      status(`${cleanName} profili bu cihazda oluşturuldu. Oyun kayıtların bu tarayıcıda saklanır.`);
+      return true;
+    } catch (error) {
+      status('Profil kaydedilemedi. Tarayıcı depolama iznini kontrol et.', true);
+      return false;
+    }
+  }
+  function clearGuestProfile() {
+    try { localStorage.removeItem(LOCAL_PROFILE_KEY); } catch (error) { console.warn('Yerel profil silinemedi:', error); }
+    account(null);
+  }
   const account = (user) => {
     currentUser = user || null;
-    onAccount?.(currentUser);
+    onAccount?.(currentUser || readGuestProfile());
   };
   const firebaseConfigured = Object.values(firebaseConfig).every((value) =>
     typeof value === 'string' && value.length > 5 && !value.startsWith('FIREBASE_')
@@ -1000,7 +1098,12 @@ function createStorage({ getScenes, onStatus, onAccount, onCloudSave } = {}) {
   async function googleSignIn() { return authAction('google'); }
   async function emailSignIn(email, password) { return authAction('login', email, password); }
   async function emailRegister(email, password) { return authAction('register', email, password); }
-  async function signOut() { return authAction('logout'); }
+  async function signOut() {
+    if (currentUser) return authAction('logout');
+    clearGuestProfile();
+    status('Yerel profilden çıkış yapıldı. Bu cihazdaki oyun kaydı korunuyor.');
+    return true;
+  }
 
   return {
     read: readLocal,
@@ -1013,6 +1116,7 @@ function createStorage({ getScenes, onStatus, onAccount, onCloudSave } = {}) {
     emailSignIn,
     emailRegister,
     signOut,
+    setGuestProfile,
     isConfigured: () => firebaseConfigured
   };
 }
@@ -1194,13 +1298,13 @@ const scenes={
   {label:'🏃 Dosyalarla arka çıkıştan kaç',next:'endingEscape'},
   {label:'Bekle ve koridora bak',safe:false,fail:'Arda karar vermek için bekledi. Koridordaki zombi kontrol noktasına ulaştı.'}
  ]},
- endingEscape:{title:'SON IŞIK • SON 1: KAÇIŞ',place:'OKULUN ARKA ÇIKIŞI',bg:'exit',ece:true,beats:[
+ endingEscape:{title:'SON IŞIK • SON 1: KAÇIŞ',place:'OKULUN ARKA ÇIKIŞI',bg:'exit',ece:true,endingTitle:'KAÇIŞ SONU',endingLabel:'KENDİ YOLUNU SEÇTİN',endingText:'Arda ve Ece okuldan çıktı. Ellerindeki kayıtlar, yaşananların ardındaki gerçeği ortaya çıkarabilir. Bu hikâye burada bitti; ama şehirdeki gizem henüz çözülmedi.',beats:[
   {s:'ANLATICI',t:'Arda ve Ece dosyaları yanlarına aldı. Bodrum planındaki arka merdiveni kullanarak okulun arka bahçesine ulaştılar.',cam:'wide',a:'walk'},
   {s:'ECE',t:'Başardık! En azından okuldan çıktık. Bu dosyaları yetkililere ulaştırmalıyız.',actor:'ece',face:'happy'},
   {s:'ARDA',t:'Haklısın. Şehrin neler yaşadığını öğrenmesi gerekiyor. Bu daha başlangıç.',actor:'arda'},
   {s:'ANLATICI',t:'İkili güvenli bir yere ulaştı. Okulun sırrı artık ellerindeydi. Fakat uzakta başka bir siren sesi duyuldu. SON IŞIK: KAÇIŞ SONU.',cam:'close'}
  ],options:[{label:'Hikâyeyi yeniden başlat',next:'intro',restart:true}]},
- endingRescue:{title:'SON IŞIK • SON 2: UMUT',place:'GÜVENLİK ODASI',bg:'security',ece:true,beats:[
+ endingRescue:{title:'SON IŞIK • SON 2: UMUT',place:'GÜVENLİK ODASI',bg:'security',ece:true,endingTitle:'UMUT SONU',endingLabel:'BİRLİKTE BAŞARDINIZ',endingText:'Arda ve Ece okulda kalanları güvenli yerde topladı. Zor bir gecede başkalarını yalnız bırakmadılar. Bu hikâyenin sonu, yeni bir başlangıca dönüştü.',beats:[
   {s:'ANLATICI',t:'Arda ve Ece güvenlik odasına döndü. Arda okulun anons sistemini açtı. İlk başta yalnızca cızırtı duyuldu.',cam:'wide'},
   {s:'ARDA',t:'Okulda güvende olan herkes spor salonuna gelsin. Arka koridordan ilerleyin. Bir çıkış yolu bulduk!',actor:'arda'},
   {s:'ECE',t:'Sesimizi duydular! İnsanlar buraya doğru geliyor. Onları güvenli yere götürebiliriz.',actor:'ece',face:'happy'},
@@ -1297,8 +1401,11 @@ let storage;
 function updateAccount(user) {
   const name = user ? (user.displayName || user.email || 'Hesap') : 'Misafir';
   $('accountStatus').textContent = name.length > 18 ? `${name.slice(0, 16)}…` : name;
-  $('authButton').textContent = user ? 'Hesabım' : 'Giriş yap';
+  $('authButton').textContent = user ? 'Profilim' : 'Giriş yap';
   $('signoutButton').classList.toggle('is-hidden', !user);
+  if (user?.isGuest) $('signoutButton').textContent = 'Yerel profilden çıkış yap';
+  else $('signoutButton').textContent = 'Hesaptan çıkış yap';
+  if (user?.isGuest && optional('guestName')) $('guestName').value = user.displayName;
 }
 
 function setAuthStatus(message, isError = false) {
@@ -1341,6 +1448,21 @@ storage = createStorage({
 });
 void storage.initializeFirebase();
 refreshContinue();
+
+function refreshVoiceStatus() {
+  const status = optional('voiceStatus');
+  if (!status) return;
+  const info = audio.getVoiceInfo();
+  if (!info.turkishCount) {
+    status.textContent = 'Tarayıcıda Türkçe konuşma sesi bulunamadı. Türkçe ses paketi yüklendiğinde karakter sesleri etkinleşir.';
+  } else if (info.turkishCount === 1) {
+    status.textContent = 'Cihazında 1 Türkçe ses bulundu. Anlatıcı, Arda ve Ece bu temel sesin farklı perde ve hız profillerini kullanıyor.';
+  } else {
+    status.textContent = `Cihazında ${info.turkishCount} Türkçe ses bulundu. Karakterler mümkün olduğunca ayrı sesleri, ayrıca farklı perde ve hız profillerini kullanıyor.`;
+  }
+}
+window.speechSynthesis?.addEventListener?.('voiceschanged', refreshVoiceStatus);
+window.setTimeout(refreshVoiceStatus, 700);
 
 function pauseChoiceTimer() {
   if (state.choiceInterval) {
@@ -1635,6 +1757,19 @@ const actionHandlers = {
     if (success) closeAuth();
   },
   authLogout: async () => { await storage.signOut(); },
+  guestProfile: () => {
+    if (storage.setGuestProfile($('guestName').value)) closeAuth();
+  },
+  previewVoice: (speaker) => {
+    const samples = {
+      ANLATICI: 'Anlatıcı sesi. Okulun koridorlarında sessizlik yeniden başladı.',
+      ARDA: 'Arda konuşuyor. Ece, burada bir şeyler ters gidiyor.',
+      ECE: 'Ece konuşuyor. Korkma Arda, birlikte bir çıkış yolu bulacağız.'
+    };
+    if (samples[speaker]) void audio.say(samples[speaker], speaker);
+  },
+  replayEnding: () => startGame(false),
+  returnHome: () => finishExit(true),
   toggleMenu,
   closeMenu,
   openSettings,
@@ -1735,6 +1870,8 @@ async function play(key) {
   stopChoiceTimer();
   phonePOV.classList.remove('show');
   $('deathOverlay').classList.remove('show');
+  $('endingOverlay').classList.remove('show');
+  stage.classList.remove('death-impact');
   $('pickupPop').classList.remove('show');
   $('progress').style.width = '0%';
   $('chapter').textContent = scene.title;
@@ -1769,6 +1906,17 @@ async function play(key) {
 
   if (token !== runner.token || !state.running) return;
   camera('wide');
+  if (scene.endingTitle) {
+    stopChoiceTimer();
+    choicesBox.classList.remove('show');
+    $('endingLabel').textContent = scene.endingLabel || 'HİKÂYE TAMAMLANDI';
+    $('endingTitle').textContent = scene.endingTitle;
+    $('endingText').textContent = scene.endingText || 'Hikâyenin sonuna ulaştın.';
+    $('endingOverlay').classList.add('show');
+    void audio.sound('ending');
+    void saveProgress();
+    return;
+  }
   setLine('ANLATICI', 'Şimdi ne yapmak istersin?');
   await audio.say('Şimdi ne yapmak istersin?', 'ANLATICI');
   if (token !== runner.token || !state.running) return;
@@ -1821,24 +1969,33 @@ async function handleDeath(reason) {
   state.sceneToken = token;
   state.activeOptions = [];
   choicesBox.classList.remove('show');
+  stopChoiceTimer();
+  state.lives = Math.max(0, state.lives - 1);
+  livesUI();
+  if (state.lives > 0) void saveProgress();
+
+  stage.classList.remove('death-impact');
+  void stage.offsetWidth;
+  stage.classList.add('death-impact');
   stage.classList.add('show-zombie');
   motion('zombie', 'approach');
   camera('tension');
   void audio.sound('death');
+
+  $('deathTitle').textContent = state.lives ? 'YAKALANDIN' : '7 HAKKIN BİTTİ';
+  $('deathKicker').textContent = state.lives ? 'DİKKAT • BİR HAK AZALDI' : 'BÖLÜM YENİDEN BAŞLAYACAK';
+  $('deathText').textContent = state.lives
+    ? `Bir hakkını kaybettin. Aynı sahneyi yeniden deneyebilirsin. Kalan hak: ${state.lives}`
+    : 'Bu denemede bütün hakların bitti. Bir sonraki deneme baştan başlayacak.';
+  $('deathLives').textContent = Array.from({ length: state.lives }, () => '♥').join(' ') || '—';
+  $('deathStatus').textContent = state.lives ? 'AYNI SAHNE YENİDEN BAŞLATILIYOR' : 'HİKÂYE BAŞTAN BAŞLATILIYOR';
+  $('deathOverlay').classList.add('show');
   setLine('ANLATICI', reason);
   await audio.say(reason, 'ANLATICI');
   if (token !== runner.token || !state.running) return;
-  if (!(await runner.sleep(650, token))) return;
-  state.lives = Math.max(0, state.lives - 1);
-  livesUI();
-  if (state.lives > 0) void saveProgress();
-  $('deathTitle').textContent = state.lives ? 'YAKALANDIN' : '7 HAKKIN BİTTİ';
-  $('deathText').textContent = state.lives
-    ? `Bir hakkını kaybettin. Aynı sahneyi yeniden deneyebilirsin. Kalan hak: ${state.lives}`
-    : 'Yedi hakkın da bitti. Hikâye en baştan başlıyor.';
-  $('deathOverlay').classList.add('show');
-  if (!(await runner.sleep(1700, token))) return;
+  if (!(await runner.sleep(state.lives ? 1450 : 2300, token))) return;
   $('deathOverlay').classList.remove('show');
+  stage.classList.remove('death-impact');
   if (state.lives === 0) {
     state.inventory = [];
     inventoryUI();
