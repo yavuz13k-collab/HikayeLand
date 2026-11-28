@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101116">
-<meta name="description" content="HikâyeLand SON IŞIK: seçimlerinle ilerleyen, 2.5D görünümlü gizem ve macera hikâyesi.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws: wss: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://*.firebaseio.com; frame-src https://*.firebaseapp.com https://accounts.google.com;">
+<meta name="description" content="HikâyeLand SON IŞIK: seçimlerinle ilerleyen, 2.5D SVG sahneli gizem ve macera hikâyesi.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws: wss: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://*.firebaseio.com; frame-src https://*.firebaseapp.com https://accounts.google.com;">
 <title>HikâyeLand | SON IŞIK</title>
 <style>
 
@@ -268,14 +268,17 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 85% 10%,#
 .hero h1{font-size:clamp(40px,5.3vw,68px);letter-spacing:-2px;line-height:1.05;margin:20px 0 17px;max-width:650px}.hero h1 span{color:#b69aff;text-shadow:0 0 36px #9371dc55}.hero p{max-width:490px;color:#c3bbd2;line-height:1.8;font-size:15px}.hero-btn{margin-top:15px;padding:15px 23px;box-shadow:0 9px 28px #7958ef44}.hero-btn span{margin-left:18px}.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;color:#8f87a3;font-size:10px;letter-spacing:.3px}.hero-art{height:360px;position:relative;display:grid;place-items:center;perspective:900px}.hero-orb{width:285px;height:285px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#9175c2,#4a326f 40%,#171426 72%);filter:blur(1px);box-shadow:0 0 100px #8059c544,0 0 0 1px #c1aaff25;position:absolute}.hero-card-back{width:205px;height:290px;border:1px solid #a68fe355;border-radius:17px;background:linear-gradient(145deg,#28213b,#11101a);transform:translate(37px,-2px) rotate(11deg);box-shadow:0 24px 50px #0008;position:absolute}.hero-card-front{width:205px;height:290px;position:relative;z-index:2;padding:25px 20px;border:1px solid #c5afff66;border-radius:17px;background:linear-gradient(150deg,#44315f 0%,#1d1a30 50%,#11101a);transform:rotate(-7deg);box-shadow:0 28px 70px #000a,inset 0 0 45px #9a7be31a;overflow:hidden}.hero-card-front:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 40%,#c5b4ff1d 41%,transparent 65%)}.hero-card-kicker,.hero-card-sub{font-size:8px;letter-spacing:2px;color:#cfc0ed}.hero-card-title{font-size:48px;font-weight:1000;line-height:.86;letter-spacing:-2px;margin-top:46px;color:#fff;text-shadow:0 5px 18px #0008}.hero-card-sub{margin-top:16px;color:#d2bfff;font-size:7px}.hero-card-symbol{position:absolute;right:18px;bottom:15px;color:#cbb7ff;font-size:26px}.hero-stamp{position:absolute;z-index:3;right:2%;bottom:25px;padding:11px 14px;border:1px solid #d4c3ff88;background:#171327;color:#e0d4ff;font-size:10px;line-height:1.2;letter-spacing:1.8px;transform:rotate(8deg);box-shadow:0 8px 25px #0008}
 .game-library{padding-top:60px;padding-bottom:75px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}.section-heading h2{font-size:30px;margin:10px 0 6px;letter-spacing:-.7px}.section-heading p{margin:0;color:#918aa3;font-size:13px}.library-count{font-size:42px;font-weight:900;color:#b89cff;letter-spacing:-2px}.library-count span{display:block;text-align:right;font-size:9px;letter-spacing:2px;color:#827996}.cards{grid-template-columns:minmax(0,760px);gap:22px}.featured-card{display:grid;grid-template-columns:1.05fr .95fr;border-radius:18px;border-color:#514269;background:linear-gradient(120deg,#201a31,#151421);box-shadow:0 20px 50px #0003;transition:transform .25s,border-color .25s,box-shadow .25s}.featured-card:hover{transform:translateY(-5px);border-color:#9679d0;box-shadow:0 25px 60px #0006}.featured-card .cover{height:auto;min-height:310px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 65% 30%,#5d486f,#29243a 45%,#10121b 90%);display:block}.cover-grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 5px);opacity:.4}.cover-moon{position:absolute;right:14%;top:13%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0d8e5,#93879e 70%,#635c71);box-shadow:0 0 45px #d0bbdf88}.cover-building{position:absolute;left:0;right:0;bottom:0;height:53%;background:linear-gradient(90deg,#10131b,#232333 48%,#10131b);clip-path:polygon(0 24%,13% 24%,13% 0,22% 0,22% 16%,35% 16%,35% 6%,48% 6%,48% 30%,62% 30%,62% 8%,72% 8%,72% 20%,87% 20%,87% 0,100% 0,100% 100%,0 100%);filter:drop-shadow(0 -8px 20px #000)}.cover-title{position:absolute;left:30px;top:31px;z-index:2;text-shadow:0 3px 20px #000}.cover-title small{display:block;font-size:8px;letter-spacing:2px;color:#d9c8f7}.cover-title strong{display:block;font-size:64px;line-height:.83;letter-spacing:-3px;margin:28px 0 16px}.cover-title span{font-size:8px;letter-spacing:2px;color:#d4c3ed}.cover-rating{position:absolute;right:15px;bottom:15px;z-index:2;padding:8px 10px;border:1px solid #b7a4d477;border-radius:5px;background:#15121dc9;font-size:8px;letter-spacing:1px}.featured-card .info{padding:32px;display:flex;flex-direction:column;justify-content:center}.game-kicker{color:#b69aff;font-size:9px;font-weight:900;letter-spacing:1.8px}.featured-card .info h3{font-size:27px;letter-spacing:.5px;margin:10px 0}.featured-card .info p{font-size:13px;line-height:1.8;color:#bcb4cb;margin:0 0 22px}.game-actions{display:flex;flex-wrap:wrap;gap:9px}.game-actions button{width:auto!important;flex:1;min-width:140px}.game-actions .btn{padding:13px 10px}.game-actions .btn span,.continue-btn span{margin-left:8px}.continue-btn{border:1px solid #796b94;border-radius:9px;background:#2b263a;color:#eee5ff;padding:12px;font-size:11px;font-weight:800}.game-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}.game-tags span{padding:6px 8px;border:1px solid #49405d;border-radius:4px;font-size:8px;letter-spacing:1px;color:#aaa0bb}.library-note{margin-top:22px;color:#847b94;font-size:11px;display:flex;align-items:center;gap:9px}.library-note span{color:#ad94ea;font-size:16px}.container{max-width:1180px}.info button{width:auto}.featured-card .info button{width:auto}
 .auth-modal{display:none;position:fixed;inset:0;z-index:3000;background:#080711eF;backdrop-filter:blur(12px);padding:18px;align-items:center;justify-content:center}.auth-modal.show{display:flex}.auth-card{width:min(440px,100%);max-height:92dvh;overflow:auto;position:relative;padding:29px;border-radius:18px;border:1px solid #69588a;background:linear-gradient(145deg,#242039,#151421);box-shadow:0 25px 90px #000b}.auth-close{position:absolute;right:15px;top:15px;border:0;background:#39334c;color:white;border-radius:8px;padding:8px 10px}.auth-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#4b3a70;color:#d8c7ff;font-size:22px;margin-bottom:20px}.auth-card h2{font-size:23px;line-height:1.25;margin:9px 0}.auth-desc{font-size:12px;line-height:1.65;color:#a9a2b7;margin:10px 0 19px}.google-btn{width:100%;padding:12px;border:1px solid #645976;border-radius:9px;background:#f5f3fa;color:#24202d;font-weight:800}.google-g{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#fff;color:#4285f4;margin-right:9px}.auth-divider{display:flex;align-items:center;gap:10px;margin:18px 0;color:#857b98;font-size:10px}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#49415b;flex:1}.auth-card label{display:block;font-size:11px;color:#c7bdd9;margin:10px 0 6px}.auth-card input{width:100%;padding:12px 13px;border-radius:8px;border:1px solid #4f4764;background:#100f19;color:#fff;outline:none}.auth-card input:focus{border-color:#ac91f3;box-shadow:0 0 0 3px #9877e322}.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.auth-actions button{font-size:11px;padding:12px}.register-btn{border:1px solid #66577e;border-radius:8px;background:#302a40;color:#eee}.auth-status{min-height:32px;margin-top:13px;color:#bca8ed;font-size:10px;line-height:1.5}.guest-btn,.signout-btn{border:0;background:none;color:#a99dbd;text-decoration:underline;font-size:10px;padding:8px}.signout-btn{display:block;color:#ff9aab}
-/* GERÇEK 3D KARAKTER KATMANI: THREE.JS */
-#threeLayer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;isolation:isolate}#threeLayer canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none}#threeLayer[hidden]{display:none}
-#arda,#ece,#zombie{transition:opacity .2s}#game.three-ready #arda,#game.three-ready #ece,#game.three-ready #zombie{display:none!important}
-#game[data-quality="low"] #threeLayer{filter:none}#game[data-quality="low"] #threeLayer canvas{image-rendering:auto}
 @media(max-width:400px){.site-header{gap:5px}.site-header .logo{font-size:15px}.site-header nav{gap:7px}.site-header nav a{font-size:10px}.account-area{margin-left:0}.account-area>span{display:none}.account-btn{padding:6px 8px;font-size:9px}}
 @media(max-width:700px){.site-header{height:59px;padding:0 13px;gap:8px}.site-header .logo{font-size:18px}.site-header nav{gap:10px}.site-header nav a{font-size:11px}.account-area{gap:5px;margin-left:0;font-size:9px}.account-btn{padding:7px 10px;font-size:10px}.hero{min-height:0;padding:38px 22px 22px;grid-template-columns:1fr;gap:0}.hero h1{font-size:39px;margin:14px 0}.hero p{font-size:12px;max-width:95%}.hero-meta{margin-top:20px;gap:8px;display:grid}.hero-art{height:230px;margin-top:5px}.hero-orb{width:190px;height:190px}.hero-card-front,.hero-card-back{width:145px;height:205px;border-radius:13px}.hero-card-front{padding:17px}.hero-card-kicker{font-size:6px}.hero-card-title{font-size:35px;margin-top:31px}.hero-card-sub{font-size:6px;margin-top:11px}.hero-stamp{right:7%;bottom:8px}.game-library{padding:38px 16px 55px}.section-heading h2{font-size:24px}.library-count{font-size:32px}.featured-card{grid-template-columns:1fr}.featured-card .cover{min-height:235px}.cover-title strong{font-size:53px;margin:19px 0 12px}.featured-card .info{padding:21px}.featured-card .info h3{font-size:24px}.featured-card .info p{font-size:12px}.auth-card{padding:23px 19px}.auth-card h2{font-size:21px}}
 
 
+/* 2.5D SVG: tek katmanlı sahne, perspektifli kamera ve sabit ayak tabanı. */
+#arda,#ece,#zombie{transform:translate3d(0,0,0);transform-origin:50% 100%;will-change:opacity}
+.character .leg-left,.character .leg-right{animation:none!important;transform:none!important}
+.character[data-motion="walk"],.character[data-motion="run"],.character[data-motion="approach"],.character[data-motion="hide"]{animation:none!important;transform:translate3d(0,0,0)!important}
+#game[data-quality="low"] .character{filter:drop-shadow(0 3px 2px #15131a33)}
+#game[data-quality="medium"] .character{filter:drop-shadow(0 5px 3px #15131a40)}
+#game[data-quality="high"] .character{filter:drop-shadow(0 7px 5px #090a1080)}
 /* 2.5D / sabit taban: karakterlerin dikey animasyonu kapalıdır. */
 .character svg{transform:translateY(3.24%);transform-origin:50% 100%}
 .character[data-motion="walk"],
@@ -290,20 +293,12 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 85% 10%,#
 .character[data-motion="run"] .arm-right{animation:none!important}
 .character .leg-left,.character .leg-right{animation:none!important;transform:none!important}
 @keyframes characterFadeIn{from{opacity:.35}to{opacity:1}}
-#stage[data-scene="security"] #zombie{left:87%;height:43%;z-index:2}
-#game.three-ready .world{background:transparent!important;transform:none!important}
-#game.three-ready .world::after,
-#game.three-ready .wall-ceiling,
-#game.three-ready .lamp,
-#game.three-ready .window,
-#game.three-ready .board,
-#game.three-ready .lockers,
-#game.three-ready .door,
-#game.three-ready .table,
-#game.three-ready .shelf,
-#game.three-ready .monitor,
-#game.three-ready .closet{display:none!important}
-#game.three-ready #stage[data-scene="security"] .cctv-board{display:grid!important;z-index:8;pointer-events:none}
+/* Yalnızca yatay, çok hafif gövde salınımı; SVG tabanı hiçbir karede yukarı kalkmaz. */
+.character[data-motion="idle"]{animation:groundedSway 4.2s ease-in-out infinite}
+@keyframes groundedSway{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(1.25px,0,0)}}
+#game.animations-off .character{animation:none!important}
+@media(prefers-reduced-motion:reduce){.character[data-motion="idle"]{animation:none!important}}
+#stage[data-scene="security"] #zombie{left:75%;height:32%;z-index:2;opacity:.94}
 
 /* Native dialog görünümü: showModal() ve Escape davranışlarıyla uyumlu. */
 dialog{box-sizing:border-box;margin:auto;padding:0;color:var(--text);max-width:none;max-height:none}
@@ -372,13 +367,21 @@ footer{border-top:1px solid #2e3336;color:#777d7e;background:#101316}
 @media(max-width:800px){.library-grid{grid-template-columns:minmax(0,1fr)}.editorial-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rail-heading,.rail-footer{grid-column:1/-1}.rail-item{border-bottom:0;padding:8px 0}.rail-item strong{font-size:13px}}
 @media(max-width:700px){.site-header{height:59px;padding:0 13px;gap:8px}.site-header .logo{font-size:18px}.site-header nav{gap:10px}.site-header nav a{font-size:10px}.account-area{gap:5px;margin-left:0;font-size:9px}.account-btn{padding:7px 9px;font-size:9px}.hero{min-height:0;padding:38px 22px 22px;grid-template-columns:1fr;gap:0}.hero h1{font-size:39px;margin:14px 0}.hero p{font-size:12px;max-width:95%}.hero-meta{margin-top:20px;gap:8px;display:grid}.hero-art{height:230px;margin-top:5px}.hero-orb{width:190px;height:190px}.hero-card-front,.hero-card-back{width:145px;height:205px;border-radius:7px}.hero-card-front{padding:17px}.hero-card-kicker{font-size:6px}.hero-card-title{font-size:35px;margin-top:31px}.hero-card-sub{font-size:6px;margin-top:11px}.hero-stamp{right:7%;bottom:8px}.game-library{padding:38px 16px 55px}.section-heading h2{font-size:24px}.library-count{font-size:32px}.featured-card{grid-template-columns:1fr}.featured-card .cover{min-height:235px}.cover-title strong{font-size:53px;margin:19px 0 12px}.featured-card .info{padding:21px}.featured-card .info h3{font-size:24px}.featured-card .info p{font-size:12px}.editorial-rail{grid-template-columns:1fr;gap:0}.rail-heading,.rail-footer{grid-column:1}.rail-item{border-bottom:1px solid #33383a;padding:13px 0}.auth-card{padding:23px 19px}.auth-card h2{font-size:21px}}
 
+
+/* Erişilebilir dokunma hedefleri ve odak görünümü */
+button{min-height:44px;min-width:44px}
+.menu-button,.fullscreen-button{width:44px;height:44px;min-width:44px;min-height:44px}
+button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.5)}
+@media(max-width:700px){
+ .menu-popup button,.choice,.exit-actions button,.settings-footer{min-height:46px}
+}
 </style>
 </head>
 <body>
 
 <header class="site-header"><a class="logo" href="#home">✦ HikâyeLand</a><nav aria-label="Ana gezinme"><a href="#home">Ana Sayfa</a><a href="#games">Oyunlar</a></nav><div class="account-area"><span id="accountStatus">Misafir</span><button type="button" class="account-btn" id="authButton" data-action="openAuth">Giriş yap</button></div></header>
 <section class="hero" id="home"><div class="hero-copy"><div class="eyebrow"><span></span> ETKİLEŞİMLİ HİKÂYE EVRENİ</div><h1>Hikâyenin <span>kahramanı</span><br>sen ol.</h1><p>Her kararın hikâyeyi değiştirir. Gizemleri çöz, karakterlerle tanış ve kendi sonunu kendin belirle.</p><a class="btn hero-btn" href="#games">OYUNLARI KEŞFET <span>→</span></a><div class="hero-meta"><span>✦ Seçimlerine göre şekillenen hikâye</span><span>◈ Kaldığın yerden devam et</span></div></div><div class="hero-art" aria-hidden="true"><div class="hero-orb"></div><div class="hero-card-back"></div><div class="hero-card-front"><div class="hero-card-kicker">HİKÂYELİ OYUN</div><div class="hero-card-title">SON<br>IŞIK</div><div class="hero-card-sub">KARAR VER. HAYATTA KAL.</div><div class="hero-card-symbol">✦</div></div><div class="hero-stamp">YOUR<br>STORY</div></div></section>
-<main class="container game-library" id="games"><div class="section-heading"><div><div class="eyebrow">HİKÂYENİ SEÇ</div><h2>Oyun kütüphanesi</h2><p>Yeni maceralar burada başlıyor.</p></div><div class="library-count">01 <span>OYUN</span></div></div><div class="library-grid"><div class="cards"><article class="card featured-card"><div class="cover"><div class="cover-grain"></div><div class="cover-moon"></div><div class="cover-building"></div><div class="cover-title"><small>HİKÂYELAND ORIGINAL</small><strong>SON<br>IŞIK</strong><span>GERİLİM • GİZEM • SEÇİM</span></div><div class="cover-rating">✦ HİKÂYE OYUNU</div></div><div class="info"><div class="game-kicker">1. SEZON · 2 FARKLI SON</div><h3>SON IŞIK</h3><p>Okulda başlayan gizemli olayların ardındaki sırrı keşfet. Her kararın seni farklı bir sona götürebilir.</p><div class="game-actions"><button type="button" class="btn" data-action="startGame" data-value="false">YENİ OYUN <span>→</span></button><button type="button" class="continue-btn is-hidden" id="continuePlay" data-action="startGame" data-value="true">KALDIĞIN YERDEN <span>↗</span></button></div><div class="game-tags"><span>3D KARAKTERLER</span><span>SES EFEKTLERİ</span><span>7 HAK</span></div></div></article></div><aside class="editorial-rail" aria-label="Öne çıkan hikâye bilgileri"><div class="rail-heading">HİKÂYE DOSYASI</div><article class="rail-item"><span>01 · BAŞLANGIÇ</span><strong>Son ders bitince</strong><p>Okulun sessiz koridorlarında başlayan gizem.</p></article><article class="rail-item"><span>02 · KEŞİF</span><strong>Gizli kayıtlar</strong><p>Güvenlik odası ve arşivdeki ipuçları.</p></article><article class="rail-item"><span>03 · FİNAL</span><strong>İki farklı son</strong><p>Seçimlerin kaçışı veya kurtuluşu belirler.</p></article><div class="rail-footer">HİKÂYELAND ORIGINAL <span>✦</span></div></aside></div><div class="library-note"><span>✦</span> Yeni hikâyeler hazırlanıyor. Bu kütüphaneye yakında daha fazla oyun eklenecek.</div></main>
+<main class="container game-library" id="games"><div class="section-heading"><div><div class="eyebrow">HİKÂYENİ SEÇ</div><h2>Oyun kütüphanesi</h2><p>Yeni maceralar burada başlıyor.</p></div><div class="library-count">01 <span>OYUN</span></div></div><div class="library-grid"><div class="cards"><article class="card featured-card"><div class="cover"><div class="cover-grain"></div><div class="cover-moon"></div><div class="cover-building"></div><div class="cover-title"><small>HİKÂYELAND ORIGINAL</small><strong>SON<br>IŞIK</strong><span>GERİLİM • GİZEM • SEÇİM</span></div><div class="cover-rating">✦ HİKÂYE OYUNU</div></div><div class="info"><div class="game-kicker">1. SEZON · 2 FARKLI SON</div><h3>SON IŞIK</h3><p>Okulda başlayan gizemli olayların ardındaki sırrı keşfet. Her kararın seni farklı bir sona götürebilir.</p><div class="game-actions"><button type="button" class="btn" data-action="startGame" data-value="false">YENİ OYUN <span>→</span></button><button type="button" class="continue-btn is-hidden" id="continuePlay" data-action="startGame" data-value="true">KALDIĞIN YERDEN <span>↗</span></button></div><div class="game-tags"><span>2.5D SVG KARAKTERLER</span><span>SES EFEKTLERİ</span><span>7 HAK</span></div></div></article></div><aside class="editorial-rail" aria-label="Öne çıkan hikâye bilgileri"><div class="rail-heading">HİKÂYE DOSYASI</div><article class="rail-item"><span>01 · BAŞLANGIÇ</span><strong>Son ders bitince</strong><p>Okulun sessiz koridorlarında başlayan gizem.</p></article><article class="rail-item"><span>02 · KEŞİF</span><strong>Gizli kayıtlar</strong><p>Güvenlik odası ve arşivdeki ipuçları.</p></article><article class="rail-item"><span>03 · FİNAL</span><strong>İki farklı son</strong><p>Seçimlerin kaçışı veya kurtuluşu belirler.</p></article><div class="rail-footer">HİKÂYELAND ORIGINAL <span>✦</span></div></aside></div><div class="library-note"><span>✦</span> Yeni hikâyeler hazırlanıyor. Bu kütüphaneye yakında daha fazla oyun eklenecek.</div></main>
 <footer>© 2026 HikâyeLand</footer>
 <dialog class="auth-modal" id="authModal" aria-labelledby="authTitle">
  <div class="auth-card"><button type="button" class="auth-close" data-action="closeAuth" aria-label="Giriş penceresini kapat">✕</button><div class="auth-mark">✦</div><div class="eyebrow">HİKÂYELAND HESABI</div><h2 id="authTitle">Hikâyene kaldığın yerden devam et.</h2><p class="auth-desc">Hesap açmadan da oynayabilirsin. Misafir kayıtları bu cihazda saklanır. Hesapla giriş yaparsan kayıtların buluta da gönderilir.</p><button type="button" class="google-btn" data-action="authGoogle"><span class="google-g">G</span> Google ile devam et</button><div class="auth-divider"><span>veya e-posta ile</span></div><label for="authEmail">E-posta</label><input id="authEmail" type="email" autocomplete="email" placeholder="ornek@mail.com"><label for="authPassword">Şifre</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="En az 6 karakter"><div class="auth-actions"><button type="button" class="btn" data-action="authLogin">Giriş yap</button><button type="button" class="register-btn" data-action="authRegister">Hesap oluştur</button></div><div class="auth-status" id="authStatus" role="status" aria-live="polite">Bulut hesabı ayarlanmamışsa yerel kayıt yine çalışır.</div><button type="button" class="guest-btn" data-action="closeAuth">Şimdilik misafir olarak devam et</button><button type="button" class="signout-btn is-hidden" id="signoutButton" data-action="authLogout">Hesaptan çıkış yap</button></div>
@@ -389,15 +392,15 @@ footer{border-top:1px solid #2e3336;color:#777d7e;background:#101316}
    <div class="exit-card"><div class="exit-mark">✦</div><h2 id="exitTitle">Oyunun kaydedilsin mi?</h2><p>Şu ana kadarki ilerlemeni bu cihazda saklayabilirsin.</p><div class="exit-actions"><button type="button" class="exit-save" data-action="finishExit" data-value="true">Kaydet ve çık</button><button type="button" class="exit-nosave" data-action="finishExit" data-value="false">Kaydetmeden çık</button><button type="button" class="exit-cancel" data-action="cancelExit">Oyuna dön</button></div></div>
   </dialog>
  <div class="topbar">
-  <button type="button" class="menu-button" id="menuButton" data-action="toggleMenu" aria-label="Oyun menüsü">☰</button>
+  <button type="button" class="menu-button" id="menuButton" data-action="toggleMenu" aria-label="Oyun menüsü" aria-haspopup="true" aria-controls="menuPopup" aria-expanded="false">☰</button>
   <div class="chapter" id="chapter">SON IŞIK</div>
   <div class="hud"><span class="lives" id="lives">♥ ♥ ♥ ♥ ♥ ♥ ♥</span><span class="timer-hud" id="timerHud">15</span><button type="button" class="fullscreen-button" data-action="toggleFullscreen" aria-label="Tam ekranı aç veya kapat">⛶</button></div>
-  <div class="menu-popup" id="menuPopup"><button type="button" data-action="openSettings">⚙ Ayarlar</button><button type="button" data-action="closeMenu">▶ Oyuna dön</button><button type="button" class="menu-exit" data-action="exitGame">↩ Oyundan çık</button></div>
+  <div class="menu-popup" id="menuPopup" role="group" aria-label="Oyun menüsü seçenekleri"><button type="button" data-action="openSettings">⚙ Ayarlar</button><button type="button" data-action="closeMenu">▶ Oyuna dön</button><button type="button" class="menu-exit" data-action="exitGame">↩ Oyundan çık</button></div>
  </div>
  <dialog class="modal-layer" id="settingsModal" aria-labelledby="settingsTitle">
   <div class="settings">
    <div class="settings-head"><h2 id="settingsTitle">⚙ Oyun ayarları</h2><button type="button" class="close-settings" data-action="closeSettings" aria-label="Ayarları kapat">✕</button></div>
-   <div class="setting-section"><div class="setting-title">🎨 Grafik kalitesi</div><div class="quality-options"><button type="button" class="quality-button" data-quality-button="low" data-action="setQuality" data-value="low">Düşük</button><button type="button" class="quality-button selected" data-quality-button="medium" data-action="setQuality" data-value="medium">Orta</button><button type="button" class="quality-button" data-quality-button="high" data-action="setQuality" data-value="high">Yüksek</button></div><div class="setting-description">Düşük: en hafif. Orta: dengeli. Yüksek: daha belirgin gölgeler ve derinlik.</div></div>
+   <div class="setting-section"><div class="setting-title">🎨 Grafik kalitesi</div><div class="quality-options"><button type="button" class="quality-button" data-quality-button="low" data-action="setQuality" data-value="low">Düşük</button><button type="button" class="quality-button selected" data-quality-button="medium" data-action="setQuality" data-value="medium">Orta</button><button type="button" class="quality-button" data-quality-button="high" data-action="setQuality" data-value="high">Yüksek</button></div><div class="setting-description">Düşük: daha hafif gölgeler. Orta: dengeli görünüm. Yüksek: belirgin SVG gölgeleri ve derinlik.</div></div>
    <div class="setting-section"><div class="setting-title">🔊 Ses efektleri</div><label class="range-row" for="sfxVolume">Efekt seviyesi <span class="range-value" id="sfxValue">%55</span></label><input id="sfxVolume" aria-label="Ses efektlerinin seviyesi" type="range" min="0" max="100" value="55"><label class="check-row">Ses efektleri <input id="sfxEnabled" type="checkbox" aria-label="Ses efektlerini aç veya kapat" checked></label></div>
    <div class="setting-section"><div class="setting-title">🗣 Karakter ve anlatıcı sesleri</div><label class="range-row" for="voiceVolume">Konuşma seviyesi <span class="range-value" id="voiceValue">%80</span></label><input id="voiceVolume" aria-label="Konuşma seslerinin seviyesi" type="range" min="0" max="100" value="80"><label class="check-row">Sesli konuşma <input id="voiceEnabled" type="checkbox" aria-label="Konuşma seslerini aç veya kapat" checked></label><div class="setting-description" id="voiceStatus">Arda, Ece ve anlatıcı için farklı Türkçe sesler seçilir. Seslerin doğallığı cihazındaki Türkçe konuşma paketlerine bağlıdır.</div></div>
    <div class="setting-section"><div class="setting-title">🎞 Animasyonlar</div><label class="check-row">Karakter ve kamera animasyonları <input id="animationEnabled" type="checkbox" aria-label="Karakter animasyonlarını aç veya kapat" checked></label></div>
@@ -490,12 +493,11 @@ footer{border-top:1px solid #2e3336;color:#777d7e;background:#101316}
    </div>
   </div>
 
-  <div id="threeLayer" aria-hidden="true"></div>
   <div class="phone-pov" id="phonePOV"><div class="phone-title">ARDA'NIN GÖZÜNDEN • TELEFON</div><div class="phone-device"><div class="phone-screen"><div class="phone-status"><span>18:42</span><span>●●● ▰</span></div><div class="phone-clock">18:42</div><div class="phone-date">Cumartesi • 28 Kasım</div><div class="notification"><small>🔴 ACİL DURUM UYARISI · ŞİMDİ</small><h3>Şehir genelinde uyarı</h3><p>Şehir merkezinde açıklanamayan olaylar yaşanıyor. Güvenli bir yerde kalın. Dışarı çıkmayın ve resmî duyuruları takip edin.</p></div></div></div><div class="phone-hint">BİLDİRİMİ OKUYORSUN</div></div>
   <div class="pickup-pop" id="pickupPop">🔑 Eski anahtar alındı</div>
   <div class="death-overlay" id="deathOverlay"><h2 id="deathTitle">YAKALANDIN</h2><p id="deathText">Zombi seni yakaladı.</p></div>
  </div>
- <div class="dialogue"><div class="speaker" id="speaker">ANLATICI</div><div id="text" aria-live="polite" aria-atomic="true">Hikâye başlıyor...</div><div class="choice-header" id="choiceHeader"><span>Kararını vermek için kalan süre</span><span id="choiceTimer">15</span></div><div class="choices" id="choices"></div><div class="waitbar"><span id="progress"></span></div></div>
+ <div class="dialogue"><div class="speaker" id="speaker">ANLATICI</div><div id="text" aria-live="polite" aria-atomic="true">Hikâye başlıyor...</div><div class="choice-header" id="choiceHeader"><span>Kararını vermek için kalan süre</span><span id="choiceTimer">15</span></div><div class="choices" id="choices" role="group" aria-label="Hikâye seçenekleri"></div><div class="waitbar"><span id="progress"></span></div></div>
 </div>
 
 
@@ -506,8 +508,6 @@ footer{border-top:1px solid #2e3336;color:#777d7e;background:#101316}
 
 
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
 const { createAudioController } = (() => {
 const DEFAULTS = Object.freeze({
   effectsEnabled: true,
@@ -814,9 +814,21 @@ function createStorage({ getScenes, onStatus, onAccount, onCloudSave } = {}) {
     currentUser = user || null;
     onAccount?.(currentUser);
   };
-  const configured = Object.values(firebaseConfig).every((value) =>
+  const firebaseConfigured = Object.values(firebaseConfig).every((value) =>
     typeof value === 'string' && value.length > 5 && !value.startsWith('FIREBASE_')
   );
+
+  function disableCloudSave() {
+    for (const id of ['authGoogle', 'authLogin', 'authRegister']) {
+      const control = document.querySelector(`[data-action="${id}"]`);
+      if (control) {
+        control.disabled = true;
+        control.title = 'Bulut hesabı için Firebase ayarları gerekli';
+        control.setAttribute('aria-describedby', 'authStatus');
+      }
+    }
+    status('Bulut kaydı kapalı: Firebase ayarları eklenmemiş. Cihazındaki yerel kayıt çalışmaya devam ediyor.');
+  }
 
   function readLocal() {
     try {
@@ -855,9 +867,9 @@ function createStorage({ getScenes, onStatus, onAccount, onCloudSave } = {}) {
 
   async function initializeFirebase() {
     if (firebaseInitPromise) return firebaseInitPromise;
-    if (!configured) {
+    if (!firebaseConfigured) {
       account(null);
-      status('Bulut kayıtları için Firebase ayarları gerekir. Cihazındaki yerel kayıt açık.');
+      disableCloudSave();
       return null;
     }
     firebaseInitPromise = (async () => {
@@ -937,8 +949,8 @@ function createStorage({ getScenes, onStatus, onAccount, onCloudSave } = {}) {
   }
 
   async function authAction(type, email = '', password = '') {
-    if (!configured) {
-      status('Google/e-posta girişi için önce Firebase Web App ayarlarını eklemelisin. Yerel kayıt kullanılabilir.', true);
+    if (!firebaseConfigured) {
+      status('Google/e-posta girişi kapalı. Firebase ayarları eklenene kadar bu cihazdaki yerel kayıt kullanılabilir.', true);
       return false;
     }
     const modules = await initializeFirebase();
@@ -1001,630 +1013,11 @@ function createStorage({ getScenes, onStatus, onAccount, onCloudSave } = {}) {
     emailSignIn,
     emailRegister,
     signOut,
-    isConfigured: () => configured
+    isConfigured: () => firebaseConfigured
   };
 }
 
   return { isValidSave, createStorage };
-})();
-
-const { createThreeScene } = (() => {
-const ROOM_PALETTES = {
-  hall: ['#687785', '#766f65', '#d1bc91'],
-  library: ['#75604f', '#74624f', '#c69b66'],
-  lockers: ['#85898c', '#877b6b', '#c2ad88'],
-  security: ['#444957', '#55515a', '#9b9bad'],
-  archive: ['#65564e', '#625144', '#b38b61'],
-  basement: ['#393b49', '#45434b', '#7e7785'],
-  storage: ['#51515a', '#514840', '#8f846d'],
-  lab: ['#536977', '#697a79', '#b1c3c7'],
-  tunnel: ['#343e49', '#4c4948', '#7b8289'],
-  exit: ['#6c8590', '#847c6d', '#d4bd91']
-};
-
-function createThreeScene({ host, stage, game }) {
-  const models = new Map();
-  const materials = new Map();
-  const geometries = new Map();
-  let renderer = null;
-  let scene = null;
-  let camera = null;
-  let clock = null;
-  let observer = null;
-  let frameId = 0;
-  let active = false;
-  let disposed = false;
-  let quality = 'medium';
-  let mobileGeometry = false;
-  let animationsEnabled = true;
-  let currentBg = 'hall';
-  let currentSceneKey = 'intro';
-  let lookX = 0;
-  let lookY = 1.15;
-  const cameraGoal = { x: 0, y: 3.4, z: 12, lookX: 0, lookY: 1.2, lookZ: 0 };
-  const room = { floor: null, backWall: null, sideLeft: null, sideRight: null, trim: null, props: null, panels: [] };
-
-  function getMaterial(color, roughness = 0.82, metalness = 0) {
-    const key = `${color}:${roughness}:${metalness}`;
-    if (!materials.has(key)) {
-      materials.set(key, new THREE.MeshStandardMaterial({ color, roughness, metalness }));
-    }
-    return materials.get(key);
-  }
-
-  function getBox(width, height, depth) {
-    const key = `box:${width}:${height}:${depth}`;
-    if (!geometries.has(key)) geometries.set(key, new THREE.BoxGeometry(width, height, depth));
-    return geometries.get(key);
-  }
-
-  function getSphere(segments = 18) {
-    const key = `sphere:${segments}`;
-    if (!geometries.has(key)) geometries.set(key, new THREE.SphereGeometry(1, segments, Math.max(8, Math.floor(segments * 0.7))));
-    return geometries.get(key);
-  }
-
-  function getCapsule(radius, length, radial = 8) {
-    const key = `capsule:${radius}:${length}:${radial}`;
-    if (!geometries.has(key)) geometries.set(key, new THREE.CapsuleGeometry(radius, length, 4, radial));
-    return geometries.get(key);
-  }
-
-  function addMesh(parent, geometry, material, position = [0, 0, 0], options = {}) {
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(position[0], position[1], position[2]);
-    if (options.rotation) mesh.rotation.set(...options.rotation);
-    if (options.scale) mesh.scale.set(...options.scale);
-    mesh.castShadow = options.castShadow ?? true;
-    mesh.receiveShadow = options.receiveShadow ?? true;
-    if (options.renderOrder !== undefined) mesh.renderOrder = options.renderOrder;
-    parent.add(mesh);
-    return mesh;
-  }
-
-  function box(parent, color, size, position, options = {}) {
-    return addMesh(parent, getBox(...size), getMaterial(color, options.roughness ?? 0.84, options.metalness ?? 0), position, options);
-  }
-
-  function sphere(parent, color, position, scale, segments = 18) {
-    const segmentCount = mobileGeometry ? Math.max(8, Math.floor(segments * 0.72)) : segments;
-    return addMesh(parent, getSphere(segmentCount), getMaterial(color, 0.8), position, { scale });
-  }
-
-  function capsule(parent, color, radius, length, position, options = {}) {
-    const requestedRadial = options.radial ?? 8;
-    const radial = mobileGeometry ? Math.max(5, Math.floor(requestedRadial * 0.75)) : requestedRadial;
-    return addMesh(parent, getCapsule(radius, length, radial), getMaterial(color, 0.86), position, options);
-  }
-
-  function createRoom() {
-    room.props = new THREE.Group();
-    scene.add(room.props);
-
-    // Floor plane and floor seams establish a visible ground plane for every scene.
-    room.floor = addMesh(
-      scene,
-      new THREE.PlaneGeometry(34, 24),
-      getMaterial('#766f65', 0.96),
-      [0, 0, -1.2],
-      { rotation: [-Math.PI / 2, 0, 0], castShadow: false }
-    );
-    for (let z = -10; z <= 8; z += 2.5) {
-      box(scene, '#6c6258', [30, 0.008, 0.018], [0, 0.006, z], { castShadow: false, receiveShadow: false });
-    }
-    for (let x = -12; x <= 12; x += 3) {
-      box(scene, '#6c6258', [0.014, 0.008, 20], [x, 0.006, -1], { castShadow: false, receiveShadow: false });
-    }
-
-    room.backWall = box(scene, '#687785', [28, 6.2, 0.22], [0, 3.1, -5.8], { castShadow: false });
-    room.sideLeft = box(scene, '#56616d', [0.22, 6.2, 14], [-9.6, 3.1, 1.1], { castShadow: false });
-    room.sideRight = box(scene, '#56616d', [0.22, 6.2, 14], [9.6, 3.1, 1.1], { castShadow: false });
-    room.trim = box(scene, '#b7a17f', [28, 0.16, 0.27], [0, 0.09, -5.63], { castShadow: false });
-
-    // Door, window, lockers, shelves and a monitor form a restrained 2.5D room set.
-    const decor = room.props;
-    const doorFrame = box(decor, '#b6a17e', [1.72, 3.0, 0.18], [6.1, 1.52, -5.55]);
-    doorFrame.castShadow = false;
-    box(decor, '#4f3d32', [1.42, 2.72, 0.12], [6.1, 1.43, -5.42]);
-    box(decor, '#987251', [1.25, 2.56, 0.08], [6.1, 1.43, -5.32]);
-    sphere(decor, '#d6b879', [6.55, 1.35, -5.23], [0.045, 0.045, 0.045], 12);
-
-    box(decor, '#c8b69a', [2.5, 2.2, 0.18], [-5.4, 2.75, -5.55]);
-    box(decor, '#7798a4', [2.28, 1.98, 0.08], [-5.4, 2.75, -5.42]);
-    box(decor, '#d5c3a3', [0.09, 2.05, 0.07], [-5.4, 2.75, -5.31], { castShadow: false });
-    box(decor, '#d5c3a3', [2.25, 0.08, 0.07], [-5.4, 2.75, -5.31], { castShadow: false });
-
-    for (let i = 0; i < 5; i += 1) {
-      const x = -8.35 + i * 0.62;
-      box(decor, '#45616c', [0.56, 2.15, 0.42], [x, 1.14, -4.9]);
-      box(decor, '#b7b09c', [0.04, 2.08, 0.035], [x + 0.25, 1.14, -4.66], { castShadow: false });
-      sphere(decor, '#d7c9a8', [x + 0.18, 1.15, -4.63], [0.026, 0.026, 0.026], 10);
-    }
-
-    for (let i = 0; i < 3; i += 1) {
-      const x = -7.2 + i * 0.56;
-      box(decor, '#624a3a', [0.46, 2.1, 0.4], [x, 1.1, -4.75]);
-      for (let shelf = 0; shelf < 3; shelf += 1) {
-        box(decor, '#b18d62', [0.43, 0.04, 0.36], [x, 0.56 + shelf * 0.62, -4.5]);
-      }
-    }
-
-    box(decor, '#343744', [2.5, 1.55, 0.18], [4.25, 2.85, -5.35]);
-    box(decor, '#161d29', [2.3, 1.35, 0.08], [4.25, 2.85, -5.22]);
-    box(decor, '#42636b', [1.9, 0.93, 0.025], [4.25, 2.85, -5.16], { castShadow: false });
-
-    for (let x = -4.8; x <= 4.8; x += 3.2) {
-      box(scene, '#b9ac94', [1.1, 0.035, 0.32], [x, 5.85, -3.4], { castShadow: false });
-    }
-    box(scene, '#d9c7a0', [1.3, 0.04, 0.42], [-2.2, 5.83, -3.35], { castShadow: false });
-  }
-
-  function createShadow(parent) {
-    const shadowMaterial = new THREE.MeshBasicMaterial({
-      color: '#15131b', transparent: true, opacity: 0.23, depthWrite: false
-    });
-    const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.52, 24), shadowMaterial);
-    shadow.rotation.x = -Math.PI / 2;
-    shadow.position.set(0, 0.004, 0.02);
-    shadow.renderOrder = 2;
-    parent.add(shadow);
-    return shadow;
-  }
-
-  function createFace(head, kind, skinColor) {
-    const eyes = [];
-    const brows = [];
-    const eyeWhite = getMaterial('#f4f1e9', 0.45);
-    const iris = getMaterial(kind === 'zombie' ? '#b3ae83' : '#594338', 0.38);
-    const pupil = getMaterial('#17151a', 0.3);
-    const brow = getMaterial(kind === 'ece' ? '#38241c' : '#3d2b25', 0.8);
-    const mouthMaterial = getMaterial('#48252a', 0.72);
-    const skin = getMaterial(skinColor, 0.84);
-
-    for (const side of [-1, 1]) {
-      const eye = new THREE.Group();
-      eye.position.set(side * 0.145, 0.03, 0.316);
-      head.add(eye);
-      sphere(eye, '#f4f1e9', [0, 0, 0], [0.073, 0.088, 0.032], 14);
-      sphere(eye, kind === 'zombie' ? '#b3ae83' : '#594338', [side * -0.008, -0.002, 0.031], [0.034, 0.046, 0.017], 12);
-      sphere(eye, '#17151a', [side * -0.008, -0.002, 0.046], [0.017, 0.027, 0.009], 10);
-      eyes.push(eye);
-
-      const browGroup = new THREE.Group();
-      browGroup.position.set(side * 0.145, 0.148, 0.322);
-      head.add(browGroup);
-      capsule(browGroup, kind === 'ece' ? '#38241c' : '#3d2b25', 0.018, 0.08, [0, 0, 0], { rotation: [0, 0, Math.PI / 2 + side * 0.08] });
-      brows.push(browGroup);
-    }
-
-    sphere(head, skinColor, [0, -0.035, 0.326], [0.04, 0.06, 0.035], 12);
-    const mouth = new THREE.Group();
-    mouth.position.set(0, -0.17, 0.326);
-    head.add(mouth);
-    const mouthShape = sphere(mouth, '#48252a', [0, 0, 0], [0.072, 0.014, 0.018], 14);
-    const smile = sphere(mouth, '#a55e62', [0, -0.012, 0.002], [0.064, 0.009, 0.012], 12);
-    smile.visible = false;
-    return { eyes, brows, mouth: mouthShape, smile };
-  }
-
-  function createHair(head, kind) {
-    const hairColor = kind === 'ece' ? '#34211d' : kind === 'zombie' ? '#353532' : '#4a3025';
-    sphere(head, hairColor, [0, 0.18, -0.035], [0.39, 0.29, 0.34], 16);
-    if (kind === 'ece') {
-      // Ece'nin saçları iki yanda omuz hizasına iner; yüzü kapatmaz.
-      capsule(head, hairColor, 0.10, 0.60, [-0.29, -0.38, -0.08]);
-      capsule(head, hairColor, 0.10, 0.60, [0.29, -0.38, -0.08]);
-      sphere(head, '#493027', [-0.14, 0.34, 0.21], [0.19, 0.10, 0.10], 14);
-      sphere(head, '#493027', [0.12, 0.32, 0.21], [0.18, 0.10, 0.10], 14);
-    } else if (kind === 'arda') {
-      sphere(head, hairColor, [0, 0.28, 0.035], [0.40, 0.18, 0.35], 16);
-      for (let i = 0; i < 5; i += 1) {
-        sphere(head, '#57382b', [-0.24 + i * 0.12, 0.32 + (i % 2) * 0.035, 0.22], [0.10, 0.15, 0.09], 12);
-      }
-    } else {
-      sphere(head, hairColor, [0, 0.31, 0.02], [0.40, 0.20, 0.34], 14);
-    }
-  }
-
-  function createCharacter(kind) {
-    const root = new THREE.Group();
-    scene.add(root);
-    const skin = kind === 'ece' ? '#d9a688' : kind === 'zombie' ? '#92977b' : '#d3a07b';
-    const jacket = kind === 'arda' ? '#694fa1' : kind === 'ece' ? '#347f82' : '#4b4642';
-    const pants = kind === 'arda' ? '#34465f' : kind === 'ece' ? '#343a47' : '#343239';
-    const shoes = kind === 'zombie' ? '#514844' : '#e7e4dc';
-    const trim = kind === 'arda' ? '#baa8e8' : kind === 'ece' ? '#b9ddd2' : '#9a8b7b';
-
-    // Legs are static: both shoe soles are exactly on y=0 and are never animated.
-    for (const side of [-1, 1]) {
-      const x = side * 0.19;
-      capsule(root, pants, 0.145, 0.34, [x, 0.82, 0], { radial: 8 });
-      capsule(root, pants, 0.115, 0.30, [x + side * 0.015, 0.36, 0.015], { radial: 8 });
-      box(root, '#24232b', [0.33, 0.035, 0.47], [x, 0.0175, 0.09], { castShadow: false });
-      box(root, shoes, [0.31, 0.12, 0.43], [x, 0.095, 0.075]);
-      box(root, trim, [0.06, 0.012, 0.18], [x, 0.157, 0.19], { castShadow: false });
-    }
-
-    const torso = new THREE.Group();
-    torso.position.set(0, 1.55, 0);
-    root.add(torso);
-    capsule(torso, jacket, kind === 'zombie' ? 0.37 : 0.36, 0.50, [0, 0.02, 0], { radial: 12 });
-    box(torso, trim, [0.025, 0.72, 0.025], [0, 0.03, 0.36], { castShadow: false });
-    box(torso, '#24232b', [0.64, 0.065, 0.32], [0, -0.48, 0]);
-    for (const side of [-1, 1]) {
-      box(torso, trim, [0.035, 0.44, 0.015], [side * 0.23, -0.08, 0.355], { castShadow: false });
-      box(torso, kind === 'ece' ? '#286a6d' : jacket, [0.13, 0.26, 0.04], [side * 0.17, 0.20, 0.33]);
-    }
-    if (kind === 'ece') {
-      box(torso, '#e4dac8', [0.30, 0.44, 0.035], [0, 0.23, 0.35], { castShadow: false });
-      box(torso, '#b9ddd2', [0.022, 0.61, 0.025], [0, 0.02, 0.38], { castShadow: false });
-    } else if (kind === 'arda') {
-      sphere(torso, '#45346b', [0, 0.50, -0.10], [0.32, 0.26, 0.20], 14);
-    } else {
-      box(torso, '#594d43', [0.20, 0.16, 0.03], [0.19, 0.10, 0.35]);
-    }
-
-    // Arms rotate slightly at the shoulders, never at the feet or legs.
-    const arms = [];
-    for (const side of [-1, 1]) {
-      const arm = new THREE.Group();
-      arm.position.set(side * 0.40, 0.47, 0);
-      torso.add(arm);
-      capsule(arm, jacket, 0.12, 0.38, [0, -0.20, 0], { radial: 8 });
-      capsule(arm, jacket, 0.105, 0.28, [side * 0.015, -0.55, 0.015], { radial: 8 });
-      sphere(arm, skin, [side * 0.015, -0.78, 0.025], [0.10, 0.12, 0.09], 12);
-      box(arm, trim, [0.22, 0.06, 0.20], [0, -0.43, 0], { castShadow: false });
-      arm.rotation.z = side * 0.045;
-      arms.push(arm);
-    }
-
-    capsule(root, skin, 0.105, 0.17, [0, 2.29, 0]);
-    const head = new THREE.Group();
-    head.position.set(0, 2.52, 0);
-    root.add(head);
-    sphere(head, skin, [0, 0, 0], [0.365, 0.43, 0.33], 20);
-    for (const side of [-1, 1]) sphere(head, skin, [side * 0.35, -0.045, 0.01], [0.075, 0.11, 0.07], 12);
-    createHair(head, kind);
-    const face = createFace(head, kind, skin);
-    const shadow = createShadow(root);
-    const model = {
-      kind, root, torso, head, face, arms, shadow,
-      baseX: 0, depthZ: 1, talking: false, faceMode: 'normal', look: 0,
-      blinkAt: 2 + Math.random() * 2, blinkUntil: 0,
-      phase: kind === 'ece' ? 1.1 : kind === 'zombie' ? 2.0 : 0,
-      mode: 'idle'
-    };
-    root.position.set(0, 0, 1);
-    models.set(kind, model);
-    return model;
-  }
-
-  function createLighting() {
-    scene.add(new THREE.HemisphereLight(0xd4e3ee, 0x332a2d, 1.9));
-    scene.add(new THREE.AmbientLight(0xffffff, 0.33));
-    const key = new THREE.DirectionalLight(0xffe4c3, 2.3);
-    key.position.set(-3.5, 7, 5);
-    key.castShadow = true;
-    key.shadow.mapSize.set(768, 768);
-    key.shadow.camera.left = -9;
-    key.shadow.camera.right = 9;
-    key.shadow.camera.top = 8;
-    key.shadow.camera.bottom = -3;
-    key.shadow.bias = -0.0004;
-    key.shadow.normalBias = 0.025;
-    scene.add(key);
-    const fill = new THREE.DirectionalLight(0x91a5c8, 1.1);
-    fill.position.set(4, 4, -4);
-    scene.add(fill);
-  }
-
-  function screenX(normalized, depthZ) {
-    const distance = Math.max(1, camera.position.distanceTo(new THREE.Vector3(cameraGoal.lookX, 0, depthZ)));
-    const halfWidth = distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
-    return cameraGoal.lookX + (normalized - 0.5) * 2 * halfWidth * 0.82;
-  }
-
-  function layoutCharacters() {
-    if (!camera || !stage.clientWidth || !stage.clientHeight) return;
-    const mobile = stage.clientWidth < 560;
-    const security = stage.dataset.scene === 'security';
-    const positions = security
-      ? { arda: mobile ? 0.18 : 0.17, ece: mobile ? 0.48 : 0.43, zombie: 0.91 }
-      : { arda: mobile ? 0.30 : 0.34, ece: mobile ? 0.72 : 0.68, zombie: 0.91 };
-
-    for (const [id, model] of models) {
-      const isSecurityZombie = security && id === 'zombie';
-      const depth = id === 'zombie' ? (security ? -4.1 : -3.2) : 1.0;
-      model.depthZ = depth;
-      model.baseX = screenX(positions[id], depth);
-      model.root.position.set(model.baseX, 0, depth);
-      model.root.scale.setScalar(id === 'zombie' ? (isSecurityZombie ? 0.50 : 0.66) : 1);
-      model.root.rotation.set(0, 0, 0);
-    }
-  }
-
-  function setRoomPalette(bg) {
-    currentBg = ROOM_PALETTES[bg] ? bg : 'hall';
-    const [wall, floor, trim] = ROOM_PALETTES[currentBg];
-    scene.background = new THREE.Color(wall);
-    room.backWall.material.color.set(wall);
-    room.sideLeft.material.color.set(wall);
-    room.sideRight.material.color.set(wall);
-    room.floor.material.color.set(floor);
-    room.trim.material.color.set(trim);
-    room.props.visible = true;
-    const dark = ['security', 'basement', 'tunnel', 'storage'].includes(currentBg);
-    scene.fog.color.set(dark ? '#20222a' : '#30313b');
-    scene.fog.near = dark ? 13 : 17;
-    scene.fog.far = dark ? 29 : 36;
-  }
-
-  function setCamera(type = 'wide') {
-    const goals = {
-      wide: [0, 3.4, 12, 0, 1.2, 0],
-      left: [-0.42, 3.35, 11.4, -0.22, 1.18, 0],
-      right: [0.42, 3.35, 11.4, 0.22, 1.18, 0],
-      close: [0, 3.2, 10.2, 0, 1.2, 0],
-      follow: [-0.28, 3.35, 11.0, -0.15, 1.18, 0],
-      pickup: [-0.5, 3.05, 10.6, -0.35, 0.92, 0],
-      tension: [0.28, 3.3, 10.8, 0.16, 1.16, 0],
-      low: [0, 3.0, 11.2, 0, 0.98, 0]
-    };
-    const target = goals[type] || goals.wide;
-    [cameraGoal.x, cameraGoal.y, cameraGoal.z, cameraGoal.lookX, cameraGoal.lookY, cameraGoal.lookZ] = target;
-  }
-
-  function resize() {
-    if (!renderer || disposed) return;
-    const width = stage.clientWidth;
-    const height = stage.clientHeight;
-    if (!width || !height) return;
-    const mobile = width < 560;
-    const dpr = Math.min(window.devicePixelRatio || 1, quality === 'high' ? (mobile ? 1.15 : 1.4) : quality === 'medium' ? 1 : 0.78);
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    layoutCharacters();
-    applyQuality();
-  }
-
-  function applyQuality() {
-    if (!renderer || !scene) return;
-    const mobile = stage.clientWidth < 560;
-    renderer.shadowMap.enabled = quality !== 'low' && !mobile;
-    const key = scene.children.find((child) => child.isDirectionalLight && child.castShadow);
-    if (key) {
-      const size = quality === 'high' && !mobile ? 1024 : 512;
-      if (key.shadow.mapSize.x !== size) {
-        key.shadow.mapSize.set(size, size);
-        if (key.shadow.map) key.shadow.map.dispose();
-        key.shadow.map = null;
-      }
-    }
-  }
-
-  function init() {
-    if (renderer && !disposed) return true;
-    disposed = false;
-    if (!host || !stage || !game || !('WebGLRenderingContext' in window)) return false;
-    try {
-      mobileGeometry = stage.clientWidth < 560;
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: stage.clientWidth > 560, powerPreference: 'low-power' });
-      renderer.setClearColor(0x000000, 0);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
-      renderer.domElement.setAttribute('aria-hidden', 'true');
-      host.replaceChildren(renderer.domElement);
-      scene = new THREE.Scene();
-      scene.fog = new THREE.Fog('#30313b', 17, 36);
-      camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
-      camera.position.set(cameraGoal.x, cameraGoal.y, cameraGoal.z);
-      camera.lookAt(0, cameraGoal.lookY, 0);
-      clock = new THREE.Clock();
-      createLighting();
-      createRoom();
-      createCharacter('arda');
-      createCharacter('ece');
-      createCharacter('zombie');
-      observer = new ResizeObserver(resize);
-      observer.observe(stage);
-      window.addEventListener('resize', resize, { passive: true });
-      resize();
-      setRoomPalette(stage.dataset.scene || 'hall');
-      game.classList.add('three-ready');
-      return true;
-    } catch (error) {
-      console.error('2.5D katman başlatılamadı; SVG yedek görünümü kullanılacak.', error);
-      dispose();
-      return false;
-    }
-  }
-
-  function animate() {
-    if (!active || disposed || !renderer || !scene || !camera) return;
-    frameId = requestAnimationFrame(animate);
-    if (document.hidden || game.style.display === 'none') return;
-    const delta = Math.min(clock.getDelta(), 0.04);
-    const time = clock.elapsedTime;
-    for (const model of models.values()) {
-      if (!model.root.visible) continue;
-      // Root Y is locked at zero every frame. Static lower legs and soles never lift.
-      model.root.position.y = 0;
-      model.root.position.x = model.baseX;
-      model.torso.rotation.x = 0;
-      model.torso.rotation.z = THREE.MathUtils.damp(
-        model.torso.rotation.z,
-        animationsEnabled ? Math.sin(time * 0.65 + model.phase) * 0.006 : 0,
-        5,
-        delta
-      );
-      model.head.rotation.y = THREE.MathUtils.damp(
-        model.head.rotation.y,
-        model.look + (animationsEnabled ? Math.sin(time * 0.28 + model.phase) * 0.012 : 0),
-        4,
-        delta
-      );
-      const emotion = model.faceMode;
-      const browOffset = emotion === 'scared' ? 0.13 : emotion === 'worried' ? 0.08 : emotion === 'happy' ? -0.035 : 0;
-      model.face.brows[0].rotation.z = THREE.MathUtils.damp(model.face.brows[0].rotation.z, Math.PI / 2 + browOffset, 6, delta);
-      model.face.brows[1].rotation.z = THREE.MathUtils.damp(model.face.brows[1].rotation.z, Math.PI / 2 - browOffset, 6, delta);
-      const eyeScale = emotion === 'scared' ? 1.08 : 1;
-      for (const eye of model.face.eyes) {
-        eye.scale.y = THREE.MathUtils.damp(eye.scale.y, eyeScale, 8, delta);
-        if (time > model.blinkAt && time < model.blinkUntil) eye.scale.y = 0.08;
-      }
-      if (time > model.blinkAt && model.blinkUntil === 0) model.blinkUntil = time + 0.12;
-      if (model.blinkUntil && time >= model.blinkUntil) {
-        model.blinkUntil = 0;
-        model.blinkAt = time + 2.5 + Math.random() * 3;
-      }
-      const mouthOpen = model.talking ? (Math.sin(time * 15) + 1) * 0.5 : 0;
-      model.face.mouth.scale.y = THREE.MathUtils.damp(model.face.mouth.scale.y, 0.014 + mouthOpen * 0.06, 14, delta);
-      model.face.smile.visible = emotion === 'happy';
-    }
-    camera.position.x = THREE.MathUtils.damp(camera.position.x, cameraGoal.x, 3, delta);
-    camera.position.y = THREE.MathUtils.damp(camera.position.y, cameraGoal.y, 3, delta);
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, cameraGoal.z, 3, delta);
-    lookX = THREE.MathUtils.damp(lookX, cameraGoal.lookX, 3, delta);
-    lookY = THREE.MathUtils.damp(lookY, cameraGoal.lookY, 3, delta);
-    camera.lookAt(lookX, lookY, cameraGoal.lookZ);
-    renderer.render(scene, camera);
-  }
-
-  function start() {
-    if (!init()) return false;
-    if (active) return true;
-    active = true;
-    clock.start();
-    frameId = requestAnimationFrame(animate);
-    return true;
-  }
-
-  function stop() {
-    active = false;
-    if (frameId) cancelAnimationFrame(frameId);
-    frameId = 0;
-  }
-
-  function dispose() {
-    stop();
-    disposed = true;
-    observer?.disconnect();
-    observer = null;
-    window.removeEventListener('resize', resize);
-    if (scene) {
-      const seenGeometries = new Set();
-      const seenMaterials = new Set();
-      scene.traverse((object) => {
-        if (object.geometry && !seenGeometries.has(object.geometry)) {
-          seenGeometries.add(object.geometry);
-          object.geometry.dispose();
-        }
-        const objectMaterials = Array.isArray(object.material) ? object.material : [object.material];
-        for (const material of objectMaterials) {
-          if (material && !seenMaterials.has(material)) {
-            seenMaterials.add(material);
-            material.dispose();
-          }
-        }
-      });
-    }
-    renderer?.dispose();
-    renderer?.domElement?.remove();
-    renderer = null;
-    scene = null;
-    camera = null;
-    clock = null;
-    materials.clear();
-    geometries.clear();
-    models.clear();
-    host?.replaceChildren();
-    game?.classList.remove('three-ready');
-  }
-
-  function setScene(key, bg, eceVisible) {
-    if (!scene) return;
-    currentSceneKey = key;
-    setRoomPalette(bg);
-    const zombieVisible = stage.classList.contains('show-zombie');
-    const arda = models.get('arda');
-    const ece = models.get('ece');
-    const zombie = models.get('zombie');
-    if (arda) arda.root.visible = true;
-    if (ece) ece.root.visible = Boolean(eceVisible) || stage.classList.contains('show-ece');
-    if (zombie) zombie.root.visible = zombieVisible;
-    layoutCharacters();
-  }
-
-  function setMotion(id, type, enabled = true) {
-    const model = models.get(id);
-    if (!model) return;
-    model.mode = enabled ? type : 'idle';
-    if (type === 'look') model.look = id === 'ece' ? 0.12 : -0.12;
-    else if (type === 'hide') model.look = -0.08;
-    else model.look = 0;
-    if (id === 'zombie') model.root.visible = stage.classList.contains('show-zombie');
-    if (id === 'ece' && (stage.classList.contains('show-ece') || type === 'emerge')) model.root.visible = true;
-    if (!enabled) {
-      model.torso.rotation.set(0, 0, 0);
-      for (const arm of model.arms) arm.rotation.z = 0;
-    }
-    // Only arms can make small gestures; legs and root height are never animated.
-    if (enabled && type === 'reach') model.arms[1].rotation.z = -0.10;
-    else if (enabled && type === 'hide') model.arms[0].rotation.z = 0.08;
-    else if (enabled && type === 'emerge') model.arms[0].rotation.z = -0.06;
-    else model.arms.forEach((arm, index) => { arm.rotation.z = index === 0 ? -0.045 : 0.045; });
-  }
-
-  function setFace(id, type) {
-    const model = models.get(id);
-    if (model) model.faceMode = type || 'normal';
-  }
-
-  function setTalking(id) {
-    for (const [key, model] of models) model.talking = key === id;
-  }
-
-  function setQuality(value) {
-    quality = ['low', 'medium', 'high'].includes(value) ? value : 'medium';
-    resize();
-  }
-
-  function setAnimationsEnabled(enabled) {
-    animationsEnabled = Boolean(enabled);
-    if (!animationsEnabled) {
-      for (const model of models.values()) {
-        model.torso.rotation.z = 0;
-        model.head.rotation.y = model.look;
-      }
-    }
-  }
-
-  function setZombieVisible(visible) {
-    const zombie = models.get('zombie');
-    if (zombie) zombie.root.visible = Boolean(visible);
-  }
-
-  return {
-    start,
-    stop,
-    dispose,
-    setScene,
-    setMotion,
-    setFace,
-    setTalking,
-    setCamera,
-    setQuality,
-    setAnimationsEnabled,
-    setZombieVisible,
-    isReady: () => Boolean(renderer && !disposed),
-    getSceneKey: () => currentSceneKey
-  };
-}
-
-  return { createThreeScene };
 })();
 
 const scenes={
@@ -1842,8 +1235,6 @@ const state = {
   choiceInterval: null,
   activeOptions: [],
   currentActor: null,
-  threeAvailable: false,
-  scene3D: null,
   pausedByDialog: false
 };
 
@@ -1961,7 +1352,8 @@ function pauseChoiceTimer() {
 function resumeChoiceTimer() {
   const hasChoices = state.activeOptions.length > 0 && choicesBox.classList.contains('show');
   const dialogOpen = $('settingsModal').open || $('exitModal').open || $('authModal').open;
-  if (!state.running || !hasChoices || dialogOpen || state.choiceInterval) return;
+  const menuOpen = $('menuPopup').classList.contains('show');
+  if (!state.running || !hasChoices || dialogOpen || menuOpen || state.choiceInterval) return;
   state.choiceInterval = runner.interval(() => {
     if (!state.running || state.resolvingChoice || document.hidden) return;
     state.choiceRemaining = Math.max(0, state.choiceRemaining - 1);
@@ -2010,8 +1402,18 @@ function closeDialog(dialog) {
 
 function openAuth() { openDialog($('authModal')); }
 function closeAuth() { closeDialog($('authModal')); }
-function toggleMenu() { $('menuPopup').classList.toggle('show'); }
-function closeMenu() { $('menuPopup').classList.remove('show'); }
+function toggleMenu() {
+  const popup = $('menuPopup');
+  const isOpen = popup.classList.toggle('show');
+  $('menuButton').setAttribute('aria-expanded', String(isOpen));
+  if (isOpen) pauseChoiceTimer();
+  else resumeChoiceTimer();
+}
+function closeMenu() {
+  $('menuPopup').classList.remove('show');
+  $('menuButton').setAttribute('aria-expanded', 'false');
+  resumeChoiceTimer();
+}
 function openSettings() { closeMenu(); openDialog($('settingsModal')); }
 function closeSettings() { closeDialog($('settingsModal')); }
 function toggleFullscreen() {
@@ -2027,14 +1429,14 @@ function setQuality(value) {
   state.quality = value;
   game.dataset.quality = value;
   document.querySelectorAll('[data-quality-button]').forEach((button) => {
-    button.classList.toggle('selected', button.dataset.qualityButton === value);
+    const selected = button.dataset.qualityButton === value;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
   });
-  state.scene3D?.setQuality(value);
 }
 
 function camera(type = 'wide') {
   world.className = `world cam-${type}`;
-  state.scene3D?.setCamera(type);
 }
 
 function motion(id, type = 'idle') {
@@ -2042,20 +1444,17 @@ function motion(id, type = 'idle') {
   if (element) {
     element.dataset.motion = state.animationsEnabled ? type : 'idle';
   }
-  state.scene3D?.setMotion(id, type, state.animationsEnabled);
 }
 
 function face(id, type = 'normal') {
   const element = optional(id);
   if (element) element.dataset.face = type;
-  state.scene3D?.setFace(id, type);
 }
 
 function clearTalking() {
   $('arda').classList.remove('talking');
   $('ece').classList.remove('talking');
   state.currentActor = null;
-  state.scene3D?.setTalking(null);
 }
 
 function setLine(speaker, text, actor = null) {
@@ -2066,7 +1465,6 @@ function setLine(speaker, text, actor = null) {
     optional(actor)?.classList.add('talking');
     state.currentActor = actor;
   }
-  state.scene3D?.setTalking(state.currentActor);
 }
 
 function livesUI() {
@@ -2131,7 +1529,6 @@ function action(name) {
     case 'run': motion('arda', 'run'); void walkSound(); camera('follow'); break;
     case 'zombie':
       stage.classList.add('show-zombie');
-      state.scene3D?.setZombieVisible(true);
       motion('zombie', 'approach');
       void audio.sound('zombie');
       camera('tension');
@@ -2163,37 +1560,17 @@ function invalidateScene() {
   return runner.token;
 }
 
-async function initialize3D() {
-  if (state.scene3D?.isReady()) {
-    state.scene3D.start();
-    return true;
-  }
-  try {
-    if (!THREE) THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-    state.scene3D = createThreeScene({ host: $('threeLayer'), stage, game });
-    const started = state.scene3D.start();
-    if (!started) throw new Error('WebGL kullanılamıyor. 2D yedek görünüm açıldı.');
-    state.scene3D.setQuality(state.quality);
-    state.scene3D.setAnimationsEnabled(state.animationsEnabled);
-    state.threeAvailable = true;
-    return true;
-  } catch (error) {
-    console.warn('3D sahne yüklenemedi; SVG yedek görünümü kullanılacak:', error);
-    optional('threeLayer').hidden = true;
-    game.classList.remove('three-ready');
-    state.scene3D?.dispose();
-    state.scene3D = null;
-    state.threeAvailable = false;
-    return false;
-  }
-}
-
 async function startGame(resume = false) {
-  const saved = resume ? storage.read() : null;
+  let saved = resume ? storage.read() : null;
+  if (saved && (!storage.isValid(saved) || !Object.prototype.hasOwnProperty.call(scenes, saved.scene))) {
+    storage.clear();
+    saved = null;
+  }
+  if (resume && !saved) storage.clear();
   if (!resume) storage.clear();
   state.running = true;
-  state.lives = saved?.lives ?? 7;
-  state.inventory = Array.isArray(saved?.inventory) ? saved.inventory.slice(0, 12) : [];
+  state.lives = saved ? saved.lives : 7;
+  state.inventory = saved ? saved.inventory.slice(0, 12) : [];
   state.resolvingChoice = false;
   state.activeOptions = [];
   inventoryUI();
@@ -2207,7 +1584,6 @@ async function startGame(resume = false) {
   // These calls happen directly after the user's click so the browser accepts audio/fullscreen.
   void audio.unlock();
   if (game.requestFullscreen) game.requestFullscreen().catch(() => {});
-  await initialize3D();
   if (!state.running) return;
   refreshContinue();
   await play(saved && scenes[saved.scene] ? saved.scene : 'intro');
@@ -2232,10 +1608,6 @@ async function finishExit(shouldSave) {
   if ($('settingsModal').open) $('settingsModal').close();
   closeMenu();
   document.body.style.overflow = '';
-  state.scene3D?.dispose();
-  state.scene3D = null;
-  state.threeAvailable = false;
-  optional('threeLayer').hidden = false;
   audio.dispose();
   refreshContinue();
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
@@ -2244,7 +1616,6 @@ async function finishExit(shouldSave) {
 function applyAnimations(enabled) {
   state.animationsEnabled = Boolean(enabled) && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   game.classList.toggle('animations-off', !state.animationsEnabled);
-  state.scene3D?.setAnimationsEnabled(state.animationsEnabled);
   if (!state.animationsEnabled) {
     for (const id of ['arda', 'ece', 'zombie']) motion(id, 'idle');
   }
@@ -2293,15 +1664,6 @@ choicesBox.addEventListener('click', (event) => {
   const option = state.activeOptions[Number(button.dataset.choiceIndex)];
   if (option) chooseOption(option);
 });
-choicesBox.addEventListener('keydown', (event) => {
-  if (event.key !== 'Enter' && event.key !== ' ') return;
-  const button = event.target.closest('[data-choice-index]');
-  if (!button) return;
-  event.preventDefault();
-  const option = state.activeOptions[Number(button.dataset.choiceIndex)];
-  if (option) chooseOption(option);
-});
-
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.topbar') && !event.target.closest('.menu-popup')) closeMenu();
 });
@@ -2339,9 +1701,7 @@ $('authModal').addEventListener('close', resumeChoiceTimer);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     pauseChoiceTimer();
-    state.scene3D?.stop();
   } else if (state.running) {
-    state.scene3D?.start();
     resumeChoiceTimer();
   }
 });
@@ -2349,7 +1709,6 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('beforeunload', () => {
   if (state.running) void storage.save(createSavePayload());
   runner.cancel();
-  state.scene3D?.dispose();
   audio.dispose();
 });
 
@@ -2386,8 +1745,6 @@ async function play(key) {
   $('closet').classList.remove('open');
   $('ece').classList.remove('emerging');
   camera('wide');
-  state.scene3D?.setScene(key, scene.bg, Boolean(scene.ece));
-  state.scene3D?.setZombieVisible(false);
   face('arda', 'normal');
   face('ece', 'normal');
   for (const id of ['arda', 'ece', 'zombie']) motion(id, 'idle');
@@ -2465,7 +1822,6 @@ async function handleDeath(reason) {
   state.activeOptions = [];
   choicesBox.classList.remove('show');
   stage.classList.add('show-zombie');
-  state.scene3D?.setZombieVisible(true);
   motion('zombie', 'approach');
   camera('tension');
   void audio.sound('death');
@@ -2475,7 +1831,7 @@ async function handleDeath(reason) {
   if (!(await runner.sleep(650, token))) return;
   state.lives = Math.max(0, state.lives - 1);
   livesUI();
-  void saveProgress();
+  if (state.lives > 0) void saveProgress();
   $('deathTitle').textContent = state.lives ? 'YAKALANDIN' : '7 HAKKIN BİTTİ';
   $('deathText').textContent = state.lives
     ? `Bir hakkını kaybettin. Aynı sahneyi yeniden deneyebilirsin. Kalan hak: ${state.lives}`
@@ -2492,16 +1848,16 @@ async function handleDeath(reason) {
     void play('intro');
     return;
   }
+  const retryScene = state.scene;
   stage.classList.remove('show-zombie');
-  state.scene3D?.setZombieVisible(false);
   motion('zombie', 'idle');
   motion('arda', 'idle');
   camera('wide');
   state.resolvingChoice = false;
-  setLine('ANLATICI', 'Aynı sahneye geri döndün. Bu kez başka bir seçim yap.');
-  await audio.say('Aynı sahneye geri döndün. Bu kez başka bir seçim yap.', 'ANLATICI');
+  setLine('ANLATICI', 'Aynı sahne yeniden başlıyor. Bu kez dikkatli seçim yap.');
+  await audio.say('Aynı sahne yeniden başlıyor. Bu kez dikkatli seçim yap.', 'ANLATICI');
   if (token !== runner.token || !state.running) return;
-  showChoices(scenes[state.scene].options);
+  void play(retryScene);
 }
 
 
