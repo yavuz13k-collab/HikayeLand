@@ -67,7 +67,7 @@ input[type=range]{width:100%;accent-color:#9d80ff}
 .stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#a8bbc4;isolation:isolate}
 .world{position:absolute;inset:0;overflow:hidden;transform-origin:50% 55%;transform:scale(1);transition:transform 1.15s ease;background:linear-gradient(#a9c3d2 0%,#c9c9b9 65%,#81796c 65%,#514b49 100%)}
 .world.cam-wide{transform:scale(1)}.world.cam-left{transform:scale(1.09) translateX(3.5%)}.world.cam-right{transform:scale(1.09) translateX(-3.5%)}.world.cam-close{transform:scale(1.16)}.world.cam-follow{transform:scale(1.07) translateX(-2.5%)}.world.cam-pickup{transform:scale(1.30) translate(-6%,-2%);transform-origin:60% 76%}.world.cam-tension{transform:scale(1.12) translateX(2.5%)}.world.cam-low{transform:scale(1.08) translateY(2.5%)}
-.world:after{content:"";position:absolute;bottom:0;width:100%;height:19%;border-top:7px solid #d0bfa4;background:repeating-linear-gradient(90deg,#665c53 0 3px,#a28b75 3px 95px);z-index:0}
+.world:after{content:"";position:absolute;bottom:0;width:100%;height:17%;border-top:4px solid #b6a38b;background:repeating-linear-gradient(90deg,#514941 0 2px,#726353 2px 96px);z-index:0}
 .wall-ceiling{position:absolute;top:0;width:100%;height:13%;background:linear-gradient(#73737b,#55545f)}
 .wall-ceiling:after{content:"";position:absolute;bottom:0;height:5px;background:#d5c9ad;width:100%}
 .lamp{position:absolute;top:8%;left:22%;height:8px;width:12%;background:#fff2c4;box-shadow:0 0 18px #fff2c488;border-radius:5px}.lamp.second{left:68%}
@@ -153,29 +153,27 @@ input[type=range]{width:100%;accent-color:#9d80ff}
 #stage.show-ece #ece{display:block}
 #stage.show-zombie #zombie{display:block}
 .character svg{width:100%;height:100%;overflow:visible;display:block}
-.sprite{transform-origin:50% 90%;animation:breathe 3s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.sprite{transform-origin:50% 100%;animation:none}
 .character[data-motion="walk"]{animation:walkMove 1.55s ease-in-out forwards}
 .character[data-motion="run"]{animation:runMove .95s ease-in forwards}
 .character[data-motion="approach"]{animation:zombieApproach 2s ease-in forwards}
 .character[data-motion="emerge"]{animation:emerge .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes walkMove{to{transform:translateX(48px)}}@keyframes runMove{to{transform:translateX(100px)}}
-@keyframes zombieApproach{to{transform:translateX(-18vw) scale(1.12)}}
-@keyframes emerge{from{transform:translate(20px,20px) scale(.9);opacity:0}to{transform:translate(0,0) scale(1);opacity:1}}
+@keyframes walkMove{to{transform:translateX(2px)}}@keyframes runMove{to{transform:translateX(3px)}}
+@keyframes zombieApproach{to{transform:translateX(-4px) scale(1.02)}}
+@keyframes emerge{from{transform:translateX(14px) scale(.98);opacity:0}to{transform:translateX(0) scale(1);opacity:1}}
 .character[data-motion="reach"] .sprite{animation:lean .9s ease forwards}
-@keyframes lean{0%,100%{transform:rotate(0)}45%,65%{transform:rotate(6deg) translateY(4px)}}
+@keyframes lean{0%,100%{transform:rotate(0)}45%,65%{transform:rotate(2deg)}}
 .character[data-motion="reach"] .arm-right{animation:reachArm .9s ease-in-out forwards}
 @keyframes reachArm{0%{transform:rotate(0)}55%{transform:rotate(-58deg)}100%{transform:rotate(-8deg)}}
-.character[data-motion="hide"]{animation:hideMove .9s forwards}
-@keyframes hideMove{to{transform:translateY(25px) scale(.9)}}
+.character[data-motion="hide"]{animation:hideMove .9s forwards;transform-origin:50% 100%}
+@keyframes hideMove{to{transform:translateX(-5px) scale(.98)}}
 .character .arm-right,.character .arm-left,.character .leg-right,.character .leg-left{transform-box:fill-box}
 .character .arm-right{transform-origin:85% 12%}.character .arm-left{transform-origin:15% 12%}
 .character .leg-right,.character .leg-left{transform-origin:50% 5%}
-.character[data-motion="walk"] .leg-left{animation:legSwing .30s ease-in-out 5 alternate}.character[data-motion="run"] .leg-left{animation:legSwing .20s ease-in-out 5 alternate}
-.character[data-motion="walk"] .leg-right{animation:legSwing .30s ease-in-out 5 alternate-reverse}.character[data-motion="run"] .leg-right{animation:legSwing .20s ease-in-out 5 alternate-reverse}
-.character[data-motion="walk"] .arm-left{animation:armSwing .30s ease-in-out 5 alternate}.character[data-motion="run"] .arm-left{animation:armSwing .20s ease-in-out 5 alternate}
-.character[data-motion="walk"] .arm-right{animation:armSwing .30s ease-in-out 5 alternate-reverse}.character[data-motion="run"] .arm-right{animation:armSwing .20s ease-in-out 5 alternate-reverse}
-@keyframes legSwing{to{transform:rotate(14deg)}}@keyframes armSwing{to{transform:rotate(-12deg)}}
+.character[data-motion="walk"] .leg-left,.character[data-motion="walk"] .leg-right,.character[data-motion="run"] .leg-left,.character[data-motion="run"] .leg-right{animation:none}
+.character[data-motion="walk"] .arm-left,.character[data-motion="run"] .arm-left{animation:armSwing .8s ease-in-out 2 alternate}
+.character[data-motion="walk"] .arm-right,.character[data-motion="run"] .arm-right{animation:armSwing .8s ease-in-out 2 alternate-reverse}
+@keyframes armSwing{to{transform:rotate(-3deg)}}
 .mouth-open{opacity:0;transform-box:fill-box;transform-origin:center}.character.talking .mouth-open{opacity:1;animation:mouth .2s infinite alternate}.character.talking .mouth-closed{opacity:0}
 @keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
 .character[data-face="worried"] .brow-left{transform:rotate(-9deg) translateY(-2px)}.character[data-face="worried"] .brow-right{transform:rotate(9deg) translateY(-2px)}
@@ -197,6 +195,7 @@ input[type=range]{width:100%;accent-color:#9d80ff}
 .pickup-pop{display:none;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#171a2b;border:1px solid #9d85ff;padding:10px 15px;border-radius:8px;font-size:12px;z-index:35;white-space:nowrap}.pickup-pop.show{display:block;animation:fadeIn .2s}
 
 /* GERİLİM / ÖLÜM */
+ .exit-overlay{position:absolute;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;background:#070710eF;backdrop-filter:blur(7px)}.exit-overlay[hidden]{display:none}.exit-card{width:min(390px,100%);padding:25px 22px;border:1px solid #76619b;border-radius:16px;background:linear-gradient(145deg,#26213a,#151421);box-shadow:0 20px 60px #000a;text-align:center}.exit-mark{width:42px;height:42px;margin:0 auto 13px;border-radius:12px;display:grid;place-items:center;background:#49396b;color:#d7c5ff;font-size:22px}.exit-card h2{margin:0 0 8px;font-size:20px;color:#eee6ff}.exit-card p{margin:0 0 18px;color:#b8b0c8;font-size:12px;line-height:1.6}.exit-actions{display:grid;gap:8px}.exit-actions button{width:100%;padding:12px;border-radius:8px;font-size:12px;font-weight:700}.exit-save{border:0;background:#7958ef;color:#fff}.exit-nosave{border:1px solid #685d77;background:#302b3d;color:#eee}.exit-cancel{border:1px solid #4b435e;background:transparent;color:#cfc6df}
 .death-overlay{display:none;position:absolute;inset:0;background:#070710ed;z-index:50;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
 .death-overlay.show{display:flex;animation:fadeIn .3s}.death-overlay h2{color:#ff9aa9;letter-spacing:2px;font-size:clamp(20px,4vw,32px)}.death-overlay p{color:#ddd;line-height:1.6;font-size:14px}
 .death-overlay button{background:#7356c9;color:white;border:0;border-radius:8px;padding:11px 18px}
@@ -285,6 +284,9 @@ html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 85% 10%,#
 </div>
 
 <div id="game" data-quality="medium">
+  <div class="exit-overlay" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle" hidden>
+   <div class="exit-card"><div class="exit-mark">✦</div><h2 id="exitTitle">Oyunun kaydedilsin mi?</h2><p>Şu ana kadarki ilerlemeni bu cihazda saklayabilirsin.</p><div class="exit-actions"><button class="exit-save" onclick="finishExit(true)">Kaydet ve çık</button><button class="exit-nosave" onclick="finishExit(false)">Kaydetmeden çık</button><button class="exit-cancel" onclick="cancelExit()">Oyuna dön</button></div></div>
+  </div>
  <div class="topbar">
   <button class="menu-button" id="menuButton" onclick="toggleMenu()" aria-label="Oyun menüsü">☰</button>
   <div class="chapter" id="chapter">SON IŞIK</div>
@@ -485,11 +487,11 @@ function setQuality(value){quality=value;game.dataset.quality=value;document.que
 function toggleFullscreen(){if(!document.fullscreenElement){if(game.requestFullscreen)game.requestFullscreen().catch(()=>{})}else if(document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
 $('sfxEnabled').addEventListener('change',e=>{sfxOn=e.target.checked;updateAudioBuses();if(sfxOn)sound('click')});
 $('voiceEnabled').addEventListener('change',e=>{voiceOn=e.target.checked;if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()});
-$('animationEnabled').addEventListener('change',e=>{animationsOn=e.target.checked||!reducedMotion;game.classList.toggle('animations-off',!animationsOn)});
+$('animationEnabled').addEventListener('change',e=>{animationsOn=e.target.checked&&!reducedMotion;game.classList.toggle('animations-off',!animationsOn)});
 $('sfxVolume').addEventListener('input',e=>{sfxVolume=Number(e.target.value)/100;$('sfxValue').textContent='%'+e.target.value;updateAudioBuses()});
 $('voiceVolume').addEventListener('input',e=>{voiceVolume=Number(e.target.value)/100;$('voiceValue').textContent='%'+e.target.value});
 document.addEventListener('click',e=>{if(!e.target.closest('.topbar')&&!e.target.closest('.menu-popup'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('settingsModal').classList.contains('show'))closeSettings();else if($('menuPopup').classList.contains('show'))closeMenu();else if(running&&!document.fullscreenElement)exitGame()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('exitModal').hidden){cancelExit();return}if($('settingsModal').classList.contains('show'))closeSettings();else if($('menuPopup').classList.contains('show'))closeMenu();else if(running&&!document.fullscreenElement)exitGame()}});
 
 /* YARDIMCILAR */
 function wait(ms){return new Promise(r=>setTimeout(r,ms))}
@@ -539,13 +541,25 @@ refreshContinue();
 
 /* OYUN BAŞLAT / ÇIK */
 function startGame(resume=false){
- const saved=resume?readSave():null;running=true;lives=saved?Math.max(1,Math.min(7,Number(saved.lives)||7)):7;inventory=saved&&Array.isArray(saved.inventory)?saved.inventory.slice(0,12):[];inventoryUI();livesUI();$('settingsModal').classList.remove('show');closeMenu();$('deathOverlay').classList.remove('show');$('game').style.display='flex';document.body.style.overflow='hidden';
+ const saved=resume?readSave():null;running=true;lives=saved?Math.max(1,Math.min(7,Number(saved.lives)||7)):7;inventory=saved&&Array.isArray(saved.inventory)?saved.inventory.slice(0,12):[];inventoryUI();livesUI();$('settingsModal').classList.remove('show');$('exitModal').hidden=true;closeMenu();$('deathOverlay').classList.remove('show');$('game').style.display='flex';document.body.style.overflow='hidden';
  // Audio starts only after this user action, respecting browser autoplay rules.
  audioReady().then(()=>{}).catch(()=>{});
  updateAudioBuses();
  if(game.requestFullscreen)game.requestFullscreen().catch(()=>{});play(saved&&scenes[saved.scene]?saved.scene:'intro');
 }
-function exitGame(){if(running&&confirm('Oyununuzun ilerlemesi kaydedilsin mi?'))saveProgress();invalidateScene();running=false;$('game').style.display='none';$('phonePOV').classList.remove('show');$('settingsModal').classList.remove('show');closeMenu();document.body.style.overflow='';updateAudioBuses();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
+function exitGame(){
+ if(!running)return;
+ closeMenu();$('settingsModal').classList.remove('show');$('exitModal').hidden=false;
+}
+function cancelExit(){ $('exitModal').hidden=true; }
+function finishExit(shouldSave){
+ if(!running)return;
+ if(shouldSave)saveProgress();
+ $('exitModal').hidden=true;invalidateScene();running=false;$('game').style.display='none';$('phonePOV').classList.remove('show');$('settingsModal').classList.remove('show');closeMenu();document.body.style.overflow='';
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+ updateAudioBuses();
+}
 document.addEventListener('fullscreenchange',()=>{if(running&&!document.fullscreenElement)$('game').style.display='flex'});
 
 /* HİKÂYE: 15 SAHNE + İKİ AYRI SON. DİYALOGLAR SES TAMAMLANINCA İLERLER. */
@@ -739,7 +753,7 @@ const scenes={
 
 async function play(key){
  const token=++sceneToken;stopChoiceTimer();if(window.speechSynthesis)speechSynthesis.cancel();
- const s=scenes[key];if(!s)return;currentScene=key;resolvingChoice=false;saveProgress();
+ const s=scenes[key];if(!s)return;currentScene=key;resolvingChoice=false;
  choicesBox.classList.remove('show');choicesBox.innerHTML='';$('choiceHeader').classList.remove('show');$('timerHud').style.display='none';
  phonePOV.classList.remove('show');$('deathOverlay').classList.remove('show');$('pickupPop').classList.remove('show');$('progress').style.width='0%';
  $('chapter').textContent=s.title;$('location').textContent=s.place;stage.dataset.scene=s.bg;if(key==='security'||key==='cameraZoom'||key==='gardenCam')stage.dataset.scene='security';stage.classList.toggle('show-ece',!!s.ece);stage.classList.remove('show-zombie');
@@ -772,7 +786,7 @@ function showChoices(options){
 }
 function startChoiceTimer(){
  stopChoiceTimer();choiceRemaining=15;$('timerHud').textContent='15';$('choiceTimer').textContent='15';$('timerHud').classList.remove('warning');$('choiceTimer').classList.remove('warning');$('timerHud').style.display='inline-block';$('choiceHeader').classList.add('show');
- choiceInterval=setInterval(()=>{if($('settingsModal').classList.contains('show'))return;choiceRemaining--;const warning=choiceRemaining<=5;$('timerHud').textContent=String(choiceRemaining);$('choiceTimer').textContent=String(choiceRemaining);$('timerHud').classList.toggle('warning',warning);$('choiceTimer').classList.toggle('warning',warning);$('progress').style.width=((15-choiceRemaining)/15*100)+'%';if(choiceRemaining<=0){stopChoiceTimer();handleDeath('Karar vermek için süren doldu. Koridordaki zombi sana doğru yaklaştı.')}},1000);
+ choiceInterval=setInterval(()=>{if($('settingsModal').classList.contains('show')||!$('exitModal').hidden)return;choiceRemaining--;const warning=choiceRemaining<=5;$('timerHud').textContent=String(choiceRemaining);$('choiceTimer').textContent=String(choiceRemaining);$('timerHud').classList.toggle('warning',warning);$('choiceTimer').classList.toggle('warning',warning);$('progress').style.width=((15-choiceRemaining)/15*100)+'%';if(choiceRemaining<=0){stopChoiceTimer();handleDeath('Karar vermek için süren doldu. Koridordaki zombi sana doğru yaklaştı.')}},1000);
 }
 function stopChoiceTimer(){if(choiceInterval){clearInterval(choiceInterval);choiceInterval=null}$('timerHud').style.display='none';$('choiceHeader').classList.remove('show')}
 async function handleDeath(reason){
@@ -780,7 +794,7 @@ async function handleDeath(reason){
  choicesBox.classList.remove('show');stage.classList.add('show-zombie');motion('zombie','approach');camera('tension');sound('death');setLine('ANLATICI',reason,null);
  await voiceLine(reason,'ANLATICI',token);if(token!==sceneToken||!running)return;
  await wait(700);if(token!==sceneToken||!running)return;
- lives=Math.max(0,lives-1);livesUI();saveProgress();$('deathTitle').textContent=lives?'YAKALANDIN':'7 HAKKIN BİTTİ';$('deathText').textContent=lives?'Bir hakkını kaybettin. Aynı sahnede seçenekleri yeniden deneyebilirsin. Kalan hak: '+lives:'Yedi hakkın da bitti. Hikâye en baştan başlıyor.';$('deathOverlay').classList.add('show');
+ lives=Math.max(0,lives-1);livesUI();$('deathTitle').textContent=lives?'YAKALANDIN':'7 HAKKIN BİTTİ';$('deathText').textContent=lives?'Bir hakkını kaybettin. Aynı sahnede seçenekleri yeniden deneyebilirsin. Kalan hak: '+lives:'Yedi hakkın da bitti. Hikâye en baştan başlıyor.';$('deathOverlay').classList.add('show');
  await wait(1900);if(token!==sceneToken||!running)return;$('deathOverlay').classList.remove('show');
  if(lives===0){inventory=[];inventoryUI();lives=7;livesUI();resolvingChoice=false;play('intro');return}
  stage.classList.remove('show-zombie');motion('zombie','idle');motion('arda','idle');camera('wide');const retry='Aynı sahneye geri döndün. Bu kez başka bir seçim yap.';setLine('ANLATICI',retry,null);await voiceLine(retry,'ANLATICI',token);if(token!==sceneToken||!running)return;resolvingChoice=false;showChoices(scenes[currentScene].options);
@@ -797,7 +811,7 @@ const stage=document.getElementById('stage');
 const models={};
 let renderer,scene,camera,clock;
 let lastW=0,lastH=0,lookCurrentX=0,lookCurrentY=1.35;
-const cameraGoal={x:0,y:2.35,z:10,lookX:0,lookY:1.74,lookZ:0};
+const cameraGoal={x:0,y:3.35,z:10,lookX:0,lookY:1.15,lookZ:0};
 const tempColor=new THREE.Color();
 const mats={};
 function material(color,roughness=.78,metalness=0){const key=[color,roughness,metalness].join(':');return mats[key]||(mats[key]=new THREE.MeshStandardMaterial({color,roughness,metalness}));}
@@ -936,7 +950,9 @@ function init3D(){
  const key=new THREE.DirectionalLight(0xffe5c5,3.1);key.position.set(-3.5,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;key.shadow.normalBias=.025;key.shadow.radius=5;scene.add(key);
  const fill=new THREE.DirectionalLight(0x91aaff,1.3);fill.position.set(4,4,-4);scene.add(fill);
  const rim=new THREE.PointLight(0xa98aff,24,12,2);rim.position.set(0,3.4,-2);scene.add(rim);
- const floor=addMesh(scene,new THREE.PlaneGeometry(25,12),new THREE.MeshStandardMaterial({color:0x302a3a,roughness:1,transparent:true,opacity:.19,depthWrite:false}),[0,-.03,-.2]);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.castShadow=false;
+ const floor=addMesh(scene,new THREE.PlaneGeometry(32,20),material('#5b5148',.96),[0,-.03,-1]);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.castShadow=false;
+ // Hafif zemin derzleri: perspektifi belli eder, sahneyi kalabalıklaştırmaz.
+ const seamMat=material('#716457',.98);for(let z=-7;z<=5;z+=3){const seam=addMesh(scene,new THREE.BoxGeometry(28,.008,.018),seamMat,[0,-.018,z]);seam.castShadow=false;seam.receiveShadow=false;}
  clock=new THREE.Clock();makeCharacter('arda');makeCharacter('ece');makeCharacter('zombie');
  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const dpr=Math.min(window.devicePixelRatio||1,document.getElementById('game').dataset.quality==='high'?1.5:1.15);renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();lastW=w;lastH=h;layoutModels()};
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);window.addEventListener('resize',resize);resize();
@@ -949,20 +965,28 @@ function screenX(normalized,groundZ=1){const eye=new THREE.Vector3(cameraGoal.x,
 function layoutModels(){
  if(!camera||!lastW||!lastH)return;
  const security=stage.dataset.scene==='security',mobile=stage.clientWidth<560;
- const spots=security?(mobile?{arda:.12,ece:.57,zombie:.20}:{arda:.15,ece:.36,zombie:.21}):(mobile?{arda:.25,ece:.75,zombie:.88}:{arda:.34,ece:.68,zombie:.82});
- for(const id of ['arda','ece','zombie']){const m=models[id];if(m){const z=id==='zombie'?.95:1.05;m.baseX=screenX(spots[id],z);m.root.position.x=m.baseX;m.root.position.y=0;m.root.position.z=z;}}
+ const spots=security
+  ?(mobile?{arda:.12,ece:.40,zombie:.89}:{arda:.13,ece:.39,zombie:.90})
+  :(mobile?{arda:.25,ece:.75,zombie:.88}:{arda:.34,ece:.68,zombie:.84});
+ for(const id of ['arda','ece','zombie']){
+  const m=models[id];if(!m)continue;
+  const z=security&&id==='zombie'?-1.65:(id==='zombie'?.95:1.05);
+  m.depthZ=z;m.baseX=screenX(spots[id],z);
+  m.root.position.set(m.baseX,0,z);
+  m.root.scale.setScalar(security&&id==='zombie'?.82:(id==='zombie'?1.04:1));
+  m.root.rotation.set(0,0,0);
+ }
 }
 function setScenePlacement(key,bg,eceVisible){
  if(!scene)return;
  const showZ=document.getElementById('stage').classList.contains('show-zombie');
- models.arda.root.visible=true;models.ece.root.visible=!!eceVisible||document.getElementById('stage').classList.contains('show-ece');models.zombie.root.visible=showZ;
+ models.arda.root.visible=true;
+ models.ece.root.visible=!!eceVisible||document.getElementById('stage').classList.contains('show-ece');
+ models.zombie.root.visible=showZ;
  layoutModels();
- if(bg==='security'){
-  models.arda.root.position.x=screenX(.14);models.ece.root.position.x=screenX(.34);
- }
 }
 function smoothCamera(type){
- const goal={wide:[0,2.35,10,0,1.74,0],left:[-.65,2.45,9.6,-.35,1.72,0],right:[.68,2.42,9.6,.35,1.72,0],close:[0,2.2,8.25,0,1.55,0],follow:[-.5,2.5,9.1,-.25,1.58,0],pickup:[-.7,1.95,7.4,-.45,1.2,0],tension:[.45,2.0,8.6,.25,1.45,0],low:[0,1.6,9.0,0,1.42,0]};
+ const goal={wide:[0,3.35,10,0,1.15,0],left:[-.65,3.35,9.6,-.35,1.15,0],right:[.68,3.35,9.6,.35,1.15,0],close:[0,3.15,8.25,0,1.12,0],follow:[-.5,3.35,9.1,-.25,1.12,0],pickup:[-.7,2.85,7.4,-.45,1.0,0],tension:[.45,3.25,8.6,.25,1.12,0],low:[0,2.95,9.0,0,1.0,0]};
  const a=goal[type]||goal.wide;[cameraGoal.x,cameraGoal.y,cameraGoal.z,cameraGoal.lookX,cameraGoal.lookY,cameraGoal.lookZ]=a;
 }
 function animate(){
@@ -971,53 +995,63 @@ function animate(){
  const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
  for(const id of ['arda','ece','zombie']){
   const m=models[id];if(!m||!m.root.visible)continue;
-  const moving=m.mode==='walk'||m.mode==='run'||m.mode==='approach';
-  const speed=m.mode==='run'?13.5:m.mode==='approach'?4.2:8.2;
-  const wave=t*speed+(id==='ece'?1.4:0);
-  const stride=m.mode==='run'?.72:m.mode==='approach'?.35:.49;
-  const targetBob=moving?Math.abs(Math.sin(wave))*.07:Math.sin(t*1.7+(id==='ece'?1:0))*.018;
-  m.root.position.y=THREE.MathUtils.damp(m.root.position.y,targetBob,9,dt);
-  m.torso.rotation.x=THREE.MathUtils.damp(m.torso.rotation.x,m.mode==='run'?.17:m.mode==='approach'?.12:m.mode==='walk'?.055:0,7,dt);
-  m.torso.rotation.z=THREE.MathUtils.damp(m.torso.rotation.z,m.talking?Math.sin(t*5)*.018:Math.sin(t*1.1)*.008,5,dt);
-  m.hip.rotation.x=moving?Math.sin(wave)*stride:THREE.MathUtils.damp(m.hip.rotation.x,0,8,dt);
-  m.leftLeg.elbow.rotation.x=moving?Math.max(0,Math.sin(wave+Math.PI))*.62:THREE.MathUtils.damp(m.leftLeg.elbow.rotation.x,0,8,dt);
-  m.rightLeg.elbow.rotation.x=moving?Math.max(0,Math.sin(wave))*.62:THREE.MathUtils.damp(m.rightLeg.elbow.rotation.x,0,8,dt);
-  m.armL.pivot.rotation.x=moving?Math.sin(wave+Math.PI)*.16:THREE.MathUtils.damp(m.armL.pivot.rotation.x,0,8,dt);
-  m.armR.pivot.rotation.x=moving?Math.sin(wave)*.16:THREE.MathUtils.damp(m.armR.pivot.rotation.x,0,8,dt);
-  if(m.mode==='reach'){m.armR.pivot.rotation.x=THREE.MathUtils.damp(m.armR.pivot.rotation.x,-.75,5,dt);m.torso.rotation.x=.13;}
-  if(m.mode==='hide'){m.root.position.y=THREE.MathUtils.damp(m.root.position.y,-.28,5,dt);}
-  if(m.mode==='emerge'){m.root.position.y=THREE.MathUtils.damp(m.root.position.y,0,5,dt);}
-  if(m.mode==='approach'){m.root.position.x=THREE.MathUtils.damp(m.root.position.x,m.baseX-.85,1.5,dt);m.root.scale.setScalar(THREE.MathUtils.damp(m.root.scale.x,1.12,2,dt));}
-  else if(m.mode!=='idle'&&m.mode!=='walk'&&m.mode!=='run'){m.root.scale.setScalar(THREE.MathUtils.damp(m.root.scale.x,id==='zombie'?1.04:1,4,dt));}
-  m.headPivot.rotation.y=THREE.MathUtils.damp(m.headPivot.rotation.y,m.look+Math.sin(t*.45+(id==='ece'?1:0))*.035,4,dt);
-  m.headPivot.rotation.x=THREE.MathUtils.damp(m.headPivot.rotation.x,m.faceMode==='scared'?.07:m.faceMode==='worried'?.035:0,5,dt);
+  const phase=id==='ece'?1.1:id==='zombie'?2.0:0;
+  // Kök yüksekliği her karede sıfırlanır: ayaklar yerden kesilmez.
+  m.root.position.y=0;
+  m.root.position.x=m.baseX+Math.sin(t*.72+phase)*.012;
+  // Bacaklar ve kalça sabit kalır; yalnızca gövde çok hafif sağa-sola salınır.
+  m.hip.rotation.set(0,0,0);
+  m.leftLeg.pivot.rotation.set(0,0,0);m.leftLeg.elbow.rotation.set(0,0,0);
+  m.rightLeg.pivot.rotation.set(0,0,0);m.rightLeg.elbow.rotation.set(0,0,0);
+  m.torso.rotation.x=m.mode==='reach'?.045:0;
+  m.torso.rotation.z=THREE.MathUtils.damp(m.torso.rotation.z,Math.sin(t*.72+phase)*.009+(m.talking?Math.sin(t*4)*.002:0),5,dt);
+  m.armL.pivot.rotation.x=THREE.MathUtils.damp(m.armL.pivot.rotation.x,0,8,dt);
+  m.armR.pivot.rotation.x=THREE.MathUtils.damp(m.armR.pivot.rotation.x,m.mode==='reach'?-0.20:0,6,dt);
+  // Baş yönü küçük açılarda değişir; gövde/ayak konumu etkilenmez.
+  const lookTarget=m.look+Math.sin(t*.35+phase)*.012;
+  m.headPivot.rotation.y=THREE.MathUtils.damp(m.headPivot.rotation.y,lookTarget,4,dt);
+  m.headPivot.rotation.x=THREE.MathUtils.damp(m.headPivot.rotation.x,m.faceMode==='scared'?.045:m.faceMode==='worried'?.025:0,5,dt);
   const emotion=m.faceMode;
-  const browRaise=emotion==='scared'?.25:emotion==='worried'?.16:emotion==='happy'?-.06:0;
+  const browRaise=emotion==='scared'?.18:emotion==='worried'?.12:emotion==='happy'?-.045:0;
   m.face.brows[0].rotation.z=THREE.MathUtils.damp(m.face.brows[0].rotation.z,Math.PI/2+browRaise,6,dt);
   m.face.brows[1].rotation.z=THREE.MathUtils.damp(m.face.brows[1].rotation.z,Math.PI/2-browRaise,6,dt);
-  const wide=emotion==='scared'?1.22:emotion==='worried'?1.08:1;
+  const wide=emotion==='scared'?1.12:emotion==='worried'?1.05:1;
   for(const eye of m.face.eyes){eye.scale.y=THREE.MathUtils.damp(eye.scale.y,wide,8,dt);if(t>m.blinkAt&&t<m.blinkUntil)eye.scale.y=.08;}
   if(t>m.blinkAt&&m.blinkUntil===0)m.blinkUntil=t+.12;
   if(m.blinkUntil&&t>=m.blinkUntil){m.blinkUntil=0;m.blinkAt=t+2.4+Math.random()*3.1;}
-  const mouthOpen=m.talking?(Math.sin(t*19)+1)*.5:0;
-  m.face.mouth.scale.y=THREE.MathUtils.damp(m.face.mouth.scale.y,.018+mouthOpen*.105,15,dt);
+  const mouthOpen=m.talking?(Math.sin(t*16)+1)*.5:0;
+  m.face.mouth.scale.y=THREE.MathUtils.damp(m.face.mouth.scale.y,.018+mouthOpen*.085,15,dt);
   m.face.lowerLip.visible=emotion==='happy';m.face.smile.visible=emotion==='happy';
-  m.shadow.scale.x=.48+(moving?Math.sin(wave)*.035:0);
-  if(m.mode==='walk'||m.mode==='run'){
-   const stepRate=m.mode==='run'?.78:.52;
-   m.root.position.x=THREE.MathUtils.damp(m.root.position.x,m.baseX+(m.mode==='run'?.82:.48),stepRate,dt);
-  }
+  m.shadow.position.y=-.015;m.shadow.scale.x=.52;
  }
- camera.position.x=THREE.MathUtils.damp(camera.position.x,cameraGoal.x,3.2,dt);camera.position.y=THREE.MathUtils.damp(camera.position.y,cameraGoal.y,3.2,dt);camera.position.z=THREE.MathUtils.damp(camera.position.z,cameraGoal.z,3.2,dt);
- lookCurrentX=THREE.MathUtils.damp(lookCurrentX,cameraGoal.lookX,3.2,dt);lookCurrentY=THREE.MathUtils.damp(lookCurrentY,cameraGoal.lookY,3.2,dt);camera.lookAt(lookCurrentX,lookCurrentY,cameraGoal.lookZ);
+ camera.position.x=THREE.MathUtils.damp(camera.position.x,cameraGoal.x,3.2,dt);
+ camera.position.y=THREE.MathUtils.damp(camera.position.y,cameraGoal.y,3.2,dt);
+ camera.position.z=THREE.MathUtils.damp(camera.position.z,cameraGoal.z,3.2,dt);
+ lookCurrentX=THREE.MathUtils.damp(lookCurrentX,cameraGoal.lookX,3.2,dt);
+ lookCurrentY=THREE.MathUtils.damp(lookCurrentY,cameraGoal.lookY,3.2,dt);
+ camera.lookAt(lookCurrentX,lookCurrentY,cameraGoal.lookZ);
  renderer.render(scene,camera);
 }
-window.setThreeMotion=function(id,type,enabled=true){const m=models[id];if(!m)return;m.mode=enabled?type:'idle';m.motionTime=clock?clock.elapsedTime:0;if(id==='zombie')m.root.visible=document.getElementById('stage').classList.contains('show-zombie');if(id==='ece'&&document.getElementById('stage').classList.contains('show-ece'))m.root.visible=true;if(id==='ece'&&type==='emerge')m.root.visible=true;if(type==='idle'){m.torso.rotation.set(0,0,0);if(id==='zombie')m.root.scale.setScalar(1.04);else m.root.scale.setScalar(1);}if(type==='look')m.look=id==='ece'?.42:-.42;else if(type==='hide')m.look=-.35;else if(type==='walk'||type==='run'||type==='idle')m.look=0;};
+window.setThreeMotion=function(id,type,enabled=true){
+ const m=models[id];if(!m)return;
+ const requested=enabled?type:'idle';
+ // Yürüme/koşma/ yaklaşma komutları ayak animasyonu üretmez; karakter zeminde sabit kalır.
+ m.mode=requested;
+ if(type==='idle'||type==='walk'||type==='run'||type==='approach'||!enabled){
+  m.root.position.y=0;m.root.position.x=m.baseX;m.root.scale.setScalar(id==='zombie'?(stage.dataset.scene==='security'?.82:1.04):1);
+  m.hip.rotation.set(0,0,0);m.leftLeg.pivot.rotation.set(0,0,0);m.leftLeg.elbow.rotation.set(0,0,0);m.rightLeg.pivot.rotation.set(0,0,0);m.rightLeg.elbow.rotation.set(0,0,0);
+ }
+ if(id==='zombie')m.root.visible=document.getElementById('stage').classList.contains('show-zombie');
+ if(id==='ece'&&document.getElementById('stage').classList.contains('show-ece'))m.root.visible=true;
+ if(id==='ece'&&type==='emerge')m.root.visible=true;
+ if(type==='idle'){m.torso.rotation.set(0,0,0);m.armL.pivot.rotation.set(0,0,0);m.armR.pivot.rotation.set(0,0,0);}
+ if(type==='look')m.look=id==='ece'?.24:-.24;else if(type==='hide')m.look=-.18;else if(type==='walk'||type==='run'||type==='idle'||type==='approach')m.look=0;
+};
 window.setThreeQuality=function(value){if(!renderer)return;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,value==='high'?1.5:value==='medium'?1.15:1));renderer.shadowMap.enabled=value!=='low';const light=scene.children.find(o=>o.isDirectionalLight&&o.castShadow);if(light){const size=value==='high'?1024:512;light.shadow.mapSize.set(size,size);light.shadow.map?.dispose();light.shadow.map=null;}const w=stage.clientWidth,h=stage.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}};
 window.setThreeFace=function(id,type){const m=models[id];if(m)m.faceMode=type||'normal';};
 window.setThreeTalking=function(id){for(const [key,m] of Object.entries(models))m.talking=key===id;};
 window.setThreeCamera=function(type){if(camera)smoothCamera(type);};
-window.setThreeScene=function(key,bg,eceVisible){if(!scene)return;const show=!!document.getElementById('stage').classList.contains('show-zombie');setScenePlacement(key,bg,eceVisible);models.zombie.root.visible=show;models.zombie.root.position.x=models.zombie.baseX;models.zombie.root.scale.setScalar(1.04);};
+window.setThreeScene=function(key,bg,eceVisible){if(!scene)return;const show=!!document.getElementById('stage').classList.contains('show-zombie');setScenePlacement(key,bg,eceVisible);models.zombie.root.visible=show;models.zombie.root.position.x=models.zombie.baseX;models.zombie.root.position.y=0;models.zombie.root.scale.setScalar(bg==='security'?.82:1.04);};
 try{init3D();}catch(error){console.error('3D sahne başlatılamadı, 2D yedek görünüm kullanılacak:',error);host.hidden=true;game.classList.remove('three-ready');}
 </script>
 
