@@ -136,8 +136,6 @@ input[type=range]{width:100%;accent-color:#9d80ff}
 .feed-lockers{position:absolute;left:7%;bottom:14%;height:45%;width:32%;background:repeating-linear-gradient(90deg,#426b75 0 18%,#c6bca7 19% 22%);border:3px solid #c6bca7}
 .feed-person{position:absolute;left:49%;bottom:12%;width:14%;height:40%;background:#22242b;border-radius:45% 45% 5% 5%;animation:feedWalk 3s ease-in-out infinite alternate}
 .feed-person:before{content:"";position:absolute;left:9%;top:-35%;width:82%;aspect-ratio:1;border-radius:50%;background:#202328}
-.feed-person.zed{background:#34343a;animation:feedWalk 4s ease-in-out infinite alternate-reverse}
-.feed-person.zed:before{background:#777c67}
 @keyframes feedWalk{to{transform:translateX(28px)}}
 #stage[data-scene="security"] #arda{left:8%;height:67%;z-index:4}
 
@@ -464,9 +462,9 @@ button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.5)}
    <div class="lockers"><span></span><span></span><span></span><span></span></div><div class="door"></div><div class="table"></div><div class="shelf"></div><div class="monitor"></div>
    <div class="closet" id="closet"><div class="closet-body"></div><div class="closet-split"></div><div class="closet-door left"><span class="closet-handle"></span></div><div class="closet-door right"><span class="closet-handle"></span></div></div>
    <div class="cctv-board" id="cctvBoard">
-    <div class="cctv-feed"><span class="cctv-label">CAM 01 • KORİDOR</span><span class="rec">● REC</span><div class="feed-lockers"></div><div class="feed-door"></div><div class="feed-person zed"></div></div>
+    <div class="cctv-feed"><span class="cctv-label">CAM 01 • KORİDOR</span><span class="rec">● REC</span><div class="feed-lockers"></div><div class="feed-door"></div><div class="feed-person"></div></div>
     <div class="cctv-feed"><span class="cctv-label">CAM 02 • KÜTÜPHANE</span><span class="rec">● REC</span><div class="feed-lockers"></div><div class="feed-person"></div></div>
-    <div class="cctv-feed"><span class="cctv-label">CAM 03 • BODRUM</span><span class="rec">● REC</span><div class="feed-door"></div><div class="feed-person zed"></div></div>
+    <div class="cctv-feed"><span class="cctv-label">CAM 03 • BODRUM</span><span class="rec">● REC</span><div class="feed-door"></div><div class="feed-person"></div></div>
     <div class="cctv-feed"><span class="cctv-label">CAM 04 • GİRİŞ</span><span class="rec">● REC</span><div class="feed-lockers"></div><div class="feed-door"></div></div>
    </div>
    <div class="key-item" id="keyItem" role="img" aria-label="Arşiv anahtarı"><svg viewBox="0 0 100 65"><circle cx="25" cy="27" r="19" fill="none" stroke="#f0cc70" stroke-width="9"/><circle cx="25" cy="27" r="8" fill="none" stroke="#ac8342" stroke-width="3"/><path d="M44 27 H91 V38 H80 V47 H68 V38 H44Z" fill="#e8bd5e" stroke="#8f6b35" stroke-width="3"/></svg></div>
@@ -733,9 +731,9 @@ function createAudioController() {
   }
 
   const voiceProfiles = Object.freeze({
-    ANLATICI: { rate: 0.90, pitch: 0.86 },
-    ARDA: { rate: 0.98, pitch: 0.68 },
-    ECE: { rate: 1.05, pitch: 1.28 }
+    ANLATICI: { rate: 1.18, pitch: 0.86 },
+    ARDA: { rate: 1.22, pitch: 0.68 },
+    ECE: { rate: 1.22, pitch: 1.28 }
   });
 
   function getVoiceInfo() {
@@ -762,7 +760,7 @@ function createAudioController() {
   function say(text, speaker = 'ANLATICI') {
     cancelSpeech();
     const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
-    const fallbackDelay = Math.max(900, Math.min(9000, wordCount * 250));
+    const fallbackDelay = Math.max(650, Math.min(6500, wordCount * 155));
     if (!settings.voiceEnabled || settings.voiceVolume <= 0 || !speech || typeof SpeechSynthesisUtterance === 'undefined') {
       return new Promise((resolve) => {
         let finished = false;
@@ -801,7 +799,7 @@ function createAudioController() {
       if (selectedVoice) utterance.voice = selectedVoice;
       utterance.onend = finish;
       utterance.onerror = finish;
-      speechWatchdog = window.setTimeout(finish, Math.max(18000, wordCount * 900));
+      speechWatchdog = window.setTimeout(finish, Math.max(12000, wordCount * 620));
       try {
         speech.resume();
         speech.speak(utterance);
@@ -1015,7 +1013,7 @@ function createStorage({ getScenes, onStatus, onAccount, onCloudSave } = {}) {
     const normalized = {
       version: SAVE_VERSION,
       scene: payload.scene,
-      lives: Math.max(1, Math.min(7, Math.trunc(Number(payload.lives) || 1))),
+      lives: Math.max(1, Math.min(4, Math.trunc(Number(payload.lives) || 1))),
       inventory: Array.isArray(payload.inventory) ? payload.inventory.slice(0, 12) : [],
       savedAt: Date.now()
     };
@@ -1150,8 +1148,8 @@ const scenes={
  lockerEce:{title:'SON IŞIK • DOLAPTAKİ SES',place:'KÜTÜPHANE',bg:'lockers',beats:[
   {s:'ANLATICI',t:'Arda dolabın önünde durdu. Önce bir adım geri çekildi, sonra iki eliyle kapakların kenarını tuttu.',cam:'close'},
   {s:'ARDA',t:'Ece, içeride misin? Ben Arda. Korkma, kapıyı açıyorum.',actor:'arda',face:'worried'},
-  {s:'ECE',t:'Arda! Evet, benim. Ama dikkat et. Koridorda bir şey dolaşıyor. Sesini duyarsa buraya gelebilir.',actor:'ece'},
   {s:'ANLATICI',t:'Arda dolap kapaklarını iki yana doğru açtı. Ece içeriden eğilerek çıktı, ayağa kalktı ve ceketini düzeltti. Sonra Arda’nın yanına geçti.',a:'eceReveal',cam:'wide'},
+  {s:'ECE',t:'Arda! Evet, benim. Ama dikkat et. Koridorda bir şey dolaşıyor. Sesini duyarsa buraya gelebilir.',actor:'ece'},
   {s:'ECE',t:'Burada saklanıyordum. Telefonumun şarjı bitti. Dışarıda ne olduğunu bilmiyorum. Önce güvenli bir yer bulmalıyız.',actor:'ece',face:'worried'}
  ],options:[
   {label:'Ece ile güvenlik odasına git',next:'security'},
@@ -1164,7 +1162,7 @@ const scenes={
   {s:'ARDA',t:'Kameralar hâlâ çalışıyor. Belki okulda başka kimse kalmış mı görebiliriz.',actor:'arda',cam:'left'},
   {s:'ANLATICI',t:'İlk ekranda ana koridor görünüyordu. İkinci ekranda kütüphane kapısı vardı. Üçüncü ekranda bodrum merdivenleri görünüyordu. Dördüncü ekran ise okulun bahçesini gösteriyordu.',cam:'close'},
   {s:'ECE',t:'Şu ekrana bak! Kütüphanenin önünde biri var. Ama biz buradayız. O zaman ekrandaki kişi kim?',actor:'ece',cam:'right',face:'scared'},
-  {s:'ANLATICI',t:'Görüntüdeki şekil bir an durdu ve başını doğrudan kameraya çevirdi. Sonra ekranda parazit oluştu.',cam:'tension',a:'zombie'}
+  {s:'ANLATICI',t:'Görüntüdeki siluet bir an durdu ve başını doğrudan kameraya çevirdi. Ardından ekran parazitle kaplandı. Güvenlik odasında gerçek bir zombi görünmüyordu; tehdit yalnızca kamera kaydındaydı.',cam:'tension'}
  ],options:[
   {label:'Kütüphane kamerasını büyüt',next:'cameraZoom'},
   {label:'Bahçe kamerasını incele',next:'gardenCam'},
@@ -1328,7 +1326,7 @@ const audio = createAudioController();
 // Hikâyenin değişebilir tüm durumu tek bir yerde tutulur.
 const state = {
   scene: 'intro',
-  lives: 7,
+  lives: 4,
   inventory: [],
   quality: 'medium',
   running: false,
@@ -1590,7 +1588,7 @@ function setLine(speaker, text, actor = null) {
 }
 
 function livesUI() {
-  $('lives').textContent = '♥ '.repeat(state.lives) + '♡ '.repeat(7 - state.lives);
+  $('lives').textContent = '♥ '.repeat(state.lives) + '♡ '.repeat(4 - state.lives);
 }
 
 function inventoryUI() {
@@ -1691,7 +1689,7 @@ async function startGame(resume = false) {
   if (resume && !saved) storage.clear();
   if (!resume) storage.clear();
   state.running = true;
-  state.lives = saved ? saved.lives : 7;
+  state.lives = saved ? Math.min(4, saved.lives) : 4;
   state.inventory = saved ? saved.inventory.slice(0, 12) : [];
   state.resolvingChoice = false;
   state.activeOptions = [];
@@ -1796,8 +1794,14 @@ document.addEventListener('click', (event) => {
 choicesBox.addEventListener('click', (event) => {
   const button = event.target.closest('[data-choice-index]');
   if (!button) return;
-  const option = state.activeOptions[Number(button.dataset.choiceIndex)];
-  if (option) chooseOption(option);
+  const index = Number(button.dataset.choiceIndex);
+  const option = state.activeOptions[index];
+  if (!Number.isInteger(index) || !option || (option.next && !Object.prototype.hasOwnProperty.call(scenes, option.next))) {
+    console.error('Seçenek hedefi geçersiz:', button.textContent, option?.next);
+    return;
+  }
+  choicesBox.querySelectorAll('.choice').forEach((choice) => { choice.disabled = true; });
+  chooseOption(option);
 });
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.topbar') && !event.target.closest('.menu-popup')) closeMenu();
@@ -1936,7 +1940,7 @@ function chooseOption(option) {
     return;
   }
   if (option.restart) {
-    state.lives = 7;
+    state.lives = 4;
     state.inventory = [];
     inventoryUI();
     livesUI();
@@ -1982,7 +1986,7 @@ async function handleDeath(reason) {
   camera('tension');
   void audio.sound('death');
 
-  $('deathTitle').textContent = state.lives ? 'YAKALANDIN' : '7 HAKKIN BİTTİ';
+  $('deathTitle').textContent = state.lives ? 'YAKALANDIN' : '4 HAKKIN BİTTİ';
   $('deathKicker').textContent = state.lives ? 'DİKKAT • BİR HAK AZALDI' : 'BÖLÜM YENİDEN BAŞLAYACAK';
   $('deathText').textContent = state.lives
     ? `Bir hakkını kaybettin. Aynı sahneyi yeniden deneyebilirsin. Kalan hak: ${state.lives}`
@@ -1999,7 +2003,7 @@ async function handleDeath(reason) {
   if (state.lives === 0) {
     state.inventory = [];
     inventoryUI();
-    state.lives = 7;
+    state.lives = 4;
     livesUI();
     state.resolvingChoice = false;
     void play('intro');
